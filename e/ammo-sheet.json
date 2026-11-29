@@ -1,6 +1,14 @@
 {
  "ok": true,
- "changed": 0,
- "since": null,
- "cells": []
+ "changed": 1,
+ "since": "2026-11-29T07:56Z",
+ "cells": [
+  {
+   "sheet": "PISTOLSMG AMMO",
+   "cell": "C16",
+   "row": "",
+   "old": "",
+   "new": "this'll remain up-to-date to the best of my ability but if it isnt updated just make a copy of it lol"
+  }
+ ]
 }
