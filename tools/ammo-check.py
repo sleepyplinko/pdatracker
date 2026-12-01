@@ -1,9 +1,29 @@
-import io, json, os, sys, urllib.request, datetime
+import io, json, os, re, sys, urllib.request, datetime
 import openpyxl
 
 SHEET = os.environ.get("AMMO_SHEET_URL") or "https://docs.google.com/spreadsheets/d/1mYZNMzwVYPd5Bts4Goy7LZol-SsWZl5navPDvob-PEw/export?format=xlsx"
 BASE = "tools/ammo-sheet-base.json"
 OUT = "e/ammo-sheet.json"
+DATA = "e/ammo-sheet-data.json"
+HDR={"base damage":"base","damage mult":"mult","spread multiplier":"spread","# of projectiles":"proj","armor pen":"pen","fracture":"fracture","causes bleed":"bleed","super armor bypass":"saBypass","supershield bypass":"ssBypass","alert radius mult":"alert","causes weakness":"weakness","shield piercing":"shieldPierce","statuses":"statuses"}
+def sheet_rows(cells):
+    sh={}
+    for k,v in cells.items():
+        s,c=k.split("!",1);m=re.match(r"([A-Z]+)(\d+)$",c)
+        if m: sh.setdefault(s,{}).setdefault(int(m.group(2)),{})[m.group(1)]=v
+    out={}
+    for s,R in sh.items():
+        hr=next((r for r in sorted(R) if any(HDR.get(v.strip().lower())=="base" for v in R[r].values())),None)
+        if hr is None: continue
+        cols={c:HDR[v.strip().lower()] for c,v in R[hr].items() if v.strip().lower() in HDR}
+        items=[]
+        for r in sorted(R):
+            if r<=hr: continue
+            row=R[r];name=(row.get("A") or "").strip()
+            if not name or name.startswith("*") or not any(row.get(c,"").strip() for c in cols): continue
+            items.append({"name":name,"row":r,"raw":{k:row.get(c,"").strip() for c,k in cols.items()}})
+        out[s]={"caliber":R[hr].get("A","").strip(),"items":items}
+    return out
 
 
 def norm(v):
@@ -42,6 +62,7 @@ def main():
         res = {"ok": False, "error": str(e)[:200], "failedSince": prev.get("failedSince") or now, "changed": prev.get("changed", 0), "since": prev.get("since"), "cells": prev.get("cells", [])}
         json.dump(res, open(OUT, "w"), indent=1)
         return
+    json.dump({"sheets": sheet_rows(now_cells)}, open(DATA, "w"), indent=0, sort_keys=True)
     base = json.load(open(BASE))
     diff = []
     for k in sorted(set(base) | set(now_cells)):

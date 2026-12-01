@@ -1500,12 +1500,15 @@
     const groups = JSON.parse(JSON.stringify(AMMO_ORIG));
     Object.entries(ov || {}).forEach(([id, o]) => {
       if (!id.startsWith("a|") || !o) return;
+      const sheet = !!(o.stats && o.stats._SHEET), mark = sheet ? { fromSheet: true } : { edited: o.updated || 1, note: o.note || "" };
       if (o.ammoAdd) {
-        const g = groups.find(x => slug(x.caliber) === slug(o.ammoAdd.caliber)); if (!g || g.items.some(x => slug(x.name) === slug(o.ammoAdd.name))) return;
-        g.items.push(Object.assign(parseAmmo(o.ammoAdd.name, Object.assign(Object.fromEntries(AMMO_KEYS.map(([k]) => [k, ""])), o.ammo || {})), { edited: o.updated || 1, added: true, note: o.note || "" }));
+        let g = groups.find(x => slug(x.caliber) === slug(o.ammoAdd.caliber));
+        if (!g) { g = { section: "OTHER", caliber: o.ammoAdd.caliber, sheet: (o.stats && o.stats._SHEETNAME) || "", items: [], added: true }; groups.push(g); }
+        if (g.items.some(x => slug(x.name) === slug(o.ammoAdd.name))) return;
+        g.items.push(Object.assign(parseAmmo(o.ammoAdd.name, Object.assign(Object.fromEntries(AMMO_KEYS.map(([k]) => [k, ""])), o.ammo || {})), mark, { added: true }));
         return;
       }
-      groups.forEach(g => g.items.forEach((a, i) => { if (ammoId(g.caliber, a.name) === id) g.items[i] = Object.assign(parseAmmo(a.name, Object.assign({}, a.raw, o.ammo || {})), { edited: o.updated || 1, note: o.note || "" }); }));
+      groups.forEach(g => g.items.forEach((a, i) => { if (ammoId(g.caliber, a.name) === id) g.items[i] = Object.assign(parseAmmo(a.name, Object.assign({}, a.raw, o.ammo || {})), mark); }));
     });
     AMMO.groups = groups;
     ammoAll = AMMO.groups.flatMap((g, gi) => g.items.map((a, ai) => ({ ...a, key: gi + ":" + ai, id: ammoId(g.caliber, a.name), caliber: g.caliber, section: g.section, notes: g.notes })));
@@ -2953,19 +2956,64 @@ const BEST_FIRST = 30;
         <p class="dim">Published info shows on everyone's site within a minute. It's stored on your server, separate from data.js.</p>` : ""}
     </div></div>`;
   }
+  const shKey = t => String(t || "").toLowerCase().replace(/[^a-z0-9]/g, "").replace(/mm/g, "m");
+  const shItem = t => String(t || "").toLowerCase().replace(/m{2,}/g, "mm").replace(/[^a-z0-9.\/+]/g, "");
+  const shSame = (k, x, y) => { x = String(x == null ? "" : x).trim(); y = String(y == null ? "" : y).trim(); if (x.toLowerCase() === y.toLowerCase()) return true; const a = ammoNum(x), b = ammoNum(y); if (a != null && b != null && a === b && !/[%*]/.test(x + y)) return true; return k === "alert" && (a || 0) === (b || 0); };
+  function sheetDiff() {
+    const d = adm.sheet; if (!d || !d.sheets) return null;
+    const out = { changes: [], adds: [], gone: [] };
+    Object.entries(d.sheets).forEach(([name, sh]) => {
+      const g = AMMO.groups.find(x => x.sheet === name) || AMMO.groups.find(x => x.sheet && shKey(x.sheet) === shKey(name)) || AMMO.groups.find(x => shKey(x.caliber) === shKey(sh.caliber));
+      const cal = g ? g.caliber : sh.caliber;
+      const have = new Map(g ? g.items.map(a => [shItem(a.name), a]) : []), seen = new Set();
+      sh.items.forEach(it => {
+        const a = have.get(shItem(it.name)); seen.add(shItem(it.name));
+        if (!a) { out.adds.push({ cal, name: it.name, raw: it.raw, newCal: !g, sheet: name }); return; }
+        const diffs = {}; AMMO_KEYS.forEach(([k]) => { if (k in it.raw && !shSame(k, a.raw[k], it.raw[k])) diffs[k] = [a.raw[k] || "", it.raw[k]]; });
+        if (Object.keys(diffs).length) out.changes.push({ id: ammoId(cal, a.name), name: a.name, cal, raw: it.raw, diffs, fixed: !!a.edited });
+      });
+      if (g) g.items.forEach(a => { if (!seen.has(shItem(a.name))) out.gone.push(`${a.name} (${cal})`); });
+    });
+    return out;
+  }
   function ammoAlertHTML() {
-    const a = adm.ammoCheck;
-    if (!a || !(a.changed > 0)) return "";
-    return `<div class="msg ammochk">&#x26A0;&#xFE0E; <b>The ammo chart changed</b> (${a.changed} cell${a.changed === 1 ? "" : "s"}${a.since ? ", since " + esc(a.since.slice(0, 10)) : ""}). Ask Claude to update the site.
-      <details><summary>SHOW CHANGES</summary><div class="dim">${(a.cells || []).map(c => `${esc(c.sheet)} · ${esc(c.row || c.cell)}: ${esc(c.old || "(empty)")} → ${esc(c.new || "(empty)")}`).join("<br>")}${a.changed > (a.cells || []).length ? "<br>…" : ""}</div></details></div>`;
+    if (adm.sheet === undefined) { adm.sheet = null; fetch("e/ammo-sheet-data.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(j => { adm.sheet = j || false; if (ui.tab === "admin") keepScroll(render); }).catch(() => { adm.sheet = false; }); }
+    const x = sheetDiff(); if (!x || !(x.changes.length + x.adds.length)) return "";
+    const lab = k => (AMMO_KEYS.find(([kk]) => kk === k) || [k, k])[1];
+    const rows = [...x.changes.map((c, i) => `<label class="shrow"><input type="checkbox" data-shc="${i}"${c.fixed ? "" : " checked"}> <b>${esc(c.name)}</b> <span class="dim">${esc(c.cal)}</span>: ${Object.entries(c.diffs).map(([k, [o, n]]) => `${esc(lab(k))} ${esc(o || "(empty)")} &rarr; ${esc(n || "(empty)")}`).join(", ")}${c.fixed ? ' <span class="dim">(you corrected this one before, so it\'s unticked)</span>' : ""}</label>`),
+      ...x.adds.map((c, i) => `<label class="shrow"><input type="checkbox" data-sha="${i}" checked> <b>NEW: ${esc(c.name)}</b> <span class="dim">${esc(c.cal)}${c.newCal ? " (new caliber)" : ""}</span></label>`)].join("");
+    const n = x.changes.length + x.adds.length;
+    return `<div class="msg ammochk">&#x26A0;&#xFE0E; <b>The ammo chart has ${n} change${n === 1 ? "" : "s"} the site doesn't have yet.</b>
+      <div class="shlist">${rows}</div>${x.gone.length ? `<div class="dim">In the site but not in the chart anymore (left as they are): ${esc(x.gone.join(", "))}</div>` : ""}
+      <div class="btnrow"><button class="mini-btn go" data-admsheetgo>UPDATE THE TICKED AMMO</button></div></div>`;
+  }
+  async function sheetApply() {
+    const x = sheetDiff(); if (!x) return;
+    const ch = [...screen.querySelectorAll("[data-shc]:checked")].map(i => x.changes[+i.dataset.shc]).filter(Boolean);
+    const ad = [...screen.querySelectorAll("[data-sha]:checked")].map(i => x.adds[+i.dataset.sha]).filter(Boolean);
+    if (!ch.length && !ad.length) { toast("Tick at least one."); play("warn"); return; }
+    const orig = new Map(AMMO_ORIG.flatMap(g => g.items.map(i => [ammoId(g.caliber, i.name), i.raw])));
+    const jobs = [...ch.map(c => { const o = overrides[c.id] || {}, base = orig.get(c.id), full = Object.assign({}, base || {}, o.ammo || {}, c.raw);
+        const ammo = {}; Object.entries(full).forEach(([k, v]) => { if (!base || (base[k] || "") !== v) ammo[k] = v; });
+        return [c.id, { ...(o.ammoAdd ? { ammoAdd: o.ammoAdd } : {}), ammo, note: "From the ammo chart.", stats: { _SHEET: "YES" } }]; }),
+      ...ad.map(c => [ammoId(c.cal, c.name), { ammoAdd: { caliber: c.cal, name: c.name }, ammo: c.raw, note: "From the ammo chart.", stats: { _SHEET: "YES", ...(c.newCal ? { _SHEETNAME: c.sheet } : {}) } }])];
+    toast(`Updating ${jobs.length} ammo…`);
+    let ok = 0;
+    for (const [id, data] of jobs) {
+      const [st, r] = await api("PUT", "/api/admin/overrides/" + encodeURIComponent(id), { data }).catch(() => [0, {}]);
+      if (st === 200) { overrides[id] = { ...r.data, updated: Math.floor(Date.now() / 1000) }; ok++; }
+    }
+    save("pda-overrides-v1", overrides); applyOverrides(overrides);
+    play(ok === jobs.length ? "confirm" : "warn"); toast(ok === jobs.length ? `Updated ${ok} ammo from the chart. Everyone's calculator updates within a minute.` : `Updated ${ok} of ${jobs.length}. Try again for the rest.`);
+    keepScroll(render);
   }
   function ammoStatusHTML() {
     const a = adm.ammoCheck;
     if (a === null) return '<p class="dim">Checking…</p>';
     if (!a) return '<p class="dim">No check has run yet.</p>';
-    if (a.changed > 0) return `<p class="dim">The chart changed (${a.changed} cells). See the yellow box at the top.</p>`;
     if (!a.ok) return `<p class="dim">Couldn't read the chart${a.failedSince ? " since " + esc(a.failedSince.slice(0, 10)) : ""}. The sheet may not be shared publicly.</p>`;
-    return '<p class="dim">The chart matches the site. Checked every 6 hours.</p>';
+    { const x = sheetDiff(); if (x && x.changes.length + x.adds.length) return `<p class="dim">${x.changes.length + x.adds.length} ammo changes are waiting. See the yellow box at the top.</p>`; }
+    return '<p class="dim">The chart matches the site. Checked every hour.</p>';
   }
   function renderAdmin() {
     if (!API || !adminSess) { screen.innerHTML = '<div class="results"><p class="none">Sign in as an admin from SETTINGS.</p></div>'; return; }
@@ -4060,6 +4108,7 @@ Built with AI (Claude).`;
         play("click"); render(); const sc = screen.querySelector(".results"); if (sc) sc.scrollTop = 0; return; } }
     { const b = t.closest("[data-admst]"); if (b) { const n = screen.querySelector(`[data-admnoteid="${b.dataset.admid}"]`); api("PUT", "/api/admin/submissions/" + b.dataset.admid, { status: b.dataset.admst, note: n ? n.value.trim() : "" }).then(() => { play("click"); loadAdmin(); }); return; } }
     { const b = t.closest("[data-admammo]"); if (b) { adm.edit = { ammo: b.dataset.admammo || null }; play("click"); render(); const sc = screen.querySelector(".results"); if (sc) sc.scrollTop = 0; return; } }
+    if (t.closest("[data-admsheetgo]")) { sheetApply(); return; }
     if (t.closest("[data-admammoadd]")) { adm.edit = { ammo: "" }; play("click"); render(); const sc = screen.querySelector(".results"); if (sc) sc.scrollTop = 0; return; }
     if (t.closest("[data-admmanual]") && amAdmin()) { adm.edit = { manual: true }; ui.tab = "admin"; detail = null; persistUI(); play("click"); renderTabs(); render(); const sc = screen.querySelector(".results"); if (sc) sc.scrollTop = 0; return; }
     if (t.closest("[data-admcats]")) { adm.edit = { cats: {} }; play("click"); render(); const sc = screen.querySelector(".results"); if (sc) sc.scrollTop = 0; return; }

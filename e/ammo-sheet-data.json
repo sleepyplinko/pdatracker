@@ -1,0 +1,3906 @@
+{
+"sheets": {
+".22LR Ammo Types": {
+"caliber": ".22LR",
+"items": [
+{
+"name": ".22LR FMJ",
+"raw": {
+"alert": "0",
+"base": "25",
+"bleed": "",
+"fracture": "NO",
+"mult": "1x",
+"pen": "0",
+"proj": "1",
+"saBypass": "",
+"spread": "O.9x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 2
+},
+{
+"name": ".22LR MATCH EPS",
+"raw": {
+"alert": "0",
+"base": "25",
+"bleed": "",
+"fracture": "NO",
+"mult": "1x",
+"pen": "0",
+"proj": "1",
+"saBypass": "",
+"spread": "O.8x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 3
+},
+{
+"name": ".22LR Subsonic Rimfire",
+"raw": {
+"alert": "-0.25",
+"base": "25",
+"bleed": "",
+"fracture": "NO",
+"mult": "0.9x",
+"pen": "0",
+"proj": "1",
+"saBypass": "",
+"spread": "O.9x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 4
+},
+{
+"name": ".22LR HV HP",
+"raw": {
+"alert": "0",
+"base": "25",
+"bleed": "",
+"fracture": "NO",
+"mult": "1.2x",
+"pen": "0",
+"proj": "1",
+"saBypass": "",
+"spread": "O.9x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 5
+},
+{
+"name": ".22LR Velocitor",
+"raw": {
+"alert": "0",
+"base": "25",
+"bleed": "",
+"fracture": "NO",
+"mult": "1.2x",
+"pen": "0.2",
+"proj": "1",
+"saBypass": "",
+"spread": "0.9x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 6
+},
+{
+"name": ".22LR Supersonic",
+"raw": {
+"alert": "0.25",
+"base": "25",
+"bleed": "",
+"fracture": "NO",
+"mult": "1.2x",
+"pen": "0",
+"proj": "1",
+"saBypass": "",
+"spread": "0.9x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 7
+},
+{
+"name": ".22LR Supermatch",
+"raw": {
+"alert": "-0.3",
+"base": "25",
+"bleed": "",
+"fracture": "N0",
+"mult": "1x",
+"pen": "0",
+"proj": "1",
+"saBypass": "",
+"spread": "0.6x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 8
+}
+]
+},
+".300BLK Ammo Types": {
+"caliber": ".300 Blackout",
+"items": [
+{
+"name": ".300 BLK BCP FMJ",
+"raw": {
+"alert": "-0.5",
+"base": "40",
+"bleed": "",
+"fracture": "",
+"mult": "1x",
+"pen": "0.35",
+"proj": "1",
+"saBypass": "",
+"spread": "0.7x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 2
+},
+{
+"name": ".300 BLK M62 Tracer",
+"raw": {
+"alert": "-0.5",
+"base": "40",
+"bleed": "",
+"fracture": "",
+"mult": "1x",
+"pen": "0.35",
+"proj": "1",
+"saBypass": "",
+"spread": "0.7x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 3
+},
+{
+"name": ".300 BLK Whisper",
+"raw": {
+"alert": "-0.75",
+"base": "40",
+"bleed": "",
+"fracture": "",
+"mult": "1.25x",
+"pen": "0.5",
+"proj": "1",
+"saBypass": "",
+"spread": "0.7x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 4
+},
+{
+"name": ".300 BLK CBJ",
+"raw": {
+"alert": "-0.5",
+"base": "40",
+"bleed": "",
+"fracture": "",
+"mult": "1x",
+"pen": "0.6",
+"proj": "1",
+"saBypass": "",
+"spread": "0.7x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 5
+},
+{
+"name": ".300 BLK V-MAX",
+"raw": {
+"alert": "-0.5",
+"base": "40",
+"bleed": "",
+"fracture": "",
+"mult": "1.5x",
+"pen": "0.5",
+"proj": "1",
+"saBypass": "",
+"spread": "0.9x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 6
+},
+{
+"name": ".300 BLK AP",
+"raw": {
+"alert": "-0.5",
+"base": "40",
+"bleed": "",
+"fracture": "",
+"mult": "0.9x",
+"pen": "70&",
+"proj": "1",
+"saBypass": "",
+"spread": "1.1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 7
+}
+]
+},
+".308 Ammo Types": {
+"caliber": "0.308",
+"items": [
+{
+"name": ".308 FMJ",
+"raw": {
+"alert": "",
+"base": "175",
+"bleed": "LVL 1",
+"fracture": "True",
+"mult": "1x",
+"pen": "0.7",
+"proj": "1",
+"saBypass": "0.1",
+"shieldPierce": "True",
+"spread": "1x",
+"ssBypass": "1",
+"weakness": ""
+},
+"row": 2
+},
+{
+"name": ".308 AP",
+"raw": {
+"alert": "",
+"base": "175",
+"bleed": "LVL 1",
+"fracture": "True",
+"mult": "1x",
+"pen": "1",
+"proj": "1",
+"saBypass": "0.1",
+"shieldPierce": "True",
+"spread": "1x",
+"ssBypass": "3",
+"weakness": ""
+},
+"row": 3
+},
+{
+"name": ".308 M104 HP",
+"raw": {
+"alert": "",
+"base": "175",
+"bleed": "LVL 1",
+"fracture": "True",
+"mult": "1.2x",
+"pen": "0.35",
+"proj": "1",
+"saBypass": "0.1",
+"shieldPierce": "True",
+"spread": "1.2x",
+"ssBypass": "1",
+"weakness": ""
+},
+"row": 4
+}
+]
+},
+".357 Ammo Types": {
+"caliber": "..357",
+"items": [
+{
+"name": ".357 FMJ",
+"raw": {
+"alert": "",
+"base": "100",
+"bleed": "",
+"fracture": "True",
+"mult": "1x",
+"pen": "0.5",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "False",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 2
+},
+{
+"name": ".357 SP",
+"raw": {
+"alert": "",
+"base": "100",
+"bleed": "",
+"fracture": "True",
+"mult": "1.3x",
+"pen": "0.25",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "False",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 3
+},
+{
+"name": ".357 JHP",
+"raw": {
+"alert": "",
+"base": "100",
+"bleed": "LVL 2",
+"fracture": "True",
+"mult": "1.4x",
+"pen": "0.25",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "False",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 4
+},
+{
+"name": ".357 HP",
+"raw": {
+"alert": "",
+"base": "100",
+"bleed": "LVL 2",
+"fracture": "True",
+"mult": "1.3x",
+"pen": "0.5",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "False",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 5
+},
+{
+"name": ".357 +P",
+"raw": {
+"alert": "0.3",
+"base": "100",
+"bleed": "LVL 2",
+"fracture": "True",
+"mult": "1.5x",
+"pen": "0.5",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "False",
+"spread": "1.6x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 6
+},
+{
+"name": ".357 Barnes XPB",
+"raw": {
+"alert": "0.2",
+"base": "100",
+"bleed": "LVL 2",
+"fracture": "True",
+"mult": "1.75x",
+"pen": "0.6",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "False",
+"spread": "1.3x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 7
+},
+{
+"name": ".357 Hardcast Cowboy",
+"raw": {
+"alert": "0.3",
+"base": "100",
+"bleed": "LVL 2",
+"fracture": "True",
+"mult": "1.8x",
+"pen": "0.8",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "False",
+"spread": "1.5x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 8
+}
+]
+},
+".357 SIG Ammo Types": {
+"caliber": ".357 SIG",
+"items": [
+{
+"name": ".357 SIG FMJ",
+"raw": {
+"alert": "0",
+"base": "35",
+"bleed": "LVL 1",
+"fracture": "False",
+"mult": "1x",
+"pen": "0.3",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "False",
+"spread": "0.8x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 2
+},
+{
+"name": ".357 SIG FMJTC",
+"raw": {
+"alert": "0",
+"base": "35",
+"bleed": "LVL 1",
+"fracture": "False",
+"mult": "0.9x",
+"pen": "0.3",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "False",
+"spread": "0.4x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 3
+},
+{
+"name": ".357 SIG JHP",
+"raw": {
+"alert": "0",
+"base": "35",
+"bleed": "LVL 3",
+"fracture": "False",
+"mult": "1.2x",
+"pen": "0.3",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "False",
+"spread": "0.8x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 4
+}
+]
+},
+".40 S&W Ammo Types": {
+"caliber": ".40 S&W",
+"items": [
+{
+"name": ".40 S&W FMJ",
+"raw": {
+"alert": "0",
+"base": "40",
+"bleed": "LVL 1",
+"fracture": "NO",
+"mult": "1x",
+"pen": "0.3",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 2
+},
+{
+"name": ".40 S&W JHP",
+"raw": {
+"alert": "0",
+"base": "40",
+"bleed": "LVL 2",
+"fracture": "NO",
+"mult": "1.2x",
+"pen": "0.2",
+"proj": "1",
+"saBypass": "",
+"spread": "1.2x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 3
+},
+{
+"name": ".40 S&W SGD HP",
+"raw": {
+"alert": "0",
+"base": "40",
+"bleed": "LVL 3",
+"fracture": "NO",
+"mult": "1.35X",
+"pen": "0.6",
+"proj": "1",
+"saBypass": "",
+"spread": "1.2X",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 4
+},
+{
+"name": ".40 Nosler JSP",
+"raw": {
+"alert": "0",
+"base": "40",
+"bleed": "LVL 2",
+"fracture": "NO",
+"mult": "1.5x",
+"pen": "0.05",
+"proj": "1",
+"saBypass": "",
+"spread": "1.4X",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 5
+},
+{
+"name": ".40 S&W XPB HP",
+"raw": {
+"alert": "0",
+"base": "40",
+"bleed": "LVL 2",
+"fracture": "NO",
+"mult": "1.4X",
+"pen": "0.15",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 6
+}
+]
+},
+".410 Ammo Types": {
+"caliber": ".410 Shells",
+"items": [
+{
+"name": ".410 Buckshot",
+"raw": {
+"alert": "0",
+"base": "46",
+"bleed": "",
+"fracture": "",
+"mult": "1x",
+"pen": "0",
+"proj": "5",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 2
+},
+{
+"name": ".410 Birdshot",
+"raw": {
+"alert": "0",
+"base": "17",
+"bleed": "",
+"fracture": "",
+"mult": "1x",
+"pen": "0",
+"proj": "15",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 3
+},
+{
+"name": ".410 Dove",
+"raw": {
+"alert": "0",
+"base": "30",
+"bleed": "",
+"fracture": "",
+"mult": "1x",
+"pen": "0",
+"proj": "12",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 4
+},
+{
+"name": ".410 Hornady FTX SLUG",
+"raw": {
+"alert": "0",
+"base": "200",
+"bleed": "",
+"fracture": "",
+"mult": "1x",
+"pen": "0.5",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 6
+}
+]
+},
+".44 Mag Ammo Types": {
+"caliber": "m",
+"items": [
+{
+"name": ".44 FMJ",
+"raw": {
+"alert": "0",
+"base": "130",
+"bleed": "",
+"fracture": "True",
+"mult": "1x",
+"pen": "0.4",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "True",
+"spread": "1x",
+"ssBypass": "",
+"statuses": ""
+},
+"row": 2
+},
+{
+"name": ".44 LFN",
+"raw": {
+"alert": "0",
+"base": "130",
+"bleed": "LVL 2",
+"fracture": "True",
+"mult": "1.5x",
+"pen": "0",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "True",
+"spread": "1x",
+"ssBypass": "",
+"statuses": ""
+},
+"row": 3
+},
+{
+"name": ".44 JHP COR-BON",
+"raw": {
+"alert": "0",
+"base": "130",
+"bleed": "LVL 2",
+"fracture": "True",
+"mult": "1.3x",
+"pen": "0.3",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "True",
+"spread": "1x",
+"ssBypass": "",
+"statuses": ""
+},
+"row": 4
+},
+{
+"name": ".44 +P",
+"raw": {
+"alert": "0.5",
+"base": "130",
+"bleed": "LVL 2",
+"fracture": "True",
+"mult": "1.5x",
+"pen": "0.9",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "True",
+"spread": "1.2x",
+"ssBypass": "",
+"statuses": ""
+},
+"row": 5
+},
+{
+"name": ".44 JSP",
+"raw": {
+"alert": "0",
+"base": "130",
+"bleed": "LVL 3",
+"fracture": "True",
+"mult": "1.15x",
+"pen": "0.3",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "True",
+"spread": "1x",
+"ssBypass": "",
+"statuses": ""
+},
+"row": 6
+}
+]
+},
+".44AMP Ammo Types": {
+"caliber": ".44 AMP",
+"items": [
+{
+"name": ".44AMP FMJ",
+"raw": {
+"alert": "0",
+"base": "135",
+"bleed": "",
+"fracture": "True",
+"mult": "1x",
+"pen": "0",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "",
+"spread": "1x",
+"ssBypass": "",
+"statuses": ""
+},
+"row": 2
+},
+{
+"name": ".44AMP HP",
+"raw": {
+"alert": "0",
+"base": "135",
+"bleed": "LVL 2",
+"fracture": "True",
+"mult": "1.2x",
+"pen": "0",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "",
+"spread": "1.1x",
+"ssBypass": "",
+"statuses": ""
+},
+"row": 3
+},
+{
+"name": ".44AMP Heavy Wildcard",
+"raw": {
+"alert": "0.5",
+"base": "135",
+"bleed": "1",
+"fracture": "True",
+"mult": "1.75x",
+"pen": "0.7",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "",
+"spread": "1.4x",
+"ssBypass": "",
+"statuses": ""
+},
+"row": 4
+},
+{
+"name": ".44AMP Bonded",
+"raw": {
+"alert": "0",
+"base": "135",
+"bleed": "",
+"fracture": "True",
+"mult": "1.4x",
+"pen": "0.25",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "",
+"spread": "1x",
+"ssBypass": "",
+"statuses": ""
+},
+"row": 5
+},
+{
+"name": ".44AMP +P",
+"raw": {
+"alert": "0.5",
+"base": "135",
+"bleed": "",
+"fracture": "True",
+"mult": "1.5x",
+"pen": "0.6",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "",
+"spread": "1x",
+"ssBypass": "",
+"statuses": ""
+},
+"row": 6
+},
+{
+"name": ".44AMP JHP",
+"raw": {
+"alert": "0",
+"base": "135",
+"bleed": "LVL 2",
+"fracture": "True",
+"mult": "1.4x",
+"pen": "0",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "",
+"spread": "1.2x",
+"ssBypass": "",
+"statuses": ""
+},
+"row": 7
+},
+{
+"name": ".4AMP Varmint",
+"raw": {
+"alert": "0.25",
+"base": "135",
+"bleed": "",
+"fracture": "True",
+"mult": "1.6x",
+"pen": "0.25",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "",
+"spread": "1x",
+"ssBypass": "",
+"statuses": ""
+},
+"row": 8
+}
+]
+},
+".4570 Ammo Types": {
+"caliber": ".45/70",
+"items": [
+{
+"name": ".45/70 FMJ",
+"raw": {
+"alert": "0",
+"base": "200",
+"bleed": "",
+"fracture": "True",
+"mult": "1x",
+"pen": "0.6",
+"proj": "1",
+"saBypass": "0.05",
+"shieldPierce": "True",
+"spread": "1x",
+"ssBypass": "0",
+"weakness": ""
+},
+"row": 2
+},
+{
+"name": ".45/70 Magnum",
+"raw": {
+"alert": "0",
+"base": "200",
+"bleed": "",
+"fracture": "True",
+"mult": "2x",
+"pen": "0.6",
+"proj": "1",
+"saBypass": "0.05",
+"shieldPierce": "True",
+"spread": "2x",
+"ssBypass": "1",
+"weakness": ""
+},
+"row": 3
+},
+{
+"name": ".45/70 JHP Expander",
+"raw": {
+"alert": "0",
+"base": "200",
+"bleed": "",
+"fracture": "True",
+"mult": "1.8x",
+"pen": "0.25",
+"proj": "1",
+"saBypass": "0.05",
+"shieldPierce": "False",
+"spread": "1.55x",
+"ssBypass": "1",
+"weakness": ""
+},
+"row": 4
+},
+{
+"name": ".45/70 JSP",
+"raw": {
+"alert": "0",
+"base": "200",
+"bleed": "",
+"fracture": "True",
+"mult": "1.2x",
+"pen": "0.25",
+"proj": "1",
+"saBypass": "0.05",
+"shieldPierce": "True",
+"spread": "1.1x",
+"ssBypass": "0",
+"weakness": ""
+},
+"row": 5
+},
+{
+"name": ".45/70 LFN Cowboy",
+"raw": {
+"alert": "0",
+"base": "200",
+"bleed": "",
+"fracture": "True",
+"mult": "1.5x",
+"pen": "0.25",
+"proj": "1",
+"saBypass": "0.05",
+"shieldPierce": "True",
+"spread": "1.1x",
+"ssBypass": "0",
+"weakness": ""
+},
+"row": 6
+}
+]
+},
+".45ACP Ammo Types": {
+"caliber": ".45 ACP",
+"items": [
+{
+"name": ".45 ACP Match",
+"raw": {
+"alert": "0",
+"base": "37",
+"bleed": "LVL 1",
+"fracture": "NO",
+"mult": "1x",
+"pen": "0.3",
+"proj": "1",
+"saBypass": "",
+"spread": "1.1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 2
+},
+{
+"name": ".45 ACP AP",
+"raw": {
+"alert": "0",
+"base": "37",
+"bleed": "LVL 1",
+"fracture": "NO",
+"mult": "1.1x",
+"pen": "0.7",
+"proj": "1",
+"saBypass": "",
+"spread": "1.35x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 3
+},
+{
+"name": ".45 ACP Hydrashok",
+"raw": {
+"alert": "0.3",
+"base": "37",
+"bleed": "LVL 1",
+"fracture": "NO",
+"mult": "1.5x",
+"pen": "0.3",
+"proj": "1",
+"saBypass": "",
+"spread": "1.1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 4
+},
+{
+"name": ".45 ACP Lasermatch",
+"raw": {
+"alert": "0",
+"base": "37",
+"bleed": "LVL 1",
+"fracture": "NO",
+"mult": "1.2x",
+"pen": "0.3",
+"proj": "1",
+"saBypass": "",
+"spread": "1.1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 5
+},
+{
+"name": ".45 ACP RIP",
+"raw": {
+"alert": "1",
+"base": "37",
+"bleed": "LVL 3",
+"fracture": "NO",
+"mult": "2.5x",
+"pen": "0.3",
+"proj": "1",
+"saBypass": "",
+"spread": "1.25x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 6
+}
+]
+},
+".50AE Ammo Types": {
+"caliber": ".50AE",
+"items": [
+{
+"name": ".50AE FMJ",
+"raw": {
+"alert": "0",
+"base": "125",
+"bleed": "",
+"fracture": "True",
+"mult": "1x",
+"pen": "0.65",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "True",
+"spread": "1x",
+"ssBypass": "",
+"statuses": ""
+},
+"row": 2
+},
+{
+"name": ".50AE Copper Solid",
+"raw": {
+"alert": "0",
+"base": "125",
+"bleed": "",
+"fracture": "True",
+"mult": "1.2x",
+"pen": "0.65",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "True",
+"spread": "1x",
+"ssBypass": "",
+"statuses": ""
+},
+"row": 3
+},
+{
+"name": ".50AE Hardcast",
+"raw": {
+"alert": "0.3",
+"base": "125",
+"bleed": "",
+"fracture": "True",
+"mult": "1.5x",
+"pen": "0.8",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "True",
+"spread": "1x",
+"ssBypass": "",
+"statuses": ""
+},
+"row": 4
+},
+{
+"name": ".50AE Hawk JSP",
+"raw": {
+"alert": "0",
+"base": "125",
+"bleed": "",
+"fracture": "True",
+"mult": "1.3x",
+"pen": "0.65",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "True",
+"spread": "1x",
+"ssBypass": "",
+"statuses": ""
+},
+"row": 5
+},
+{
+"name": ".50AE +P",
+"raw": {
+"alert": "0.2",
+"base": "125",
+"bleed": "",
+"fracture": "True",
+"mult": "1.4x",
+"pen": "0.6",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "True",
+"spread": "",
+"ssBypass": "",
+"statuses": ""
+},
+"row": 6
+},
+{
+"name": ".50AE Subsonic",
+"raw": {
+"alert": "-0.3",
+"base": "125",
+"bleed": "",
+"fracture": "True",
+"mult": "1x",
+"pen": "0.25",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "True",
+"spread": "0.5x",
+"ssBypass": "",
+"statuses": ""
+},
+"row": 7
+}
+]
+},
+".50BMG": {
+"caliber": ".50BMG",
+"items": [
+{
+"name": "50 BMG TRACER M1",
+"raw": {
+"alert": "0",
+"base": "350",
+"bleed": "LVL 5",
+"fracture": "True",
+"mult": "1x",
+"pen": "1",
+"proj": "1",
+"saBypass": "0.5",
+"spread": "1x",
+"ssBypass": "5",
+"statuses": "Enervated (10s), Weakness (30s), Stun (10s)"
+},
+"row": 2
+},
+{
+"name": "50 BMG M21",
+"raw": {
+"alert": "0",
+"base": "350",
+"bleed": "LVL 5",
+"fracture": "True",
+"mult": "1x",
+"pen": "1",
+"proj": "1",
+"saBypass": "0.5",
+"spread": "1x",
+"ssBypass": "5",
+"statuses": "Enervated (10s), Weakness (30s), Stun (10s)"
+},
+"row": 3
+},
+{
+"name": "50 BMG M33",
+"raw": {
+"alert": "0",
+"base": "350",
+"bleed": "LVL 5",
+"fracture": "True",
+"mult": "0.75x",
+"pen": "1",
+"proj": "1",
+"saBypass": "0.5",
+"spread": "1x",
+"ssBypass": "5",
+"statuses": "Enervated (10s), Weakness (30s), Stun (10s)"
+},
+"row": 4
+},
+{
+"name": ".50 BMG BALL M2",
+"raw": {
+"alert": "0",
+"base": "350",
+"bleed": "LVL 5",
+"fracture": "True",
+"mult": "1.3x",
+"pen": "0.5",
+"proj": "1",
+"saBypass": "0.5",
+"spread": "1.3x",
+"ssBypass": "5",
+"statuses": "Enervated (10s), Weakness (30s), Stun (10s)"
+},
+"row": 5
+},
+{
+"name": "50 BMG SLAP-T",
+"raw": {
+"alert": "0",
+"base": "350",
+"bleed": "LVL 5",
+"fracture": "True",
+"mult": "0.8x",
+"pen": "1",
+"proj": "1",
+"saBypass": "1",
+"spread": "1.5x",
+"ssBypass": "10",
+"statuses": "Enervated (10s), Weakness (30s), Stun (10s)"
+},
+"row": 6
+}
+]
+},
+"10x25mm Ammo Types": {
+"caliber": "10x25mm",
+"items": [
+{
+"name": "10x25mm FMJ",
+"raw": {
+"alert": "0.25",
+"base": "40",
+"bleed": "LVL 2",
+"fracture": "False",
+"mult": "1x",
+"pen": "0.5",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "False",
+"spread": "1.25x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 2
+},
+{
+"name": "10x25mm HP",
+"raw": {
+"alert": "0.25",
+"base": "40",
+"bleed": "LVL 2",
+"fracture": "False",
+"mult": "1.2x",
+"pen": "0.5",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "False",
+"spread": "1.25x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 3
+},
+{
+"name": "10x25mm AP",
+"raw": {
+"alert": "0.25",
+"base": "40",
+"bleed": "LVL 1",
+"fracture": "False",
+"mult": "1.2x",
+"pen": "0.8",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "False",
+"spread": "1.25x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 4
+},
+{
+"name": "10x25mm +P",
+"raw": {
+"alert": "0.25",
+"base": "40",
+"bleed": "LVL 1.2",
+"fracture": "False",
+"mult": "1.4x",
+"pen": "0.5",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "False",
+"spread": "1.25x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 5
+},
+{
+"name": "10x25 GLASER",
+"raw": {
+"alert": "0.25",
+"base": "40",
+"bleed": "LVL 1",
+"fracture": "False",
+"mult": "1.3x",
+"pen": "0.3",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "False",
+"spread": "1.25x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 6
+},
+{
+"name": "10x25 Pow'rball",
+"raw": {
+"alert": "0.5",
+"base": "40",
+"bleed": "LVL 1",
+"fracture": "False",
+"mult": "1.4x",
+"pen": "0.7",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "False",
+"spread": "1.4x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 7
+},
+{
+"name": "10x25 DPX/HP",
+"raw": {
+"alert": "0.75",
+"base": "40",
+"bleed": "LVL 1",
+"fracture": "False",
+"mult": "1.5x",
+"pen": "0.75",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "False",
+"spread": "1.25x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 8
+},
+{
+"name": "10x25 Heavy RN",
+"raw": {
+"alert": "1",
+"base": "40",
+"bleed": "LVL 1",
+"fracture": "False",
+"mult": "1.6x",
+"pen": "0.4",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "",
+"spread": "1.25x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 9
+},
+{
+"name": "10x25mm Match",
+"raw": {
+"alert": "0.25",
+"base": "40",
+"bleed": "LVL 1.5",
+"fracture": "False",
+"mult": "1.1x",
+"pen": "0.7",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 10
+}
+]
+},
+"12.7x55mm Ammo Types": {
+"caliber": "12.7x55mm",
+"items": [
+{
+"name": "12.7x55 STS-130PU",
+"raw": {
+"alert": "-0.5",
+"base": "200",
+"bleed": "NO",
+"fracture": "True",
+"mult": "1x",
+"pen": "0.8",
+"proj": "1",
+"saBypass": "0.15",
+"shieldPierce": "True",
+"spread": "1x",
+"ssBypass": "4",
+"statuses": "Weakness (10s)"
+},
+"row": 2
+},
+{
+"name": "12.7x55 STS-130",
+"raw": {
+"alert": "0",
+"base": "200",
+"bleed": "LVL2",
+"fracture": "False",
+"mult": "1.03x",
+"pen": "0.8",
+"proj": "1",
+"saBypass": "0.2",
+"shieldPierce": "True",
+"spread": "1x",
+"ssBypass": "3",
+"statuses": "Weakness (10s)"
+},
+"row": 3
+},
+{
+"name": "12.7x55 STS-130PT2",
+"raw": {
+"alert": "0",
+"base": "200",
+"bleed": "LVL2",
+"fracture": "False",
+"mult": "1.15x",
+"pen": "1",
+"proj": "1",
+"saBypass": "0.15",
+"shieldPierce": "True",
+"spread": "0.1x",
+"ssBypass": "3",
+"statuses": "Weakness (10s)"
+},
+"row": 4
+},
+{
+"name": "12.7x55 STS-130VPS",
+"raw": {
+"alert": "0",
+"base": "200",
+"bleed": "NO",
+"fracture": "True",
+"mult": "1.25x",
+"pen": "1",
+"proj": "1",
+"saBypass": "0.25",
+"shieldPierce": "True",
+"spread": "0.5x",
+"ssBypass": "6",
+"statuses": "Weakness (10s)"
+},
+"row": 5
+}
+]
+},
+"1270 Ammo Types": {
+"caliber": "12/70",
+"items": [
+{
+"name": "12/70 5.25 Buckshot",
+"raw": {
+"alert": "0",
+"base": "28",
+"bleed": "",
+"fracture": "",
+"mult": "1x",
+"pen": "0",
+"proj": "8",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 2
+},
+{
+"name": "12/70 6.5 Express Buckshot",
+"raw": {
+"alert": "0",
+"base": "28",
+"bleed": "",
+"fracture": "",
+"mult": "0.9x",
+"pen": "0",
+"proj": "9",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 3
+},
+{
+"name": "12/70 Flechette",
+"raw": {
+"alert": "0",
+"base": "28",
+"bleed": "",
+"fracture": "",
+"mult": "0.9x",
+"pen": "0",
+"proj": "8",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 4
+},
+{
+"name": "12/70 7MM Buckshot",
+"raw": {
+"alert": "0",
+"base": "28",
+"bleed": "",
+"fracture": "",
+"mult": "1.2x",
+"pen": "0",
+"proj": "8",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 5
+},
+{
+"name": "12/70 Magnum Buckshot",
+"raw": {
+"alert": "",
+"base": "28",
+"bleed": "",
+"fracture": "",
+"mult": "1.65x",
+"pen": "0",
+"proj": "8",
+"saBypass": "",
+"spread": "1.75x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 6
+},
+{
+"name": "12/70 Poleva-6U Slug",
+"raw": {
+"alert": "0.5",
+"base": "300",
+"bleed": "",
+"fracture": "True",
+"mult": "1x",
+"pen": "0.5",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "1",
+"weakness": ""
+},
+"row": 9
+},
+{
+"name": "12/70 Poleva-3 Slug",
+"raw": {
+"alert": "0.2",
+"base": "215",
+"bleed": "",
+"fracture": "True",
+"mult": "1x",
+"pen": "0.3",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 10
+},
+{
+"name": "12/70 Dual Sabot",
+"raw": {
+"alert": "0",
+"base": "150",
+"bleed": "",
+"fracture": "True",
+"mult": "1x",
+"pen": "0.25",
+"proj": "2",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 11
+},
+{
+"name": "12/70 AP-20",
+"raw": {
+"alert": "0",
+"base": "200",
+"bleed": "LVL 3",
+"fracture": "",
+"mult": "1x",
+"pen": "0.6",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 12
+},
+{
+"name": "12/70 RIP",
+"raw": {
+"alert": "0",
+"base": "600",
+"bleed": "LVL 3",
+"fracture": "",
+"mult": "1x",
+"pen": "0",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 13
+},
+{
+"name": "12/70 Copper Premier HP",
+"raw": {
+"alert": "0",
+"base": "190",
+"bleed": "LVL 3",
+"fracture": "",
+"mult": "1x",
+"pen": "0",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 14
+},
+{
+"name": "12/70 Superformance HP",
+"raw": {
+"alert": "",
+"base": "215",
+"bleed": "LVL 5",
+"fracture": "",
+"mult": "1x",
+"pen": "0",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 15
+}
+]
+},
+"4.6x30mm Ammo Types": {
+"caliber": "4.6x30mm",
+"items": [
+{
+"name": "4.6x30mm JSP SX",
+"raw": {
+"alert": "0",
+"base": "40",
+"bleed": "LVL3",
+"fracture": "",
+"mult": "1.3x",
+"pen": "0.1",
+"proj": "1",
+"saBypass": "",
+"spread": "0.75x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 2
+},
+{
+"name": "4.6x30mm FMJ SX",
+"raw": {
+"alert": "0",
+"base": "40",
+"bleed": "",
+"fracture": "",
+"mult": "1x",
+"pen": "0.3",
+"proj": "1",
+"saBypass": "",
+"spread": "0.9x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 3
+},
+{
+"name": "4.6x30mm Subsonic SX",
+"raw": {
+"alert": "-0.5",
+"base": "40",
+"bleed": "",
+"fracture": "",
+"mult": "0.8x",
+"pen": "0.3",
+"proj": "1",
+"saBypass": "",
+"spread": "0.4x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 4
+},
+{
+"name": "4.6x30mm Action SX",
+"raw": {
+"alert": "0",
+"base": "40",
+"bleed": "",
+"fracture": "",
+"mult": "1.2x",
+"pen": "0.3",
+"proj": "1",
+"saBypass": "",
+"spread": "0.9x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 5
+},
+{
+"name": "4.6x30mm +P",
+"raw": {
+"alert": "0.2",
+"base": "40",
+"bleed": "",
+"fracture": "",
+"mult": "1.5x",
+"pen": "0.6",
+"proj": "1",
+"saBypass": "",
+"spread": "1.5x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 6
+},
+{
+"name": "4.6x30mm AP SX",
+"raw": {
+"alert": "0",
+"base": "40",
+"bleed": "",
+"fracture": "",
+"mult": "0.9x",
+"pen": "0.7",
+"proj": "1",
+"saBypass": "",
+"spread": "0.9x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 7
+},
+{
+"name": "4.6x30mm V-MAX",
+"raw": {
+"alert": "0",
+"base": "40",
+"bleed": "",
+"fracture": "",
+"mult": "1.1x",
+"pen": "0.25",
+"proj": "1",
+"saBypass": "",
+"spread": "0.9x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 8
+}
+]
+},
+"4.73x33 Ammo Types": {
+"caliber": "4.73x33",
+"items": [
+{
+"name": "4.73x33 FMJ",
+"raw": {
+"alert": "0",
+"base": "44",
+"bleed": "",
+"fracture": "",
+"mult": "1x",
+"pen": "0.8",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 2
+},
+{
+"name": "4.73X33 HP",
+"raw": {
+"alert": "0",
+"base": "44",
+"bleed": "LVL2",
+"fracture": "",
+"mult": "1.3x",
+"pen": "0.6",
+"proj": "1",
+"saBypass": "",
+"spread": "1.2x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 3
+},
+{
+"name": "4.73X33 SP",
+"raw": {
+"alert": "0",
+"base": "44",
+"bleed": "",
+"fracture": "",
+"mult": "1.65x",
+"pen": "0.4",
+"proj": "1",
+"saBypass": "",
+"spread": "1.4x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 4
+}
+]
+},
+"40x46mm": {
+"caliber": "40x46mm",
+"items": [
+{
+"name": "40x46mm M381 (HE)",
+"raw": {
+"alert": "0",
+"base": "375",
+"bleed": "",
+"fracture": "True",
+"mult": "1x",
+"pen": "100%*",
+"proj": "1",
+"saBypass": "100%*",
+"spread": "1x",
+"ssBypass": "",
+"statuses": "Weakness"
+},
+"row": 2
+},
+{
+"name": "40x46mm M406 (HE)",
+"raw": {
+"alert": "0",
+"base": "375",
+"bleed": "",
+"fracture": "True",
+"mult": "1.5x",
+"pen": "100%*",
+"proj": "1",
+"saBypass": "100%*",
+"spread": "1x",
+"ssBypass": "",
+"statuses": "Weakness"
+},
+"row": 3
+},
+{
+"name": "40x46mm MP-APERS",
+"raw": {
+"alert": "",
+"base": "25",
+"bleed": "",
+"fracture": "",
+"mult": "1x",
+"pen": "0.5",
+"proj": "15",
+"saBypass": "",
+"spread": "4x",
+"ssBypass": "",
+"statuses": ""
+},
+"row": 4
+}
+]
+},
+"5.45x39mm Ammo Types": {
+"caliber": "5.45x39mm",
+"items": [
+{
+"name": "5.45x39mm FMJ",
+"raw": {
+"alert": "0",
+"base": "52",
+"bleed": "",
+"fracture": "",
+"mult": "1x",
+"pen": "0.35",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 2
+},
+{
+"name": "5.45x39mm T GS",
+"raw": {
+"alert": "0",
+"base": "52",
+"bleed": "",
+"fracture": "",
+"mult": "1.2x",
+"pen": "0.35",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 3
+},
+{
+"name": "5.45x39mm HP",
+"raw": {
+"alert": "0",
+"base": "52",
+"bleed": "LVL 2",
+"fracture": "",
+"mult": "1.2x",
+"pen": "0.35",
+"proj": "1",
+"saBypass": "",
+"spread": "1.1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 4
+},
+{
+"name": "5.45x39mm PS GS",
+"raw": {
+"alert": "0",
+"base": "52",
+"bleed": "",
+"fracture": "",
+"mult": "1.3x",
+"pen": "0.4",
+"proj": "1",
+"saBypass": "",
+"spread": "1.1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 5
+},
+{
+"name": "5.46x39mm PRS GS",
+"raw": {
+"alert": "0",
+"base": "52",
+"bleed": "",
+"fracture": "",
+"mult": "1.6x",
+"pen": "0.35",
+"proj": "1",
+"saBypass": "",
+"spread": "1.1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 6
+},
+{
+"name": "5.45x39mm 7N22",
+"raw": {
+"alert": "0",
+"base": "52",
+"bleed": "",
+"fracture": "",
+"mult": "1x",
+"pen": "0.6",
+"proj": "1",
+"saBypass": "",
+"spread": ".9x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 7
+},
+{
+"name": "5.45x39mm 7N40",
+"raw": {
+"alert": "0",
+"base": "52",
+"bleed": "",
+"fracture": "",
+"mult": "1.2x",
+"pen": "0.8",
+"proj": "1",
+"saBypass": "",
+"spread": ".65x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 8
+},
+{
+"name": "5.45x39mm SP",
+"raw": {
+"alert": "0",
+"base": "52",
+"bleed": "",
+"fracture": "",
+"mult": "1.35x",
+"pen": "0.15",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 9
+},
+{
+"name": "5.45x39mm US GS",
+"raw": {
+"alert": "0",
+"base": "52",
+"bleed": "",
+"fracture": "",
+"mult": "1.4x",
+"pen": "0.25",
+"proj": "1",
+"saBypass": "",
+"spread": "0.8x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 10
+},
+{
+"name": "5.45x39mm Igolnik",
+"raw": {
+"alert": "0",
+"base": "52",
+"bleed": "",
+"fracture": "",
+"mult": "0.6x",
+"pen": "1",
+"proj": "1",
+"saBypass": "",
+"spread": "0.7x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 11
+},
+{
+"name": "5.45x39mm BP GS",
+"raw": {
+"alert": "0",
+"base": "54",
+"bleed": "",
+"fracture": "",
+"mult": "1x",
+"pen": "0.4",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 12
+}
+]
+},
+"5.56x45mm Ammo Types": {
+"caliber": "",
+"items": [
+{
+"name": ".223 REM",
+"raw": {
+"alert": "-0.25",
+"base": "45",
+"bleed": "",
+"fracture": "",
+"mult": "0.9x",
+"pen": "0.2",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 2
+},
+{
+"name": "5.56x45mm FMJ",
+"raw": {
+"alert": "0",
+"base": "45",
+"bleed": "",
+"fracture": "",
+"mult": "1x",
+"pen": "0.2",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 3
+},
+{
+"name": "5.56x45mm M856",
+"raw": {
+"alert": "0.5",
+"base": "45",
+"bleed": "",
+"fracture": "",
+"mult": "1.1x",
+"pen": "0.7",
+"proj": "1",
+"saBypass": "",
+"spread": "0.7x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 4
+},
+{
+"name": "5.56x45mm M855",
+"raw": {
+"alert": "0.25",
+"base": "45",
+"bleed": "",
+"fracture": "",
+"mult": "0.9x",
+"pen": "0.5",
+"proj": "1",
+"saBypass": "",
+"spread": "0.8x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 5
+},
+{
+"name": "5.56x45mm SSA AP",
+"raw": {
+"alert": "0",
+"base": "45",
+"bleed": "LVL 2",
+"fracture": "",
+"mult": "0.7x",
+"pen": "0.9",
+"proj": "1",
+"saBypass": "",
+"spread": "0.5x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 6
+},
+{
+"name": "5.56x45mm MK318",
+"raw": {
+"alert": "0.5",
+"base": "45",
+"bleed": "",
+"fracture": "True",
+"mult": "1.75x",
+"pen": "0.73",
+"proj": "1",
+"saBypass": "",
+"spread": "1.25x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 7
+},
+{
+"name": "5.56x45mm HP",
+"raw": {
+"alert": "0",
+"base": "45",
+"bleed": "LVL 2",
+"fracture": "",
+"mult": "1.2x",
+"pen": "0",
+"proj": "1",
+"saBypass": "",
+"spread": "1.1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 8
+},
+{
+"name": "5.56x45mm MK255",
+"raw": {
+"alert": "1",
+"base": "45",
+"bleed": "LVL 3",
+"fracture": "",
+"mult": "2x",
+"pen": "0.25",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 9
+},
+{
+"name": "5.56x45mm War",
+"raw": {
+"alert": "1",
+"base": "45",
+"bleed": "",
+"fracture": "True",
+"mult": "2.5x",
+"pen": "0.7",
+"proj": "1",
+"saBypass": "",
+"spread": "1.5x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 10
+},
+{
+"name": "5.56x45mm M855A1",
+"raw": {
+"alert": "0.25",
+"base": "45",
+"bleed": "",
+"fracture": "",
+"mult": "1x",
+"pen": "0.7",
+"proj": "1",
+"saBypass": "",
+"spread": "0.7X",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 11
+},
+{
+"name": "5.56x45mm M995",
+"raw": {
+"alert": "1",
+"base": "45",
+"bleed": "LVL 4",
+"fracture": "True",
+"mult": "1x",
+"pen": "0.9",
+"proj": "1",
+"saBypass": "",
+"spread": "1.3x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 12
+}
+]
+},
+"5.7x28mm Ammo Types": {
+"caliber": "5.7x28mm",
+"items": [
+{
+"name": "5.7x28mm L191",
+"raw": {
+"alert": "0",
+"base": "43",
+"bleed": "",
+"fracture": "",
+"mult": "0.9x",
+"pen": "0.8",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "False",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 2
+},
+{
+"name": "5.7x28mm SS198LF",
+"raw": {
+"alert": "0",
+"base": "43",
+"bleed": "",
+"fracture": "",
+"mult": "1.4x",
+"pen": "0.9",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "False",
+"spread": "1.3x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 3
+},
+{
+"name": "5.7x28mm R37.F",
+"raw": {
+"alert": "0",
+"base": "43",
+"bleed": "",
+"fracture": "",
+"mult": "1x",
+"pen": "0.8",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "False",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 4
+},
+{
+"name": "5.7x28mm SS197SR",
+"raw": {
+"alert": "0",
+"base": "43",
+"bleed": "",
+"fracture": "",
+"mult": "1.2x",
+"pen": "0.6",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "False",
+"spread": "0.9x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 5
+},
+{
+"name": "5.7x28mm SB193",
+"raw": {
+"alert": "0",
+"base": "43",
+"bleed": "",
+"fracture": "",
+"mult": "1.3x",
+"pen": "0.8",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "False",
+"spread": "1.2x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 6
+}
+]
+},
+"7.62x25mm Ammo Types": {
+"caliber": "7.62x25mm",
+"items": [
+{
+"name": "7.62x25mm AKBS",
+"raw": {
+"alert": "0",
+"base": "50",
+"bleed": "",
+"fracture": "NO",
+"mult": "1x",
+"pen": "0.25",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "False",
+"spread": "0.7x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 2
+},
+{
+"name": "7.62x25mm PST GZH",
+"raw": {
+"alert": "0",
+"base": "50",
+"bleed": "",
+"fracture": "NO",
+"mult": "0.8x",
+"pen": "0",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "False",
+"spread": "0.7x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 3
+},
+{
+"name": "7.62x25mm PT GZH",
+"raw": {
+"alert": "0",
+"base": "50",
+"bleed": "",
+"fracture": "NO",
+"mult": "1x",
+"pen": "0",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "False",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 4
+},
+{
+"name": "7.62x25mm FMJ43",
+"raw": {
+"alert": "0",
+"base": "50",
+"bleed": "",
+"fracture": "NO",
+"mult": "1.2x",
+"pen": "0.1",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "False",
+"spread": "0.9x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 5
+},
+{
+"name": "7.62x25mm LRNPC",
+"raw": {
+"alert": "0",
+"base": "50",
+"bleed": "",
+"fracture": "NO",
+"mult": "1.4x",
+"pen": "0.2",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "False",
+"spread": "1.1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 6
+},
+{
+"name": "7.62x25mm LRN",
+"raw": {
+"alert": "0",
+"base": "50",
+"bleed": "",
+"fracture": "NO",
+"mult": "1.3x",
+"pen": "0.25",
+"proj": "1",
+"saBypass": "",
+"shieldPierce": "False",
+"spread": "1.1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 7
+}
+]
+},
+"7.62x39mm Ammo Types": {
+"caliber": "7.62x39mm",
+"items": [
+{
+"name": "7.62x39mm SP",
+"raw": {
+"alert": "0",
+"base": "60",
+"bleed": "",
+"fracture": "True",
+"mult": "1.4x",
+"pen": "0.1",
+"proj": "1",
+"saBypass": "",
+"spread": "1.25x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 2
+},
+{
+"name": "7.62x39mm PP GZH",
+"raw": {
+"alert": "0",
+"base": "60",
+"bleed": "",
+"fracture": "True",
+"mult": "1.2x",
+"pen": "0.55",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 3
+},
+{
+"name": "7.62x39mm PS GZH",
+"raw": {
+"alert": "0",
+"base": "60",
+"bleed": "",
+"fracture": "True",
+"mult": "1.4x",
+"pen": "0.55",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 4
+},
+{
+"name": "7.62x39mm FMJ",
+"raw": {
+"alert": "0",
+"base": "60",
+"bleed": "",
+"fracture": "True",
+"mult": "1x",
+"pen": "0.6",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 5
+},
+{
+"name": "7.62x39mm US GZH",
+"raw": {
+"alert": "0.3",
+"base": "60",
+"bleed": "LVL 2",
+"fracture": "True",
+"mult": "1.2x",
+"pen": "0.2",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 6
+},
+{
+"name": "7.62x39 MAI AP",
+"raw": {
+"alert": "0",
+"base": "60",
+"bleed": "",
+"fracture": "True",
+"mult": "0.8x",
+"pen": "0.9",
+"proj": "1",
+"saBypass": "",
+"spread": ".65x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 7
+},
+{
+"name": "7.62x39 BP GZH",
+"raw": {
+"alert": "-0.25",
+"base": "60",
+"bleed": "",
+"fracture": "True",
+"mult": "0.9x",
+"pen": "0.4",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 8
+},
+{
+"name": "7.62x39 T-45M1",
+"raw": {
+"alert": "0.3",
+"base": "60",
+"bleed": "",
+"fracture": "True",
+"mult": "1.4x",
+"pen": "0.55",
+"proj": "1",
+"saBypass": "",
+"spread": "1.2x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 9
+}
+]
+},
+"7.62x51mm Ammo Types": {
+"caliber": "7.62x51MM",
+"items": [
+{
+"name": "7.62x51mm BCP FMJ",
+"raw": {
+"alert": "0",
+"base": "100",
+"bleed": "LVL 1",
+"fracture": "True",
+"mult": "1x",
+"pen": "0.7",
+"proj": "1",
+"saBypass": "0.05",
+"shieldPierce": "False",
+"spread": "0.9x",
+"ssBypass": "0",
+"weakness": ""
+},
+"row": 2
+},
+{
+"name": "7.62x51mm M80",
+"raw": {
+"alert": "0",
+"base": "100",
+"bleed": "LVL 1",
+"fracture": "True",
+"mult": "1x",
+"pen": "0.7",
+"proj": "1",
+"saBypass": "0.05",
+"shieldPierce": "False",
+"spread": "0.9x",
+"ssBypass": "0",
+"weakness": ""
+},
+"row": 3
+},
+{
+"name": "7.62x51mm M62",
+"raw": {
+"alert": "0",
+"base": "100",
+"bleed": "LVL 1",
+"fracture": "True",
+"mult": "1x",
+"pen": "0.7",
+"proj": "1",
+"saBypass": "0.05",
+"shieldPierce": "False",
+"spread": "0.9x",
+"ssBypass": "0",
+"weakness": ""
+},
+"row": 4
+},
+{
+"name": "7.62x51mm M993",
+"raw": {
+"alert": "0",
+"base": "100",
+"bleed": "LVL 1",
+"fracture": "True",
+"mult": "1.1x",
+"pen": "0.8",
+"proj": "1",
+"saBypass": "0.05",
+"shieldPierce": "True",
+"spread": "0.9x",
+"ssBypass": "2",
+"weakness": ""
+},
+"row": 5
+},
+{
+"name": "7.62x51mm M80A1",
+"raw": {
+"alert": "0",
+"base": "100",
+"bleed": "LVL 1",
+"fracture": "True",
+"mult": "1.2x",
+"pen": "0.7",
+"proj": "1",
+"saBypass": "0.05",
+"shieldPierce": "True",
+"spread": "1.05x",
+"ssBypass": "2",
+"weakness": ""
+},
+"row": 6
+},
+{
+"name": "7.62x51mm TCW SP",
+"raw": {
+"alert": "0",
+"base": "100",
+"bleed": "LVL 1",
+"fracture": "True",
+"mult": "1.5x",
+"pen": "0.25",
+"proj": "1",
+"saBypass": "0.05",
+"shieldPierce": "False",
+"spread": ".9x",
+"ssBypass": "0",
+"weakness": ""
+},
+"row": 7
+},
+{
+"name": "7.62x51 Ultra Nosler",
+"raw": {
+"alert": "0",
+"base": "100",
+"bleed": "LVL 1",
+"fracture": "True",
+"mult": "1.5x",
+"pen": "0.7",
+"proj": "1",
+"saBypass": "0.05",
+"shieldPierce": "True",
+"spread": "0.5x",
+"ssBypass": "2",
+"weakness": ""
+},
+"row": 8
+}
+]
+},
+"7.62x54R Ammo Types": {
+"caliber": "7.62x54r",
+"items": [
+{
+"name": "7.62x54 SP BT",
+"raw": {
+"alert": "0",
+"base": "110",
+"bleed": "LVL 1",
+"fracture": "True",
+"mult": "1.6x",
+"pen": "0.1",
+"proj": "1",
+"saBypass": "0.04",
+"shieldPierce": "False",
+"spread": "0.8x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 2
+},
+{
+"name": "7.62x54 HP BT",
+"raw": {
+"alert": "0",
+"base": "110",
+"bleed": "LVL 1",
+"fracture": "True",
+"mult": "1.4X",
+"pen": "0.25",
+"proj": "1",
+"saBypass": "0.04",
+"shieldPierce": "False",
+"spread": "0.8x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 3
+},
+{
+"name": "7.62x54 PS GZH",
+"raw": {
+"alert": "0",
+"base": "110",
+"bleed": "LVL 1",
+"fracture": "True",
+"mult": "1.1x",
+"pen": "0.5",
+"proj": "1",
+"saBypass": "0.04",
+"shieldPierce": "True",
+"spread": "0.8x",
+"ssBypass": "2",
+"weakness": ""
+},
+"row": 4
+},
+{
+"name": "7.62x54 FMJ",
+"raw": {
+"alert": "0",
+"base": "110",
+"bleed": "LVL 1",
+"fracture": "True",
+"mult": "1x",
+"pen": "0.8",
+"proj": "1",
+"saBypass": "0.04",
+"shieldPierce": "False",
+"spread": "0.8x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 5
+},
+{
+"name": "7.62x54 7N1",
+"raw": {
+"alert": "0.2",
+"base": "110",
+"bleed": "LVL 1",
+"fracture": "True",
+"mult": "1x",
+"pen": "1",
+"proj": "1",
+"saBypass": "0.04",
+"shieldPierce": "False",
+"spread": "0.8x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 6
+},
+{
+"name": "7.62x54 BT GZH",
+"raw": {
+"alert": "0",
+"base": "110",
+"bleed": "LVL 1",
+"fracture": "True",
+"mult": "1x",
+"pen": "0.9",
+"proj": "1",
+"saBypass": "0.04",
+"shieldPierce": "True",
+"spread": "0.8x",
+"ssBypass": "1",
+"weakness": ""
+},
+"row": 7
+},
+{
+"name": "7.62x54 BS GZH",
+"raw": {
+"alert": "0",
+"base": "110",
+"bleed": "LVL 1",
+"fracture": "True",
+"mult": "0.85x",
+"pen": "0.9",
+"proj": "1",
+"saBypass": "0.04",
+"shieldPierce": "True",
+"spread": "0.8x",
+"ssBypass": "1",
+"weakness": ""
+},
+"row": 8
+},
+{
+"name": "7.62x54 SNB GZH",
+"raw": {
+"alert": "0.5",
+"base": "110",
+"bleed": "LVL 1",
+"fracture": "True",
+"mult": "1x",
+"pen": "0.9",
+"proj": "1",
+"saBypass": "0.04",
+"shieldPierce": "True",
+"spread": "0.8x",
+"ssBypass": "2",
+"weakness": ""
+},
+"row": 9
+},
+{
+"name": "7.62x54 LPS GZH",
+"raw": {
+"alert": "0.4",
+"base": "110",
+"bleed": "LVL 1",
+"fracture": "True",
+"mult": "1x",
+"pen": "0.9",
+"proj": "1",
+"saBypass": "0.04",
+"shieldPierce": "",
+"spread": "0.8x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 10
+},
+{
+"name": "7.62x54 7N13",
+"raw": {
+"alert": "0.2",
+"base": "110",
+"bleed": "LVL 1",
+"fracture": "True",
+"mult": "1.2x",
+"pen": "1",
+"proj": "1",
+"saBypass": "0.04",
+"shieldPierce": "True",
+"spread": "0.8x",
+"ssBypass": "2",
+"weakness": ""
+},
+"row": 11
+},
+{
+"name": "7.62x54 7N14",
+"raw": {
+"alert": "0",
+"base": "110",
+"bleed": "LVL 1",
+"fracture": "True",
+"mult": "1x",
+"pen": "1",
+"proj": "1",
+"saBypass": "0.04",
+"shieldPierce": "",
+"spread": "0.8x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 12
+},
+{
+"name": "7.62x54 T-46M",
+"raw": {
+"alert": "0",
+"base": "110",
+"bleed": "LVL 1",
+"fracture": "True",
+"mult": "1x",
+"pen": "1",
+"proj": "1",
+"saBypass": "0.04",
+"shieldPierce": "True",
+"spread": "0.8x",
+"ssBypass": "3",
+"weakness": ""
+},
+"row": 13
+},
+{
+"name": "7.62x54 T. Carbide",
+"raw": {
+"alert": "0",
+"base": "110",
+"bleed": "LVL 1",
+"fracture": "True",
+"mult": "1x",
+"pen": "1",
+"proj": "1",
+"saBypass": "0.2",
+"shieldPierce": "True",
+"spread": "0.8x",
+"ssBypass": "3",
+"weakness": ""
+},
+"row": 14
+}
+]
+},
+"9x18mm Ammo Types": {
+"caliber": "9x18 Makarov",
+"items": [
+{
+"name": "9x18 PST gzh",
+"raw": {
+"alert": "0",
+"base": "27",
+"bleed": "",
+"fracture": "NO",
+"mult": "1x",
+"pen": "0",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 2
+},
+{
+"name": "9x18 PSO gzh",
+"raw": {
+"alert": "0",
+"base": "27",
+"bleed": "",
+"fracture": "NO",
+"mult": "1.2x",
+"pen": "0",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 3
+},
+{
+"name": "9x18 PPE gzh",
+"raw": {
+"alert": "0.1",
+"base": "27",
+"bleed": "",
+"fracture": "NO",
+"mult": "1.2x",
+"pen": "0.1",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 4
+},
+{
+"name": "9x18 PRS gzh",
+"raw": {
+"alert": "0",
+"base": "27",
+"bleed": "",
+"fracture": "NO",
+"mult": "1.1x",
+"pen": "0.15",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 5
+},
+{
+"name": "9x18 BZHT gzh",
+"raw": {
+"alert": "0",
+"base": "27",
+"bleed": "",
+"fracture": "NO",
+"mult": "1.2x",
+"pen": "0.15",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 6
+},
+{
+"name": "9x18 PPT gzh",
+"raw": {
+"alert": "0",
+"base": "27",
+"bleed": "",
+"fracture": "NO",
+"mult": "1x",
+"pen": "0.2",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 7
+},
+{
+"name": "9x18 SP7 gzh",
+"raw": {
+"alert": "0",
+"base": "27",
+"bleed": "",
+"fracture": "NO",
+"mult": "1.2x",
+"pen": "0.15",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 8
+},
+{
+"name": "9x18 PMM PSTM",
+"raw": {
+"alert": "-0.25",
+"base": "27",
+"bleed": "",
+"fracture": "NO",
+"mult": "0.9x",
+"pen": "0.4",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 9
+},
+{
+"name": "9x18 SP8 gzh",
+"raw": {
+"alert": "0",
+"base": "27",
+"bleed": "",
+"fracture": "NO",
+"mult": "1.1x",
+"pen": "0.2",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 10
+},
+{
+"name": "9x18 RG028",
+"raw": {
+"alert": "0.3",
+"base": "27",
+"bleed": "",
+"fracture": "NO",
+"mult": "1.2x",
+"pen": "0.4",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 11
+},
+{
+"name": "9x18 PBM GZH",
+"raw": {
+"alert": "0.25",
+"base": "27",
+"bleed": "",
+"fracture": "NO",
+"mult": "1.3x",
+"pen": "0.4",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 12
+}
+]
+},
+"9x19mm Ammo Types": {
+"caliber": "9x19MM",
+"items": [
+{
+"name": "9x19 PST gzh",
+"raw": {
+"alert": "0",
+"base": "30",
+"bleed": "",
+"fracture": "",
+"mult": "1x",
+"pen": "0",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 2
+},
+{
+"name": "9x19 Supersonic",
+"raw": {
+"alert": "0.4",
+"base": "30",
+"bleed": "",
+"fracture": "",
+"mult": "1.2x",
+"pen": "0",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 3
+},
+{
+"name": "9x19 Subsonic",
+"raw": {
+"alert": "-0.25",
+"base": "30",
+"bleed": "",
+"fracture": "",
+"mult": "0.9x",
+"pen": "0",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 4
+},
+{
+"name": "9x19 PSO gzh",
+"raw": {
+"alert": "0",
+"base": "30",
+"bleed": "",
+"fracture": "",
+"mult": "1.1x",
+"pen": "0",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 5
+},
+{
+"name": "9x19 GT",
+"raw": {
+"alert": "0",
+"base": "30",
+"bleed": "",
+"fracture": "",
+"mult": "1x",
+"pen": "0",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 6
+},
+{
+"name": "9x19 PBP gzh",
+"raw": {
+"alert": "0",
+"base": "30",
+"bleed": "",
+"fracture": "",
+"mult": "0.8x",
+"pen": "0.65",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 7
+},
+{
+"name": "9x19 AP 6.3",
+"raw": {
+"alert": "0",
+"base": "30",
+"bleed": "",
+"fracture": "",
+"mult": "1.1x",
+"pen": "0.8",
+"proj": "1",
+"saBypass": "",
+"spread": "1.1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 8
+},
+{
+"name": "9x19 FMJ M882",
+"raw": {
+"alert": "0",
+"base": "30",
+"bleed": "",
+"fracture": "",
+"mult": "1.2x",
+"pen": "0.45",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 9
+},
+{
+"name": "9x19 RIP",
+"raw": {
+"alert": "1",
+"base": "30",
+"bleed": "LVL 5",
+"fracture": "",
+"mult": "2x",
+"pen": "0",
+"proj": "1",
+"saBypass": "",
+"spread": "1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 10
+}
+]
+},
+"9x39mm Ammo Types": {
+"caliber": "9x39",
+"items": [
+{
+"name": "9x39 BP",
+"raw": {
+"alert": "-0.45",
+"base": "45",
+"bleed": "",
+"fracture": "",
+"mult": "1X",
+"pen": "0.7",
+"proj": "1",
+"saBypass": "",
+"spread": "0.9x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 2
+},
+{
+"name": "9x39 SP-5",
+"raw": {
+"alert": "-0.45",
+"base": "45",
+"bleed": "",
+"fracture": "",
+"mult": "1x",
+"pen": "0.25",
+"proj": "1",
+"saBypass": "",
+"spread": "0.9x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 3
+},
+{
+"name": "9x39 SPP",
+"raw": {
+"alert": "-0.45",
+"base": "45",
+"bleed": "",
+"fracture": "",
+"mult": "1.2x",
+"pen": "0.5",
+"proj": "1",
+"saBypass": "",
+"spread": "1.4x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 4
+},
+{
+"name": "9x39 SP6",
+"raw": {
+"alert": "-0.45",
+"base": "45",
+"bleed": "",
+"fracture": "",
+"mult": "1.2x",
+"pen": "0.25",
+"proj": "1",
+"saBypass": "",
+"spread": "1.1x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 5
+},
+{
+"name": "9x39 PAB-9",
+"raw": {
+"alert": "-0.45",
+"base": "45",
+"bleed": "",
+"fracture": "",
+"mult": "1.4x",
+"pen": "0.7",
+"proj": "1",
+"saBypass": "",
+"spread": "1.4x",
+"ssBypass": "",
+"weakness": ""
+},
+"row": 6
+}
+]
+},
+"ANTI PERSONNEL ROCKET": {
+"caliber": "ANTI-P Rocket",
+"items": [
+{
+"name": "ANTI-P Rocket",
+"raw": {
+"alert": "",
+"base": "500",
+"bleed": "",
+"fracture": "True",
+"mult": "1x",
+"pen": "100%*",
+"proj": "1",
+"saBypass": "100*",
+"spread": "1x",
+"ssBypass": "6*",
+"statuses": ""
+},
+"row": 2
+}
+]
+},
+"Bio-ammo": {
+"caliber": "8x25mm/.50 BC",
+"items": [
+{
+"name": "8X25mm BC FMJ",
+"raw": {
+"alert": "1x",
+"base": "22",
+"bleed": "LVL 1",
+"fracture": "False",
+"mult": "1x",
+"pen": "0",
+"proj": "1",
+"saBypass": "0",
+"spread": "1x",
+"ssBypass": "0",
+"statuses": "N/A"
+},
+"row": 2
+},
+{
+"name": "8x25mm BC Match",
+"raw": {
+"alert": "1x",
+"base": "22",
+"bleed": "LVL 1",
+"fracture": "False",
+"mult": ".95x",
+"pen": "0.5",
+"proj": "1",
+"saBypass": "0",
+"spread": "1x",
+"ssBypass": "0",
+"statuses": "N/A"
+},
+"row": 3
+},
+{
+"name": "8x25mm BC SP",
+"raw": {
+"alert": "1x",
+"base": "22",
+"bleed": "LVL 1",
+"fracture": "False",
+"mult": "1.1x",
+"pen": "0.35",
+"proj": "1",
+"saBypass": "0",
+"spread": "1x",
+"ssBypass": "0",
+"statuses": "N/A"
+},
+"row": 4
+},
+{
+"name": "8x25mm BC P+",
+"raw": {
+"alert": "1x",
+"base": "22",
+"bleed": "LVL 2",
+"fracture": "False",
+"mult": "1.5x",
+"pen": "0.5",
+"proj": "1",
+"saBypass": "0",
+"spread": "1x",
+"ssBypass": "0",
+"statuses": "N/A"
+},
+"row": 5
+},
+{
+"name": "8x25mm BC MONO",
+"raw": {
+"alert": "1x",
+"base": "22",
+"bleed": "LVL 4",
+"fracture": "True",
+"mult": "1.5x",
+"pen": "0.8",
+"proj": "1",
+"saBypass": "0",
+"spread": "1x",
+"ssBypass": "0",
+"statuses": "N/A"
+},
+"row": 6
+},
+{
+"name": "8x25mm BC Rot",
+"raw": {
+"alert": "1x",
+"base": "22",
+"bleed": "LVL 1",
+"fracture": "False",
+"mult": "1x",
+"pen": "1",
+"proj": "1",
+"saBypass": "0.25",
+"spread": "1x",
+"ssBypass": "0",
+"statuses": "Poison(?)"
+},
+"row": 7
+},
+{
+"name": "8x25mm BC AP",
+"raw": {
+"alert": "1x",
+"base": "22",
+"bleed": "LVL 1",
+"fracture": "False",
+"mult": "1.2x",
+"pen": "0.8",
+"proj": "1",
+"saBypass": "0",
+"spread": "1x",
+"ssBypass": "0",
+"statuses": "N/A"
+},
+"row": 8
+},
+{
+"name": ".50 BC DT",
+"raw": {
+"alert": "1x",
+"base": "30",
+"bleed": "LVL 1",
+"fracture": "False",
+"mult": "1.1x",
+"pen": "0.4",
+"proj": "1",
+"saBypass": "0",
+"spread": "1x",
+"ssBypass": "0",
+"statuses": "N/A"
+},
+"row": 10
+},
+{
+"name": ".50 BC LHT-SHOT",
+"raw": {
+"alert": "1x",
+"base": "30",
+"bleed": "LVL 1",
+"fracture": "False",
+"mult": "0.9x",
+"pen": "0.4",
+"proj": "1",
+"saBypass": "0",
+"spread": "1.1x",
+"ssBypass": "0",
+"statuses": "N/A"
+},
+"row": 11
+},
+{
+"name": ".50 BC NMR",
+"raw": {
+"alert": "1x",
+"base": "30",
+"bleed": "LVL 1",
+"fracture": "False",
+"mult": "1x",
+"pen": "0.2",
+"proj": "1",
+"saBypass": "0",
+"spread": "1.1x",
+"ssBypass": "0",
+"statuses": "N/A"
+},
+"row": 12
+},
+{
+"name": "5 KG-Somafluid Slug",
+"raw": {
+"alert": "1x",
+"base": "500",
+"bleed": "LVL 1",
+"fracture": "True",
+"mult": "1x",
+"pen": "1",
+"proj": "1",
+"saBypass": "0.4",
+"spread": "1x",
+"ssBypass": "0.2",
+"statuses": "N/A"
+},
+"row": 14
+}
+]
+},
+"CellsCapulesAmpules": {
+"caliber": "Cells/Capsules",
+"items": [
+{
+"name": "Proto - LHT",
+"raw": {
+"alert": "0",
+"base": "30",
+"bleed": "N/A",
+"fracture": "False",
+"mult": "1x",
+"pen": "0.4",
+"proj": "1",
+"saBypass": "0",
+"spread": "1x",
+"ssBypass": "0",
+"statuses": "N/A"
+},
+"row": 2
+},
+{
+"name": "Proto - Poison",
+"raw": {
+"alert": "0",
+"base": "30",
+"bleed": "N/A",
+"fracture": "False",
+"mult": "0.6x",
+"pen": "0",
+"proj": "1",
+"saBypass": "0",
+"spread": "1x",
+"ssBypass": "0",
+"statuses": "Poison (.1/1, 10s)"
+},
+"row": 3
+},
+{
+"name": "Proto - MONO",
+"raw": {
+"alert": "0",
+"base": "30",
+"bleed": "N/A",
+"fracture": "True",
+"mult": "0.75x",
+"pen": "0.8",
+"proj": "4",
+"saBypass": "0",
+"spread": "1x",
+"ssBypass": "0",
+"statuses": "N/A"
+},
+"row": 4
+},
+{
+"name": "Proto - WT",
+"raw": {
+"alert": "0",
+"base": "30",
+"bleed": "N/A",
+"fracture": "False",
+"mult": "0.9x",
+"pen": "0.6",
+"proj": "1",
+"saBypass": "0",
+"spread": "1x",
+"ssBypass": "0",
+"statuses": "?"
+},
+"row": 5
+},
+{
+"name": "PTA-AMP Rot",
+"raw": {
+"alert": "0",
+"base": "100",
+"bleed": "N/A",
+"fracture": "False",
+"mult": "0.0085",
+"pen": "0",
+"proj": "1",
+"saBypass": "0",
+"spread": "1x",
+"ssBypass": "2",
+"statuses": "Poison (1/1, 20s)"
+},
+"row": 7
+},
+{
+"name": "PTA-AMP Stun",
+"raw": {
+"alert": "0",
+"base": "100",
+"bleed": "N/A",
+"fracture": "False",
+"mult": "0.0085",
+"pen": "0.1",
+"proj": "1",
+"saBypass": "0",
+"spread": "1",
+"ssBypass": "2",
+"statuses": "Stun (5s)"
+},
+"row": 8
+},
+{
+"name": "Cell",
+"raw": {
+"alert": "0",
+"base": "40",
+"bleed": "N/A",
+"fracture": "True",
+"mult": "1x",
+"pen": "1",
+"proj": "1",
+"saBypass": "0.5",
+"spread": "1x",
+"ssBypass": "3",
+"statuses": "N/A"
+},
+"row": 10
+},
+{
+"name": "Molten Cell",
+"raw": {
+"alert": "0",
+"base": "40",
+"bleed": "N/A",
+"fracture": "False",
+"mult": ".25x",
+"pen": "0.8",
+"proj": "1",
+"saBypass": "0.6",
+"spread": "1x",
+"ssBypass": "3",
+"statuses": "Burn"
+},
+"row": 11
+},
+{
+"name": "Ultra Cell",
+"raw": {
+"alert": "0",
+"base": "40",
+"bleed": "N/A",
+"fracture": "True",
+"mult": "1.5x",
+"pen": "1",
+"proj": "1x",
+"saBypass": "0.5",
+"spread": "1x",
+"ssBypass": "3",
+"statuses": "N/A"
+},
+"row": 12
+}
+]
+},
+"SIG 6.8x51mm Ammo Types": {
+"caliber": "6.8x51mm",
+"items": [
+{
+"name": "6.8x51mm SIG FMJ",
+"raw": {
+"alert": "",
+"base": "250",
+"bleed": "",
+"fracture": "True",
+"mult": "1x",
+"pen": "0.8",
+"proj": "1",
+"saBypass": "0.25",
+"shieldPierce": "True",
+"spread": "1x",
+"ssBypass": "2",
+"weakness": ""
+},
+"row": 2
+},
+{
+"name": "6.8x51mmm SIG HYBRID",
+"raw": {
+"alert": "",
+"base": "250",
+"bleed": "",
+"fracture": "True",
+"mult": "0.9x",
+"pen": "1",
+"proj": "1",
+"saBypass": "0.5",
+"shieldPierce": "True",
+"spread": "0.9x",
+"ssBypass": "3",
+"weakness": ""
+},
+"row": 3
+}
+]
+}
+}
+}

@@ -1298,3 +1298,6 @@ body.light .admin .dform input:not([type=checkbox]):not([type=color]):not([type=
 .inctot b { color: #fff; }
 .incown { margin: 0 0 10px; font-size: 12px; }
 .incown > summary { cursor: pointer; color: #f2e86b; font-weight: bold; font-size: 11px; padding: 2px 0; }
+.shlist { max-height: 260px; overflow: auto; margin: 6px 0; text-align: left; }
+.shrow { display: block; padding: 3px 0; line-height: 1.35; cursor: pointer; }
+.shrow input { vertical-align: middle; }
