@@ -64,6 +64,17 @@
   ],
   "updated": 1795494123
  },
+ "b|scavengers|forest dwellers": {
+  "desc": "None available",
+  "stats": {
+   "_PICFRAME": "100 100 1.1|50 0 1"
+  },
+  "imgs": [
+   "https://pda-tracker.gabewantsthewant.workers.dev/img/eb7659db953de63e.webp",
+   "https://pda-tracker.gabewantsthewant.workers.dev/img/f1c0ee6f26800c5d.webp"
+  ],
+  "updated": 1796094843
+ },
  "b|scavengers|tony": {
   "desc": "tony himself is not very recognized by anyone, having completed no major achievement for such possibilities. he is more overshadowed by his older brother, who plays in a rather popular rock band. unfortunate for him... i wouldn't blame you if you didn't know him either.\n\nhowever, tony doesn't let that be an issue. he has a lot of connections, despite his arrogant attitude. most notably is his friendship with ms. doe, a well known great sharpshooter. i think everyone knows her, no need to detail anything. though seemingly, they have been interacting less as of recently.\n\nhe goes around districts, competing in golfing contests. though only at the middle point of his career, he's been starting to gather up significant wins, unlike before. he was a bit laughed at when he started, losing a lot, but i think that's how it is when you're new to something.\n\nhe is trying to make a name for himself in the golfing industry, using his trusty golf club given to him by his father. not bad at all i'd say, jealous of him even.",
   "stats": {
