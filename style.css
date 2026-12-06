@@ -1301,3 +1301,6 @@ body.light .admin .dform input:not([type=checkbox]):not([type=color]):not([type=
 .shlist { max-height: 260px; overflow: auto; margin: 6px 0; text-align: left; }
 .shrow { display: block; padding: 3px 0; line-height: 1.35; cursor: pointer; }
 .shrow input { vertical-align: middle; }
+#screen.pg-soft :is(.pprev .preview, .edata .ename, .edata .ebody, .pdesc > :not(.dhead)) { animation: pgSoft .2s ease-out; }
+@keyframes pgSoft { from { opacity: .2; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { #screen.pg-soft * { animation: none !important; } }

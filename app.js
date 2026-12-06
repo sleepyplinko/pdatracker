@@ -601,12 +601,15 @@
     ghost.classList.add("pg-out");
     setTimeout(() => { ghost.remove(); screen.classList.remove("pg-in"); }, 340);
   }
+  let softNav = false, softT = 0;
   const BASE_TITLE = document.title;
   function render() {
-    const nav = navSig(), ghost = lastNav !== null && nav !== lastNav && !keeping ? startTransition() : null;
+    const nav = navSig(), soft = softNav; softNav = false;
+    const ghost = lastNav !== null && nav !== lastNav && !keeping && !soft ? startTransition() : null;
     lastNav = nav;
     renderAndRestore();
     finishTransition(ghost);
+    if (soft && settings.pageAnim !== false) { screen.classList.remove("pg-soft"); void screen.offsetWidth; screen.classList.add("pg-soft"); clearTimeout(softT); softT = setTimeout(() => screen.classList.remove("pg-soft"), 220); }
     syncURL();
   }
   function syncURL() {
@@ -4208,7 +4211,7 @@ Built with AI (Claude).`;
     const doc = t.closest("[data-open-doc]") || t.closest("[data-docnav]");
     if (doc) { if (doc.dataset.docnav) { play("click"); detail = { type: "doc", id: doc.dataset.docnav }; render(); } else openDetail("doc", doc.dataset.openDoc); return; }
     const member = t.closest("[data-member]") || t.closest(".arrow[data-person]");
-    if (member) { play("click"); imgIndex = 0; detail = { type: "person", id: member.dataset.member || member.dataset.person }; render(); return; }
+    if (member) { play("click"); imgIndex = 0; detail = { type: "person", id: member.dataset.member || member.dataset.person }; softNav = true; render(); return; }
     const person = t.closest("[data-open]") || t.closest("[data-person]");
     if (person) { openDetail("person", person.dataset.open || person.dataset.person); return; }
 
