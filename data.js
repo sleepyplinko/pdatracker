@@ -5315,10 +5315,10 @@ const PDA_DATA = {
     ]},
     { name: "Miscellaneous", color: "#ffffff", bg: "#141414", entries: [
       Object.assign(G("Mill Men", [
-        P("Mill Man",   { Health: 120, Speed: 0.875, Defense: 30 },
+        P("Masked Mill Man", { Health: 120, Speed: 0.875, Defense: 30 },
           { Strength: "0.3x", "Aim Time Multiplier": "2x", "Reload Speed Multiplier": "1.4x" },
           [W("SIG Sauer P250"), A("9x19mm PSO gzh"), M("17rnd SIG SAUER Mag")]),
-        P("Mill Man 2", { Health: 120, Speed: 0.875, Defense: 30 },
+        P("Angry Mill Man",  { Health: 120, Speed: 0.875, Defense: 30 },
           { Strength: "0.3x", "Aim Time Multiplier": "2x", "Reload Speed Multiplier": "1.4x" },
           [W("UZI"), A(".45ACP Match FMJ"), M("30rnd Uzi Mag")])
       ]), { hidden: true, desc: "Not an entry in the in-game PDA." }),
