@@ -2964,7 +2964,7 @@ const BEST_FIRST = 30;
     </div></div>`;
   }
   const shKey = t => String(t || "").toLowerCase().replace(/[^a-z0-9]/g, "").replace(/mm/g, "m");
-  const shItem = t => String(t || "").toLowerCase().replace(/m{2,}/g, "mm").replace(/[^a-z0-9.\/+]/g, "");
+  const shItem = t => String(t || "").toLowerCase().replace(/^5\.46x39/, "5.45x39").replace(/m{2,}/g, "mm").replace(/[^a-z0-9.\/+]/g, "");
   const shSame = (k, x, y) => { x = String(x == null ? "" : x).trim(); y = String(y == null ? "" : y).trim(); if (x.toLowerCase() === y.toLowerCase()) return true; const a = ammoNum(x), b = ammoNum(y); if (a != null && b != null && a === b && !/[%*]/.test(x + y)) return true; return k === "alert" && (a || 0) === (b || 0); };
   function sheetDiff() {
     const d = adm.sheet; if (!d || !d.sheets) return null;

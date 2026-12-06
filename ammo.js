@@ -2726,7 +2726,7 @@ const PDA_AMMO = {
      "trueOnDirect": false
     },
     {
-     "name": "5.46x39mm PRS GS",
+     "name": "5.45x39mm PRS GS",
      "raw": {
       "base": "52",
       "mult": "1.6x",
