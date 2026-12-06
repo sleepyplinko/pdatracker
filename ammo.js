@@ -1183,7 +1183,7 @@ const PDA_AMMO = {
       "spread": "1.25x",
       "proj": "1",
       "pen": "0.4",
-      "fracture": "True",
+      "fracture": "False",
       "shieldPierce": "",
       "bleed": "LVL 1",
       "saBypass": "",
@@ -1197,16 +1197,7 @@ const PDA_AMMO = {
      "proj": 1.0,
      "pen": 0.4,
      "saBypass": 0,
-     "trueOnDirect": false,
-     "altName": "10x25mm Heavy RN",
-     "fix": [
-      {
-       "key": "fracture",
-       "stat": "Fracture",
-       "was": "False",
-       "now": "True"
-      }
-     ]
+     "trueOnDirect": false
     },
     {
      "name": "10x25mm Match",
@@ -2249,7 +2240,7 @@ const PDA_AMMO = {
       "proj": "8",
       "pen": "0",
       "shieldPierce": "",
-      "fracture": "True",
+      "fracture": "",
       "bleed": "",
       "saBypass": "",
       "ssBypass": "",
@@ -2276,7 +2267,7 @@ const PDA_AMMO = {
       "proj": "1",
       "pen": "0.8",
       "shieldPierce": "",
-      "fracture": "True",
+      "fracture": "",
       "bleed": "",
       "saBypass": "0.15",
       "ssBypass": "",
@@ -2303,7 +2294,7 @@ const PDA_AMMO = {
       "proj": "8",
       "pen": "0",
       "shieldPierce": "",
-      "fracture": "True",
+      "fracture": "",
       "bleed": "",
       "saBypass": "",
       "ssBypass": "",
@@ -2383,7 +2374,7 @@ const PDA_AMMO = {
       "spread": "0.7x",
       "proj": "1",
       "pen": "0.7",
-      "fracture": "True",
+      "fracture": "",
       "bleed": "",
       "saBypass": "",
       "ssBypass": "",
@@ -2396,15 +2387,7 @@ const PDA_AMMO = {
      "proj": 1.0,
      "pen": 0.7,
      "saBypass": 0,
-     "trueOnDirect": false,
-     "fix": [
-      {
-       "key": "fracture",
-       "stat": "Fracture",
-       "was": "",
-       "now": "True"
-      }
-     ]
+     "trueOnDirect": false
     },
     {
      "name": "5.56x45mm M855",
@@ -3122,7 +3105,7 @@ const PDA_AMMO = {
       "proj": "1",
       "pen": "0.55",
       "shieldPierce": "",
-      "fracture": "True",
+      "fracture": "",
       "bleed": "LVL 2",
       "saBypass": "",
       "ssBypass": "",
@@ -4006,7 +3989,7 @@ const PDA_AMMO = {
       "spread": "1x",
       "proj": "1",
       "pen": "0.7",
-      "shieldPierce": "",
+      "shieldPierce": "True",
       "fracture": "True",
       "bleed": "LVL 1",
       "saBypass": "0.1",
@@ -4020,15 +4003,7 @@ const PDA_AMMO = {
      "proj": 1.0,
      "pen": 0.7,
      "saBypass": 0.1,
-     "trueOnDirect": false,
-     "fix": [
-      {
-       "key": "shieldPierce",
-       "stat": "Shield piercing",
-       "was": "True",
-       "now": "—"
-      }
-     ]
+     "trueOnDirect": false
     },
     {
      "name": ".308 AP",
@@ -4062,7 +4037,7 @@ const PDA_AMMO = {
       "spread": "1.2x",
       "proj": "1",
       "pen": "0.35",
-      "shieldPierce": "",
+      "shieldPierce": "True",
       "fracture": "True",
       "bleed": "LVL 1",
       "saBypass": "0.1",
@@ -4076,15 +4051,7 @@ const PDA_AMMO = {
      "proj": 1.0,
      "pen": 0.35,
      "saBypass": 0.1,
-     "trueOnDirect": false,
-     "fix": [
-      {
-       "key": "shieldPierce",
-       "stat": "Shield piercing",
-       "was": "True",
-       "now": "—"
-      }
-     ]
+     "trueOnDirect": false
     },
     {
      "name": ".308 POIS",
@@ -4094,8 +4061,8 @@ const PDA_AMMO = {
       "spread": "1x",
       "proj": "1",
       "pen": "0.5",
-      "shieldPierce": "True",
-      "fracture": "True",
+      "shieldPierce": "",
+      "fracture": "",
       "bleed": "",
       "saBypass": "0.1",
       "ssBypass": "1",
@@ -4121,12 +4088,12 @@ const PDA_AMMO = {
       "spread": "1x",
       "proj": "1",
       "pen": "0.5",
-      "shieldPierce": "True",
-      "fracture": "True",
+      "shieldPierce": "",
+      "fracture": "",
       "bleed": "",
       "saBypass": "0.1",
       "ssBypass": "1",
-      "weakness": "True",
+      "weakness": "",
       "statuses": "Weakness (30s)",
       "alert": "0"
      },
@@ -4421,7 +4388,7 @@ const PDA_AMMO = {
       "ssBypass": "4",
       "statuses": "Weakness (10s)",
       "alert": "-0.5",
-      "weakness": "True"
+      "weakness": ""
      },
      "base": 200.0,
      "mult": 1.0,
@@ -4429,16 +4396,7 @@ const PDA_AMMO = {
      "proj": 1.0,
      "pen": 0.8,
      "saBypass": 0.15,
-     "trueOnDirect": false,
-     "altName": "12.7x55mm STs-130PU",
-     "fix": [
-      {
-       "key": "weakness",
-       "stat": "Causes weakness",
-       "was": "",
-       "now": "True"
-      }
-     ]
+     "trueOnDirect": false
     },
     {
      "name": "12.7x55 STS-130",
@@ -4455,7 +4413,7 @@ const PDA_AMMO = {
       "ssBypass": "3",
       "statuses": "Weakness (10s)",
       "alert": "0",
-      "weakness": "True"
+      "weakness": ""
      },
      "base": 200.0,
      "mult": 1.03,
@@ -4463,16 +4421,7 @@ const PDA_AMMO = {
      "proj": 1.0,
      "pen": 0.8,
      "saBypass": 0.2,
-     "trueOnDirect": false,
-     "altName": "12.7x55mm STs-130",
-     "fix": [
-      {
-       "key": "weakness",
-       "stat": "Causes weakness",
-       "was": "",
-       "now": "True"
-      }
-     ]
+     "trueOnDirect": false
     },
     {
      "name": "12.7x55 STS-130PT2",
@@ -4489,7 +4438,7 @@ const PDA_AMMO = {
       "ssBypass": "3",
       "statuses": "Weakness (10s)",
       "alert": "0",
-      "weakness": "True"
+      "weakness": ""
      },
      "base": 200.0,
      "mult": 1.15,
@@ -4497,16 +4446,7 @@ const PDA_AMMO = {
      "proj": 1.0,
      "pen": 1.0,
      "saBypass": 0.15,
-     "trueOnDirect": false,
-     "altName": "12.7x55mm STs-130PT2",
-     "fix": [
-      {
-       "key": "weakness",
-       "stat": "Causes weakness",
-       "was": "",
-       "now": "True"
-      }
-     ]
+     "trueOnDirect": false
     },
     {
      "name": "12.7x55 STS-130VPS",
@@ -4523,7 +4463,7 @@ const PDA_AMMO = {
       "ssBypass": "6",
       "statuses": "Weakness (10s)",
       "alert": "0",
-      "weakness": "True"
+      "weakness": ""
      },
      "base": 200.0,
      "mult": 1.25,
@@ -4531,16 +4471,7 @@ const PDA_AMMO = {
      "proj": 1.0,
      "pen": 1.0,
      "saBypass": 0.25,
-     "trueOnDirect": false,
-     "altName": "12.7x55mm STs-130VPS",
-     "fix": [
-      {
-       "key": "weakness",
-       "stat": "Causes weakness",
-       "was": "",
-       "now": "True"
-      }
-     ]
+     "trueOnDirect": false
     }
    ],
    "notes": []
@@ -5212,7 +5143,7 @@ const PDA_AMMO = {
       "ssBypass": "5",
       "statuses": "Enervated (10s), Weakness (30s), Stun (10s)",
       "alert": "0",
-      "weakness": "True"
+      "weakness": ""
      },
      "base": 350.0,
      "mult": 1.0,
@@ -5220,16 +5151,7 @@ const PDA_AMMO = {
      "proj": 1.0,
      "pen": 1.0,
      "saBypass": 0.5,
-     "trueOnDirect": false,
-     "altName": ".50 BMG TRACER M1",
-     "fix": [
-      {
-       "key": "weakness",
-       "stat": "Causes weakness",
-       "was": "",
-       "now": "True"
-      }
-     ]
+     "trueOnDirect": false
     },
     {
      "name": "50 BMG M21",
@@ -5245,7 +5167,7 @@ const PDA_AMMO = {
       "ssBypass": "5",
       "statuses": "Enervated (10s), Weakness (30s), Stun (10s)",
       "alert": "0",
-      "weakness": "True"
+      "weakness": ""
      },
      "base": 350.0,
      "mult": 1.0,
@@ -5253,16 +5175,7 @@ const PDA_AMMO = {
      "proj": 1.0,
      "pen": 1.0,
      "saBypass": 0.5,
-     "trueOnDirect": false,
-     "altName": ".50 BMG M21",
-     "fix": [
-      {
-       "key": "weakness",
-       "stat": "Causes weakness",
-       "was": "",
-       "now": "True"
-      }
-     ]
+     "trueOnDirect": false
     },
     {
      "name": "50 BMG M33",
@@ -5278,7 +5191,7 @@ const PDA_AMMO = {
       "ssBypass": "5",
       "statuses": "Enervated (10s), Weakness (30s), Stun (10s)",
       "alert": "0",
-      "weakness": "True"
+      "weakness": ""
      },
      "base": 350.0,
      "mult": 0.75,
@@ -5286,16 +5199,7 @@ const PDA_AMMO = {
      "proj": 1.0,
      "pen": 1.0,
      "saBypass": 0.5,
-     "trueOnDirect": false,
-     "altName": ".50 BMG M33",
-     "fix": [
-      {
-       "key": "weakness",
-       "stat": "Causes weakness",
-       "was": "",
-       "now": "True"
-      }
-     ]
+     "trueOnDirect": false
     },
     {
      "name": "50 BMG SLAP-T",
@@ -5311,7 +5215,7 @@ const PDA_AMMO = {
       "ssBypass": "10",
       "statuses": "Enervated (10s), Weakness (30s), Stun (10s)",
       "alert": "0",
-      "weakness": "True"
+      "weakness": ""
      },
      "base": 350.0,
      "mult": 0.8,
@@ -5319,16 +5223,7 @@ const PDA_AMMO = {
      "proj": 1.0,
      "pen": 1.0,
      "saBypass": 1.0,
-     "trueOnDirect": false,
-     "altName": ".50 BMG SABOTED LIGHT ARMOR PENETRATOR TRACER (SLAP-T), M962",
-     "fix": [
-      {
-       "key": "weakness",
-       "stat": "Causes weakness",
-       "was": "",
-       "now": "True"
-      }
-     ]
+     "trueOnDirect": false
     },
     {
      "name": ".50 BMG BALL M2",
@@ -5344,7 +5239,7 @@ const PDA_AMMO = {
       "ssBypass": "5",
       "statuses": "Enervated (10s), Weakness (30s), Stun (10s)",
       "alert": "0",
-      "weakness": "True"
+      "weakness": ""
      },
      "base": 350.0,
      "mult": 1.3,
@@ -5352,15 +5247,7 @@ const PDA_AMMO = {
      "proj": 1.0,
      "pen": 0.5,
      "saBypass": 0.5,
-     "trueOnDirect": false,
-     "fix": [
-      {
-       "key": "weakness",
-       "stat": "Causes weakness",
-       "was": "",
-       "now": "True"
-      }
-     ]
+     "trueOnDirect": false
     },
     {
      "name": ".50 BMG SABOTED LIGHT ARMOR PENETRATOR SLAP",
@@ -5370,12 +5257,12 @@ const PDA_AMMO = {
       "spread": "1.5x",
       "proj": "1",
       "pen": "1",
-      "shieldPierce": "True",
-      "fracture": "True",
+      "shieldPierce": "",
+      "fracture": "",
       "bleed": "LVL 5",
       "saBypass": "1",
       "ssBypass": "10",
-      "weakness": "True",
+      "weakness": "",
       "statuses": "Stun (10s), Weakness (30s), Enervated (10s)",
       "alert": "0"
      },
@@ -5404,8 +5291,8 @@ const PDA_AMMO = {
       "spread": "0.9x",
       "proj": "1",
       "pen": "0.8",
-      "shieldPierce": "True",
-      "fracture": "True",
+      "shieldPierce": "",
+      "fracture": "",
       "bleed": "",
       "saBypass": "0.25",
       "ssBypass": "2",
@@ -5430,8 +5317,8 @@ const PDA_AMMO = {
       "spread": "0.9x",
       "proj": "1",
       "pen": "0.7",
-      "shieldPierce": "True",
-      "fracture": "True",
+      "shieldPierce": "",
+      "fracture": "",
       "bleed": "",
       "saBypass": "0.25",
       "ssBypass": "2",
@@ -5464,7 +5351,7 @@ const PDA_AMMO = {
       "spread": "1x",
       "proj": "1",
       "pen": "100%*",
-      "fracture": "",
+      "fracture": "True",
       "bleed": "",
       "saBypass": "100%*",
       "ssBypass": "",
@@ -5477,15 +5364,7 @@ const PDA_AMMO = {
      "proj": 1.0,
      "pen": 1.0,
      "saBypass": 1.0,
-     "trueOnDirect": true,
-     "fix": [
-      {
-       "key": "fracture",
-       "stat": "Fracture",
-       "was": "True",
-       "now": "—"
-      }
-     ]
+     "trueOnDirect": true
     },
     {
      "name": "40x46mm M406 (HE)",
@@ -5495,7 +5374,7 @@ const PDA_AMMO = {
       "spread": "1x",
       "proj": "1",
       "pen": "100%*",
-      "fracture": "",
+      "fracture": "True",
       "bleed": "",
       "saBypass": "100%*",
       "ssBypass": "",
@@ -5508,15 +5387,7 @@ const PDA_AMMO = {
      "proj": 1.0,
      "pen": 1.0,
      "saBypass": 1.0,
-     "trueOnDirect": true,
-     "fix": [
-      {
-       "key": "fracture",
-       "stat": "Fracture",
-       "was": "True",
-       "now": "—"
-      }
-     ]
+     "trueOnDirect": true
     },
     {
      "name": "40x46mm MP-APERS",
@@ -5526,7 +5397,7 @@ const PDA_AMMO = {
       "spread": "4x",
       "proj": "15",
       "pen": "0.5",
-      "fracture": "True",
+      "fracture": "",
       "bleed": "",
       "saBypass": "",
       "ssBypass": "",
@@ -5539,16 +5410,7 @@ const PDA_AMMO = {
      "proj": 15.0,
      "pen": 0.5,
      "saBypass": 0,
-     "trueOnDirect": false,
-     "altName": "40x46mm M576 (MP-APERS)",
-     "fix": [
-      {
-       "key": "fracture",
-       "stat": "Fracture",
-       "was": "",
-       "now": "True"
-      }
-     ]
+     "trueOnDirect": false
     },
     {
      "name": "40x46mm Grenade",
@@ -5595,7 +5457,7 @@ const PDA_AMMO = {
       "spread": "1x",
       "proj": "1",
       "pen": "100%*",
-      "fracture": "",
+      "fracture": "True",
       "bleed": "",
       "saBypass": "100*",
       "ssBypass": "6*",
@@ -5608,16 +5470,7 @@ const PDA_AMMO = {
      "proj": 1.0,
      "pen": 1.0,
      "saBypass": 1.0,
-     "trueOnDirect": true,
-     "altName": "ANTI-PERSONNEL MISSILE",
-     "fix": [
-      {
-       "key": "fracture",
-       "stat": "Fracture",
-       "was": "True",
-       "now": "—"
-      }
-     ]
+     "trueOnDirect": true
     },
     {
      "name": "CLOCKWORK MISSILE",
@@ -5915,7 +5768,7 @@ const PDA_AMMO = {
       "ssBypass": "3",
       "statuses": "N/A",
       "alert": "0",
-      "weakness": "True"
+      "weakness": ""
      },
      "base": 40.0,
      "mult": 1.5,
@@ -5923,16 +5776,7 @@ const PDA_AMMO = {
      "proj": 1.0,
      "pen": 1.0,
      "saBypass": 0.5,
-     "trueOnDirect": false,
-     "altName": "ULTRA CELL",
-     "fix": [
-      {
-       "key": "weakness",
-       "stat": "Causes weakness",
-       "was": "",
-       "now": "True"
-      }
-     ]
+     "trueOnDirect": false
     },
     {
      "name": "PTA-AMP CZ",
@@ -6047,7 +5891,7 @@ const PDA_AMMO = {
       "spread": "1x",
       "proj": "1",
       "pen": "1",
-      "shieldPierce": "True",
+      "shieldPierce": "",
       "fracture": "",
       "bleed": "",
       "saBypass": "",
@@ -6073,12 +5917,12 @@ const PDA_AMMO = {
       "spread": "1x",
       "proj": "1",
       "pen": "0",
-      "shieldPierce": "True",
-      "fracture": "True",
+      "shieldPierce": "",
+      "fracture": "",
       "bleed": "",
       "saBypass": "",
       "ssBypass": "",
-      "weakness": "True",
+      "weakness": "",
       "statuses": "Stun (4s), Weakness (1.25s)",
       "alert": "0"
      },
@@ -6438,7 +6282,7 @@ const PDA_AMMO = {
       "spread": "1.1x",
       "proj": "1",
       "pen": "0.75",
-      "shieldPierce": "True",
+      "shieldPierce": "",
       "fracture": "",
       "bleed": "",
       "saBypass": "",
@@ -6559,7 +6403,7 @@ const PDA_AMMO = {
       "spread": "1x",
       "proj": "1",
       "pen": "0.6",
-      "shieldPierce": "True",
+      "shieldPierce": "",
       "fracture": "",
       "bleed": "",
       "saBypass": "",
@@ -6585,8 +6429,8 @@ const PDA_AMMO = {
       "spread": "0.65x",
       "proj": "1",
       "pen": "0.8",
-      "shieldPierce": "True",
-      "fracture": "True",
+      "shieldPierce": "",
+      "fracture": "",
       "bleed": "",
       "saBypass": "",
       "ssBypass": "",
@@ -6611,7 +6455,7 @@ const PDA_AMMO = {
       "spread": "1x",
       "proj": "1",
       "pen": "0.2",
-      "shieldPierce": "True",
+      "shieldPierce": "",
       "fracture": "",
       "bleed": "",
       "saBypass": "",
@@ -6637,8 +6481,8 @@ const PDA_AMMO = {
       "spread": "0.65x",
       "proj": "1",
       "pen": "1",
-      "shieldPierce": "True",
-      "fracture": "True",
+      "shieldPierce": "",
+      "fracture": "",
       "bleed": "",
       "saBypass": "",
       "ssBypass": "5",
@@ -6663,7 +6507,7 @@ const PDA_AMMO = {
       "spread": "0.65x",
       "proj": "1",
       "pen": "0.4",
-      "shieldPierce": "True",
+      "shieldPierce": "",
       "fracture": "",
       "bleed": "",
       "saBypass": "",
@@ -6697,12 +6541,12 @@ const PDA_AMMO = {
       "spread": "1x",
       "proj": "1",
       "pen": "0",
-      "shieldPierce": "True",
+      "shieldPierce": "",
       "fracture": "",
       "bleed": "",
       "saBypass": "",
       "ssBypass": "",
-      "weakness": "True",
+      "weakness": "",
       "statuses": "Weakness (0.1/1s, 30s)",
       "alert": "0"
      },
@@ -6723,12 +6567,12 @@ const PDA_AMMO = {
       "spread": "0.65x",
       "proj": "1",
       "pen": "0.5",
-      "shieldPierce": "True",
-      "fracture": "True",
+      "shieldPierce": "",
+      "fracture": "",
       "bleed": "",
       "saBypass": "",
       "ssBypass": "",
-      "weakness": "True",
+      "weakness": "",
       "statuses": "Weakness (0.1/1s, 30s)",
       "alert": "0"
      },
@@ -6749,8 +6593,8 @@ const PDA_AMMO = {
       "spread": "1x",
       "proj": "1",
       "pen": "0.8",
-      "shieldPierce": "True",
-      "fracture": "True",
+      "shieldPierce": "",
+      "fracture": "",
       "bleed": "",
       "saBypass": "",
       "ssBypass": "2",
@@ -6775,8 +6619,8 @@ const PDA_AMMO = {
       "spread": "0.65x",
       "proj": "1",
       "pen": "0.5",
-      "shieldPierce": "True",
-      "fracture": "True",
+      "shieldPierce": "",
+      "fracture": "",
       "bleed": "",
       "saBypass": "0.15",
       "ssBypass": "5",
@@ -6809,8 +6653,8 @@ const PDA_AMMO = {
       "spread": "1x",
       "proj": "1",
       "pen": "1",
-      "shieldPierce": "True",
-      "fracture": "True",
+      "shieldPierce": "",
+      "fracture": "",
       "bleed": "LVL 10",
       "saBypass": "1",
       "ssBypass": "1000",
@@ -6843,12 +6687,12 @@ const PDA_AMMO = {
       "spread": "0.9x",
       "proj": "1",
       "pen": "1",
-      "shieldPierce": "True",
-      "fracture": "True",
+      "shieldPierce": "",
+      "fracture": "",
       "bleed": "",
       "saBypass": "0.2",
       "ssBypass": "",
-      "weakness": "True",
+      "weakness": "",
       "statuses": "Burn (6/0.5s, 10s), Weakness (2/0.5s, 60s)",
       "alert": "0"
      },
@@ -6870,12 +6714,12 @@ const PDA_AMMO = {
       "spread": "0.9x",
       "proj": "1",
       "pen": "1",
-      "shieldPierce": "True",
-      "fracture": "True",
+      "shieldPierce": "",
+      "fracture": "",
       "bleed": "",
       "saBypass": "0.2",
       "ssBypass": "",
-      "weakness": "True",
+      "weakness": "",
       "statuses": "Bleed (3/0.5s, 30s), Weakness (1/0.5s, 10s)",
       "alert": "0"
      },
