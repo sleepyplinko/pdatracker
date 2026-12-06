@@ -3,7 +3,7 @@ const PDA_CHANGELOG = [
     "Calculator: 44 ammo rounds corrected (‡ shows what changed)",
     "Calculator: 41 more rounds, incl. 9x19mm FXX2, 5.56x45mm INC+, .950 JDJ",
     "Calculator: PTA-AMP Rot and Stun no longer do almost 0 damage",
-    "Mill Man and Mill Man 2 under Miscellaneous (not PDA entries, so they don't count)"
+    "Mill Men under Miscellaneous (not PDA entries, so they don't count)"
   ]},
   { date: "2026-11-28", items: [
     "Faster: pictures stay saved after updates",

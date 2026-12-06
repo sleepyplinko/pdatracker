@@ -201,10 +201,10 @@
       if (Array.isArray(r.members)) {
         const card = { kind: "group", name: r.name, img: r.img, desc: r.desc, members: [] };
 
-        card.entry = add({ name: r.name, id: cardId, section: "bio", group: g.name, groupIndex: gi, card, isCard: true });
+        card.entry = add({ name: r.name, id: cardId, section: "bio", group: g.name, groupIndex: gi, card, isCard: true, ...(r.hidden ? { hidden: true } : {}) });
 
         card.members = r.members.map(m => {
-          const v = { ...norm(m), id: `${cardId}|${slug(norm(m).name)}`, trackId: cardId,
+          const v = { ...norm(m), ...(r.hidden ? { hidden: true } : {}), id: `${cardId}|${slug(norm(m).name)}`, trackId: cardId,
                       section: "bio", group: g.name, groupIndex: gi, card };
           byId.set(v.id, v); people.push(v);
           return v;
