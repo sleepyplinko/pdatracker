@@ -4,7 +4,7 @@ const PDA_CHANGELOG = [
   ]},
   { date: "2026-12-05", items: [
     "Smoother switching between people on one card",
-    "Calculator: 44 ammo rounds corrected (‡ shows what changed)",
+    "Calculator: 26 ammo rounds corrected (‡ shows what changed)",
     "Calculator: 41 more rounds, incl. 9x19mm FXX2, 5.56x45mm INC+, .950 JDJ",
     "Calculator: PTA-AMP Rot and Stun no longer do almost 0 damage",
     "Mill Men under Miscellaneous (not PDA entries, so they don't count)"
