@@ -5314,12 +5314,14 @@ const PDA_DATA = {
         [W("WC BAZOOKA"), A("ANTI-PERSONNEL MISSILE")])
     ]},
     { name: "Miscellaneous", color: "#ffffff", bg: "#141414", entries: [
-      Object.assign(P("Mill Man", { Health: 120, Speed: 0.875, Defense: 30 },
-        { Strength: "0.3x", "Aim Time Multiplier": "2x", "Reload Speed Multiplier": "1.4x" },
-        [W("SIG Sauer P250"), A("9x19mm PSO gzh"), M("17rnd SIG SAUER Mag")]), { hidden: true, desc: "Not an entry in the in-game PDA." }),
-      Object.assign(P("Mill Man 2", { Health: 120, Speed: 0.875, Defense: 30 },
-        { Strength: "0.3x", "Aim Time Multiplier": "2x", "Reload Speed Multiplier": "1.4x" },
-        [W("UZI"), A(".45ACP Match FMJ"), M("30rnd Uzi Mag")]), { hidden: true, desc: "Not an entry in the in-game PDA." }),
+      Object.assign(G("Mill Men", [
+        P("Masked Mill Man", { Health: 120, Speed: 0.875, Defense: 30 },
+          { Strength: "0.3x", "Aim Time Multiplier": "2x", "Reload Speed Multiplier": "1.4x" },
+          [W("SIG Sauer P250"), A("9x19mm PSO gzh"), M("17rnd SIG SAUER Mag")]),
+        P("Angry Mill Man",  { Health: 120, Speed: 0.875, Defense: 30 },
+          { Strength: "0.3x", "Aim Time Multiplier": "2x", "Reload Speed Multiplier": "1.4x" },
+          [W("UZI"), A(".45ACP Match FMJ"), M("30rnd Uzi Mag")])
+      ]), { hidden: true, desc: "Not an entry in the in-game PDA." }),
       P("Monolithic Guardian", { Health: 140, Speed: 0.9, Defense: 27, "Explosive Resistance": 50 },
         { Strength: "0.3x", "Aim Time Multiplier": "1.5x" },
         [W("HENRY 45-70")]),
