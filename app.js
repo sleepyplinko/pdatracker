@@ -1751,7 +1751,9 @@
       return ammo ? `<div class="ammocard"><b>${esc(ammo.name)}</b> <span class="dim">${esc(ammo.caliber)} · ${esc(ammo.section)}</span>
       <div class="ammoraw">${Object.entries({ "Base Damage": "base", "Damage Mult": "mult", "Spread Multiplier": "spread", "# of Projectiles": "proj", "Armor Pen": "pen", "Shield Piercing": "shieldPierce", "Fracture": "fracture", "Causes Bleed": "bleed", "Super Armor Bypass": "saBypass", "Supershield Bypass": "ssBypass", "Causes Weakness": "weakness", "Statuses": "statuses", "Alert Radius Mult": "alert" })
         .filter(([, k]) => k in ammo.raw).map(([l, k]) => `<span><i>${l}</i>: ${esc(ammo.raw[k] === "" ? "—" : ammo.raw[k])}</span>`).join("")}</div>
-      ${ammo.notes && ammo.notes.length ? `<div class="dim">${ammo.notes.map(n => "* " + esc(n)).join("<br>")}</div>` : ""}</div>` : "";
+      ${ammo.notes && ammo.notes.length ? `<div class="dim">${ammo.notes.map(n => "* " + esc(n)).join("<br>")}</div>` : ""}
+      ${ammo.codeFix && ammo.codeFix.length ? `<div class="dim">‡ Fixed from the game's code${ammo.codeName && ammo.codeName !== ammo.name ? ` (in game: ${esc(ammo.codeName)})` : ""}: ${ammo.codeFix.map(f => `${esc(f.stat)} ${esc(f.chart || "—")} → ${esc(f.code || "—")}`).join(", ")}</div>` : ""}
+      ${ammo.fromCode ? `<div class="dim">‡ Not on the ammo chart; stats taken from the game's code${ammo.unobtainable ? " (marked unobtainable there)" : ""}.</div>` : ""}</div>` : "";
     }
 
     function resultHTML(X, pfx, title, win) {
@@ -1794,7 +1796,7 @@
         const isBest = k != null && k === X.bestK;
         const kk = k ? (kb ? `${k} <small class="dim">(${kb}+${k - kb})</small>` : k) : "—";
         const t = X.ttkOf(k);
-        return `<tr class="${X.ammo && a.key === X.ammo.key ? "on" : ""}${isBest ? " best" : ""}" data-dmgammo="${pfx}${esc(a.key)}"><td>${isBest ? '<span class="bestchip">BEST</span> ' : ""}${esc(a.name)}${a.edited ? ` <span class="aed" title="${esc(a.note ? "Corrected by the site's admins: " + a.note : "Corrected by the site's admins")}">✎</span>` : ""}</td><td>${fmt2(s.dmg)}</td><td><b>${fmt2(s.final)}</b></td><td>${kk}</td><td>${t != null ? fmt2(t) + "s" : "—"}</td><td>${a.pen != null ? fmt2(a.pen * 100) + "%" + (a.trueOnDirect ? "*" : "") : esc(a.raw.pen || "")}</td><td>${a.saBypass ? fmt2(a.saBypass * 100) + "%" : ""}</td><td>${esc(xnum(a.raw.ssBypass) ? a.raw.ssBypass : "")}</td><td>${esc([a.raw.bleed && a.raw.bleed !== "NO" ? "Bleed " + a.raw.bleed : "", a.raw.fracture === "True" ? "Fracture" : "", a.raw.weakness === "True" ? "Weakness" : "", a.raw.statuses && !/^(N\/A|)$/.test(a.raw.statuses) ? a.raw.statuses : ""].filter(Boolean).join(", "))}</td></tr>`;
+        return `<tr class="${X.ammo && a.key === X.ammo.key ? "on" : ""}${isBest ? " best" : ""}" data-dmgammo="${pfx}${esc(a.key)}"><td>${isBest ? '<span class="bestchip">BEST</span> ' : ""}${esc(a.name)}${a.codeFix || a.fromCode ? ` <span class="aed" title="${esc(a.fromCode ? "Not on the ammo chart: stats from the game's code" : "Fixed from the game's code: " + a.codeFix.map(f => f.stat + " " + (f.chart || "—") + " → " + (f.code || "—")).join(", "))}">‡</span>` : ""}${a.edited ? ` <span class="aed" title="${esc(a.note ? "Corrected by the site's admins: " + a.note : "Corrected by the site's admins")}">✎</span>` : ""}</td><td>${fmt2(s.dmg)}</td><td><b>${fmt2(s.final)}</b></td><td>${kk}</td><td>${t != null ? fmt2(t) + "s" : "—"}</td><td>${a.pen != null ? fmt2(a.pen * 100) + "%" + (a.trueOnDirect ? "*" : "") : esc(a.raw.pen || "")}</td><td>${a.saBypass ? fmt2(a.saBypass * 100) + "%" : ""}</td><td>${esc(xnum(a.raw.ssBypass) ? a.raw.ssBypass : "")}</td><td>${esc([a.raw.bleed && a.raw.bleed !== "NO" ? "Bleed " + a.raw.bleed : "", a.raw.fracture === "True" ? "Fracture" : "", a.raw.weakness === "True" ? "Weakness" : "", a.raw.statuses && !/^(N\/A|)$/.test(a.raw.statuses) ? a.raw.statuses : ""].filter(Boolean).join(", "))}</td></tr>`;
       });
       const rows = all.slice(0, BEST_FIRST).join(""), rest = all.length > BEST_FIRST ? all.slice(BEST_FIRST).join("") : "";
       if (rest) { const id = "br" + (++bestSeq); bestRest.push([id, rest]); if (bestRest.length === 1) requestAnimationFrame(() => setTimeout(flushBest, 0)); }
@@ -1833,7 +1835,7 @@
     const tools = `<div class="dtools"><button class="mini-btn${d.pre ? " on" : ""}" data-dmgpre title="Hit the target with another weapon first, then finish with yours">${d.pre ? "✕ NO HITS FIRST" : "HIT FIRST WITH ANOTHER WEAPON"}</button><button class="mini-btn${vs ? " on" : ""}" data-dmgvs title="Put a second weapon and ammo next to this one, against the same target">${vs ? "✕ STOP COMPARING" : "COMPARE TWO LOADOUTS"}</button><button class="mini-btn" data-dmgshare title="Copy a link that opens the calculator set up exactly like this">COPY LINK TO THIS</button></div>`;
 
     screen.innerHTML = `<div class="results dmgcalc">
-      <div class="leftsum"><b>DAMAGE CALCULATOR</b> · ammo stats from the <a href="${esc(AMMO.url || "#")}" target="_blank" rel="noopener">OANC Ammo Chart</a>, made by <b>gluehesthar</b> (@iaminyourwallsiaminyourwalls on Discord)
+      <div class="leftsum"><b>DAMAGE CALCULATOR</b> · ammo stats from the <a href="${esc(AMMO.url || "#")}" target="_blank" rel="noopener">OANC Ammo Chart</a>, made by <b>gluehesthar</b> (@iaminyourwallsiaminyourwalls on Discord), checked against the game's own ammo code (‡ = fixed or added from the code)
         <div class="dim dnote">&#9888;&#xFE0E; Community chart: some ammo may be out of date. Hits to kill is an estimate.${ammoAll.some(a => a.edited) ? " Ammo marked ✎ was corrected by the site's admins." : ""}</div>${tools}</div>
       ${P ? `<div class="dgrid dpregrid">${attackerBox(P, "p.", "Hit first with")}</div>` : ""}
       ${vs ? `<div class="dgrid">${attackerBox(A, "", "Loadout A")}${attackerBox(B, "b.", "Loadout B")}${targetBox}</div>
@@ -1846,7 +1848,7 @@
       ${weightCalcHTML()}
       <details class="helpw achart"${acOpen ? " open" : ""}><summary>FULL AMMO CHART <small>${ammoAll.length} ammo types</small></summary><div class="achart-in">${acOpen ? ammoChartHTML() : ""}</div></details>
       <p class="cat-note">Order: superarmor bypass, superarmor, armor pen, defense. Supershield blocks whole hits; against shotguns it blocks single pellets and the rest of the blast still hits. Shield takes half of each hit until it breaks; explosives and bludgeons skip it.</p>
-      <p class="cat-note">Ammo data: <a href="${esc(AMMO.url || "#")}" target="_blank" rel="noopener">${esc(AMMO.title || "OANC Ammo Chart")}</a> by <b>gluehesthar</b> (@iaminyourwallsiaminyourwalls on Discord).</p>
+      <p class="cat-note">Ammo data: <a href="${esc(AMMO.url || "#")}" target="_blank" rel="noopener">${esc(AMMO.title || "OANC Ammo Chart")}</a> by <b>gluehesthar</b> (@iaminyourwallsiaminyourwalls on Discord). Checked against the game's own ammo code: ‡ marks a round whose numbers were fixed from the code, or that the chart doesn't have yet.</p>
     </div>`;
   }
   function ammoChartHTML() {
@@ -2969,8 +2971,9 @@ const BEST_FIRST = 30;
       sh.items.forEach(it => {
         const a = have.get(shItem(it.name)); seen.add(shItem(it.name));
         if (!a) { out.adds.push({ cal, name: it.name, raw: it.raw, newCal: !g, sheet: name }); return; }
-        const diffs = {}; AMMO_KEYS.forEach(([k]) => { if (k in it.raw && !shSame(k, a.raw[k], it.raw[k])) diffs[k] = [a.raw[k] || "", it.raw[k]]; });
-        if (Object.keys(diffs).length) out.changes.push({ id: ammoId(cal, a.name), name: a.name, cal, raw: it.raw, diffs, fixed: !!a.edited });
+        const cf = new Map((a.codeFix || []).map(f => [f.key, f.chart]));
+        const diffs = {}; AMMO_KEYS.forEach(([k]) => { if (k in it.raw && !shSame(k, a.raw[k], it.raw[k]) && !(cf.has(k) && shSame(k, cf.get(k), it.raw[k]))) diffs[k] = [a.raw[k] || "", it.raw[k]]; });
+        if (Object.keys(diffs).length) out.changes.push({ id: ammoId(cal, a.name), name: a.name, cal, raw: it.raw, diffs, fixed: !!a.edited || !!(a.codeFix && Object.keys(diffs).some(k => cf.has(k))) });
       });
       if (g) g.items.forEach(a => { if (!seen.has(shItem(a.name))) out.gone.push(`${a.name} (${cal})`); });
     });
@@ -2980,7 +2983,7 @@ const BEST_FIRST = 30;
     if (adm.sheet === undefined) { adm.sheet = null; fetch("e/ammo-sheet-data.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(j => { adm.sheet = j || false; if (ui.tab === "admin") keepScroll(render); }).catch(() => { adm.sheet = false; }); }
     const x = sheetDiff(); if (!x || !(x.changes.length + x.adds.length)) return "";
     const lab = k => (AMMO_KEYS.find(([kk]) => kk === k) || [k, k])[1];
-    const rows = [...x.changes.map((c, i) => `<label class="shrow"><input type="checkbox" data-shc="${i}"${c.fixed ? "" : " checked"}> <b>${esc(c.name)}</b> <span class="dim">${esc(c.cal)}</span>: ${Object.entries(c.diffs).map(([k, [o, n]]) => `${esc(lab(k))} ${esc(o || "(empty)")} &rarr; ${esc(n || "(empty)")}`).join(", ")}${c.fixed ? ' <span class="dim">(you corrected this one before, so it\'s unticked)</span>' : ""}</label>`),
+    const rows = [...x.changes.map((c, i) => `<label class="shrow"><input type="checkbox" data-shc="${i}"${c.fixed ? "" : " checked"}> <b>${esc(c.name)}</b> <span class="dim">${esc(c.cal)}</span>: ${Object.entries(c.diffs).map(([k, [o, n]]) => `${esc(lab(k))} ${esc(o || "(empty)")} &rarr; ${esc(n || "(empty)")}`).join(", ")}${c.fixed ? ' <span class="dim">(you or the game\'s code corrected this one before, so it\'s unticked)</span>' : ""}</label>`),
       ...x.adds.map((c, i) => `<label class="shrow"><input type="checkbox" data-sha="${i}" checked> <b>NEW: ${esc(c.name)}</b> <span class="dim">${esc(c.cal)}${c.newCal ? " (new caliber)" : ""}</span></label>`)].join("");
     const n = x.changes.length + x.adds.length;
     return `<div class="msg ammochk">&#x26A0;&#xFE0E; <b>The ammo chart has ${n} change${n === 1 ? "" : "s"} the site doesn't have yet.</b>
