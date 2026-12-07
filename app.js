@@ -317,6 +317,7 @@
     manual:  '<img class="tabimg" src="images/icons/manual.png" alt="" draggable="false">',
     settings:'<img class="tabimg" src="images/icons/settings.png" alt="" draggable="false">',
     community: '<svg viewBox="0 0 24 24" fill="#111"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2M6 9h12v2H6m8 3H6v-2h8m4-4H6V6h12"/></svg>',
+    effects: '<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M2 12h4l2.5-6 4 12 2.5-6H22"/></svg>',
     map: '<svg viewBox="0 0 24 24" fill="#111"><path d="M15 5.1 9 3 3 5v16l6-2.1 6 2.1 6-2V3l-6 2.1zM10 5.5l4 1.4v11.6l-4-1.4V5.5zM5 6.4l3-1v11.7l-3 1V6.4zm14 11.2-3 1V6.9l3-1v11.7z"/></svg>',
     damage: '<svg viewBox="0 0 24 24" fill="#111"><path d="M12 8a4 4 0 0 1 4 4 4 4 0 0 1-4 4 4 4 0 0 1-4-4 4 4 0 0 1 4-4m-8.95 5H1v-2h2.05C3.5 6.83 6.83 3.5 11 3.05V1h2v2.05c4.17.45 7.5 3.78 7.95 7.95H23v2h-2.05c-.45 4.17-3.78 7.5-7.95 7.95V23h-2v-2.05C6.83 20.5 3.5 17.17 3.05 13M12 5a7 7 0 0 0-7 7 7 7 0 0 0 7 7 7 7 0 0 0 7-7 7 7 0 0 0-7-7"/></svg>',
     players: '<svg viewBox="0 0 24 24" fill="#111"><path d="M12 5.5A3.5 3.5 0 0 1 15.5 9a3.5 3.5 0 0 1-3.5 3.5A3.5 3.5 0 0 1 8.5 9 3.5 3.5 0 0 1 12 5.5M5 8c.56 0 1.08.15 1.53.42-.15 1.43.27 2.85 1.13 3.96C7.16 13.34 6.16 14 5 14a3 3 0 0 1-3-3 3 3 0 0 1 3-3m14 0a3 3 0 0 1 3 3 3 3 0 0 1-3 3c-1.16 0-2.16-.66-2.66-1.62a5.54 5.54 0 0 0 1.13-3.96c.45-.27.97-.42 1.53-.42M5.5 18.25c0-2.07 2.91-3.75 6.5-3.75s6.5 1.68 6.5 3.75V20h-13zM0 20v-1.5c0-1.39 1.89-2.56 4.45-2.9-.59.68-.95 1.62-.95 2.65V20zm24 0h-3.5v-1.75c0-1.03-.36-1.97-.95-2.65 2.56.34 4.45 1.51 4.45 2.9z"/></svg>',
@@ -485,7 +486,7 @@
   document.addEventListener("click", e => { if (e.target.closest("#installBtn, [data-install]")) doInstall(); });
 
   const TABS = ["profile", "cloud", "manual", "settings", "tools", "biography", "documents", "missing", "loadout", "damage", "community", "admin"];
-  const TAB_LABEL = { map: "MAP", missing: "CHECKLIST", community: "SUBMIT", damage: "CALCULATOR", admin: "ADMIN" };
+  const TAB_LABEL = { effects: "EFFECTS", map: "MAP", missing: "CHECKLIST", community: "SUBMIT", damage: "CALCULATOR", admin: "ADMIN" };
 
   const TOP_TABS = ["tools", "biography", "documents", ...CUSTOM_TABS.map(t => "x:" + t.key), "missing", "damage"];
   const tabOf = key => CUSTOM_TABS.find(t => t.key === key);
@@ -497,7 +498,7 @@
   let BOTTOM_TABS = ["profile", "cloud", "manual", "settings", "community"];
   const tabBtn = t => `<button class="tab" role="tab" data-tab="${esc(t)}" aria-selected="${!query && ui.tab === t}"${/^x:/.test(t) ? ` style="--tabc:${tabOf(t.slice(2)).color}"` : ""}>${I[t] || I.documents}<span>${esc(TAB_LABEL[t] || t.toUpperCase())}</span></button>`;
   function renderTabs() {
-    [["#tabs", [...TOP_TABS, ...(mapVisible() ? ["map"] : [])]], ["#tabs2", BOTTOM_TABS]].forEach(([sel, list]) => {
+    [["#tabs", [...TOP_TABS, ...(effectsVisible() ? ["effects"] : [])]], ["#tabs2", BOTTOM_TABS]].forEach(([sel, list]) => {
       const el = $(sel), x = el.scrollLeft;
       el.innerHTML = list.map(tabBtn).join("");
       el.scrollLeft = x;
@@ -739,7 +740,7 @@
     if (query) return renderSearch();
     if (sinceView) return renderSince();
     (({ profile: renderProfile, cloud: renderCloud, manual: renderManual, settings: renderSettings,
-       tools: renderTools, biography: renderBio, documents: () => renderDocs(""), missing: renderMissing, damage: renderDamage, map: renderMap, community: renderCommunity, admin: renderAdmin })[ui.tab] || (() => renderDocs(ui.tab.slice(2))))();
+       tools: renderTools, biography: renderBio, documents: () => renderDocs(""), missing: renderMissing, damage: renderDamage, effects: renderEffects, community: renderCommunity, admin: renderAdmin })[ui.tab] || (() => renderDocs(ui.tab.slice(2))))();
   }
 
   function badges(e) {
@@ -2593,9 +2594,9 @@ const BEST_FIRST = 30;
   }
   function setAdmin(on) {
     const want = ["profile", "cloud", "manual", "settings", "community", ...(on ? ["admin"] : [])];
-    const was = mapVisible();
+    const was = effectsVisible();
     if (want.join() !== BOTTOM_TABS.join()) { BOTTOM_TABS = want; if (!on && ui.tab === "admin") ui.tab = "community"; renderTabs(); }
-    if (was !== mapVisible()) { if (!mapVisible() && ui.tab === "map") { ui.tab = "tools"; render(); } renderTabs(); }
+    if (was !== effectsVisible()) { if (!effectsVisible() && ui.tab === "effects") { ui.tab = "tools"; render(); } renderTabs(); }
   }
   async function loadAdmin() {
     if (adm.status === "history") { try { const [st, r] = await api("GET", "/api/admin/changes"); adm.changes = st === 200 ? r : []; adm.msg = st === 200 ? "" : r.error || "Couldn't load."; } catch { adm.msg = "Couldn't reach the server."; } if (ui.tab === "admin") keepScroll(render); return; }
@@ -3761,6 +3762,55 @@ const BEST_FIRST = 30;
     sending = false; keepScroll(render);
   }
 
+  const EFF_ID = "d|@effects|main";
+  const effCfg = () => { const o = overrides[EFF_ID] || {}; return { pub: !!(o.stats && o.stats._PUBLIC === "YES") }; };
+  function effectsVisible() { try { return amAdmin() || effCfg().pub; } catch { return false; } }
+  const effView = { kind: "all", q: "", open: "" };
+  const effNum = v => v == null ? "" : String(Math.round(v * 1000) / 1000);
+  function effEntry(name) { const k = String(name || "").toLowerCase(); return entries.find(e => !e.unknown && e.name.toLowerCase() === k) || null; }
+  function renderEffects() {
+    if (!effectsVisible() || typeof PDA_EFFECTS === "undefined") { ui.tab = "tools"; renderTabs(); render(); return; }
+    const admin = amAdmin(), cfg = effCfg(), q = effView.q.trim().toLowerCase();
+    const KIND = { all: "ALL", debuff: "BAD", buff: "GOOD", cure: "CURES" };
+    const list = PDA_EFFECTS.filter(e => (effView.kind === "all" || e.kind === effView.kind) && (!q || (e.title + " " + e.desc + " " + e.does.join(" ") + " " + e.sources.map(s => s.name).join(" ")).toLowerCase().includes(q)));
+    const setup = admin ? `<div class="dbox"><div class="dhead">Status effects settings<span class="hright dim">admins only</span></div><div class="dform">
+        <label class="chk"><input type="checkbox" id="effPub"${cfg.pub ? " checked" : ""}> SHOW THE EFFECTS TAB TO EVERYONE</label>
+        <div class="btnrow"><button class="pbtn" id="effSave">SAVE</button></div>
+        <p class="dim">Only admins can see the EFFECTS tab until you tick the box.</p></div></div>` : "";
+    const srcRow = s => { const ent = effEntry(s.name), per = s.Amplifier != null && s.Tick ? s.Amplifier / s.Tick : null;
+      const amt = s.Amplifier != null ? effNum(s.Amplifier) : s.DefenseBoost != null ? "+" + effNum(s.DefenseBoost) : s.Prevention != null ? effNum(s.Prevention) : "";
+      return `<tr><td>${ent ? `<button class="linkish" data-effopen="${esc(ent.id)}">${esc(s.name)}</button>` : esc(s.name)}</td><td class="dim">${s.kind === "ammo" ? "AMMO" : s.kind === "gear" ? "GEAR" : "ITEM"}</td><td>${amt}</td><td>${s.Tick != null ? effNum(s.Tick) + "s" : ""}</td><td>${per != null ? effNum(per) + "/s" : ""}</td><td>${s.Length != null ? effNum(s.Length) + "s" : ""}</td></tr>`; };
+    const card = e => { const open = effView.open === e.key || !!q;
+      const hasAmp = e.sources.some(s => s.Amplifier != null || s.DefenseBoost != null || s.Prevention != null);
+      return `<div class="effcard${open ? " open" : ""}" style="--ec:${e.color}">
+        <button class="effhead" data-efftoggle="${esc(e.key)}"><i></i><b>${esc(e.title.toUpperCase())}</b><span class="effkind">${KIND[e.kind]}</span><span class="dim efflead">${esc(e.desc)}</span></button>
+        ${open ? `<div class="effbody">
+          <ul class="effdoes">${e.does.map(d => `<li>${esc(d)}</li>`).join("")}</ul>
+          ${e.removedBy.length ? `<p><span class="dim">REMOVED BY</span> ${e.removedBy.map(esc).join(", ")}</p>` : ""}
+          ${e.immune.length ? `<p><span class="dim">IMMUNE WITH</span> ${e.immune.map(esc).join(", ")}</p>` : ""}
+          ${e.sources.length ? `<div class="dtable"><table class="efftab"><thead><tr><th>FROM</th><th></th><th>${hasAmp ? (e.key === "IronSkin" ? "DEFENSE" : e.key === "PassiveHealing" ? "HEAL" : e.key === "Prevention" ? "AMOUNT" : "DAMAGE") : ""}</th><th>${hasAmp && e.sources.some(s => s.Tick != null) ? "EVERY" : ""}</th><th>${e.sources.some(s => s.Tick != null) ? "PER SEC" : ""}</th><th>LASTS</th></tr></thead><tbody>${e.sources.map(srcRow).join("")}</tbody></table></div>`
+            : `<p class="dim">${e.key === "Fracture" ? "Comes from hits that can fracture." : "No known source yet."}</p>`}
+          ${e.key === "Bleed" ? `<p class="dim">Guns and rounds with a bleed level can cause it too.</p>` : ""}
+        </div>` : ""}</div>`; };
+    screen.innerHTML = `<div class="results effpage">
+      <div class="chips">${Object.entries(KIND).map(([k, l]) => `<button class="chip-btn" data-effkind="${k}" aria-pressed="${effView.kind === k}">${l}</button>`).join("")}<input class="mapq effq" id="effQ" placeholder="Find an effect or item…" value="${esc(effView.q)}"></div>
+      <p class="cat-note">Walk speed effects multiply together: Overcharge ×1.9 with Weakness ×0.7 is ×1.33.</p>
+      ${list.length ? list.map(card).join("") : '<div class="empty-cat"><b>NOTHING MATCHES</b></div>'}
+      ${setup}</div>`;
+    bindEffects();
+  }
+  function bindEffects() {
+    const q = document.getElementById("effQ");
+    if (q) q.oninput = () => { effView.q = q.value; const pos = q.selectionStart; keepScroll(render); const n = document.getElementById("effQ"); if (n) { n.focus(); n.setSelectionRange(pos, pos); } };
+    const saveBtn = document.getElementById("effSave");
+    if (saveBtn) saveBtn.onclick = async () => {
+      const [st, r] = await api("PUT", "/api/admin/overrides/" + encodeURIComponent(EFF_ID), { data: { desc: "", stats: { _PUBLIC: $("#effPub").checked ? "YES" : "NO" } }, what: "effects" }).catch(() => [0, {}]);
+      if (st !== 200) { toast(r.error || "Couldn't save."); play("warn"); return; }
+      overrides[EFF_ID] = { ...r.data, updated: Math.floor(Date.now() / 1000) }; save("pda-overrides-v1", overrides); play("confirm"); toast("Saved."); renderTabs(); keepScroll(render); };
+    screen.querySelectorAll("[data-effkind]").forEach(b => b.onclick = () => { effView.kind = b.dataset.effkind; play("click"); keepScroll(render); });
+    screen.querySelectorAll("[data-efftoggle]").forEach(b => b.onclick = () => { effView.open = effView.open === b.dataset.efftoggle ? "" : b.dataset.efftoggle; play("click"); keepScroll(render); });
+    screen.querySelectorAll("[data-effopen]").forEach(b => b.onclick = () => openEntry({ id: b.dataset.effopen }));
+  }
   const MAP_ID = "d|@map|main";
   const mapCfg = () => { const o = overrides[MAP_ID] || {}; return { img: typeof o.desc === "string" ? o.desc.trim() : "", pub: !!(o.stats && o.stats._PUBLIC === "YES") }; };
   function mapVisible() { try { return amAdmin() || (mapCfg().pub && !!mapCfg().img); } catch { return false; } }

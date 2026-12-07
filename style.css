@@ -1304,3 +1304,22 @@ body.light .admin .dform input:not([type=checkbox]):not([type=color]):not([type=
 #screen.pg-soft :is(.pprev .preview, .edata .ename, .edata .ebody, .pdesc > :not(.dhead)) { animation: pgSoft .2s ease-out; }
 @keyframes pgSoft { from { opacity: .2; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { #screen.pg-soft * { animation: none !important; } }
+
+/* Status effects page */
+.effpage { display: flex; flex-direction: column; gap: 6px; }
+.effpage .chips { margin-bottom: 0; }
+.effq { margin-left: auto; height: 26px; min-width: 180px; }
+.effcard { border: 1px solid #4a4a4a; border-left: 4px solid var(--ec); background: rgba(20,20,20,.85); }
+.effcard.open { border-color: #6a6a6a; border-left-color: var(--ec); }
+.effhead { display: flex; align-items: baseline; gap: 8px; width: 100%; padding: 8px 10px; background: none; border: 0; color: inherit; text-align: left; flex-wrap: wrap; cursor: pointer; }
+.effhead i { width: 10px; height: 10px; border-radius: 2px; background: var(--ec); align-self: center; flex: none; }
+.effhead b { color: var(--ec); letter-spacing: .04em; }
+.effkind { font-size: 11px; font-weight: 700; color: #111; background: #bbb; padding: 0 6px; border-radius: 3px; }
+.efflead { flex: 1 1 260px; font-size: 13px; }
+.effbody { padding: 0 12px 10px; font-size: 14px; }
+.effbody p { margin: 6px 0; }
+.effdoes { margin: 0 0 6px; padding-left: 18px; }
+.effdoes li { margin: 2px 0; }
+.efftab { width: 100%; border-collapse: collapse; font-size: 13px; }
+.efftab th { text-align: left; color: #9a9a9a; font-weight: 700; font-size: 11px; padding: 4px 6px; border-bottom: 1px solid #444; }
+.efftab td { padding: 3px 6px; border-bottom: 1px solid #2a2a2a; }
