@@ -1,4 +1,7 @@
 const PDA_CHANGELOG = [
+  { date: "2026-12-07", items: [
+    "Calculator: removed 38 extra rounds no NPC uses"
+  ]},
   { date: "2026-12-06", items: [
     "Ammo: 5.46x39mm PRS GS renamed 5.45x39mm (chart typo)",
     "Calculator: shield piercing, fracture and weakness back to the ammo chart's values",

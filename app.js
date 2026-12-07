@@ -3784,6 +3784,32 @@ const BEST_FIRST = 30;
     if (key === "Bleed") bleedRounds().forEach(([lv, l]) => l.forEach(n => { if (!out.some(g => g.name === n)) out.push({ name: n, kind: "ammo", note: "bleed LVL " + lv }); }));
     return out;
   }
+  const effNorm = t => String(t || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  function effStatus(raw, e) {
+    const parts = String(raw || "").match(/[^,(]+(\([^)]*\))?/g) || [], want = [effNorm(e.title), effNorm(e.key)];
+    for (const p of parts) { const m = /^\s*([^(]+?)\s*(?:\(([^)]*)\))?\s*$/.exec(p); if (!m || !want.includes(effNorm(m[1]))) continue;
+      const out = {}, inner = m[2] || "", rate = /([\d.]+)\s*\/\s*([\d.]+)\s*s/.exec(inner), secs = [...inner.matchAll(/([\d.]+)\s*s\b/g)].map(x => +x[1]);
+      if (rate) { out.amount = +rate[1]; out.tick = +rate[2]; }
+      const len = rate ? secs.slice(1).pop() : secs.pop(); if (len != null) out.length = len;
+      return out; }
+    return null;
+  }
+  function effLookup(name, e) {
+    const k = effNorm(name); if (!k) return null;
+    const known = effGivers(e.key).find(g => effNorm(g.name) === k); if (known) { const { name: _, ...rest } = known; return rest; }
+    const a = ammoAll.find(x => effNorm(x.name) === k);
+    if (a) { const st = effStatus(a.raw && a.raw.statuses, e); return { kind: "ammo", ...(st || {}) }; }
+    const ent = entries.find(x => x.section === "tools" && effNorm(x.name) === k);
+    if (ent) return { kind: ent.gkey === "GEARS" ? "gear" : "item" };
+    return null;
+  }
+  function effPickList(e, have) {
+    const out = [], seen = new Set(have.map(effNorm));
+    effGivers(e.key).forEach(g => { if (!seen.has(effNorm(g.name))) { seen.add(effNorm(g.name)); out.push({ name: g.name, group: "KNOWN TO CAUSE IT", note: g.note || "" }); } });
+    ammoAll.forEach(a => { if (seen.has(effNorm(a.name))) return; seen.add(effNorm(a.name)); const st = effStatus(a.raw && a.raw.statuses, e); out.push({ name: a.name, group: st ? "AMMO THAT CAUSES IT" : "OTHER AMMO", note: st ? "" : a.caliber }); });
+    entries.filter(x => x.section === "tools" && !x.unknown).forEach(x => { if (seen.has(effNorm(x.name))) return; seen.add(effNorm(x.name)); out.push({ name: x.name, group: x.group || "TOOLS", note: "" }); });
+    const order = ["KNOWN TO CAUSE IT", "AMMO THAT CAUSES IT"]; return out.sort((x, y) => { const a = order.indexOf(x.group), b = order.indexOf(y.group); return (a < 0 ? 9 : a) - (b < 0 ? 9 : b); });
+  }
   function effEditHTML(e) {
     const d = effView.edit.draft, n = v => esc(v == null ? "" : String(v));
     return `<div class="effbody effedit">
@@ -3811,10 +3837,10 @@ const BEST_FIRST = 30;
           <td><input data-effs="${i}" data-f="length" value="${n(s.length)}" inputmode="decimal" size="5"></td>
           <td><button class="mini-btn danger" data-effsdel="${i}">REMOVE</button></td></tr>`).join("")}
       </tbody></table></div>
-      ${(() => { const have = new Set((d.sources || []).map(s => s.name)), left = effGivers(effView.edit.key).filter(g => !have.has(g.name));
-        return left.length ? `<label>ADD SOMETHING THAT CAUSES IT</label>${pickerHTML("effsrc", { label: "Add a source", placeholder: `Type to search ${left.length} things that cause it…`,
-          items: left.map((g, i) => ({ v: String(i), label: g.name + (g.note ? "  (" + g.note + ")" : ""), group: (g.kind || "other").toUpperCase() })),
-          onPick: v => { effReadDraft(); const g = left[+v]; if (!g) return; effView.edit.draft.sources = [...(effView.edit.draft.sources || []), { ...g }]; play("click"); keepScroll(render); } })}` : `<p class="dim">Everything known to cause it is already listed.</p>`; })()}
+      ${(() => { const left = effPickList(e, (d.sources || []).map(s => s.name));
+        return `<label>ADD SOMETHING THAT CAUSES IT <span class="dim">(its numbers fill in by themselves when they're known)</span></label>${pickerHTML("effsrc", { label: "Add a source", placeholder: "Type a bullet, item or gear…",
+          items: left.map((g, i) => ({ v: String(i), label: g.name + (g.note ? "  (" + g.note + ")" : ""), group: g.group })),
+          onPick: v => { effReadDraft(); const g = left[+v]; if (!g) return; const cur = effList().find(x => x.key === effView.edit.key) || e; effView.edit.draft.sources = [...(effView.edit.draft.sources || []), { name: g.name, kind: "item", ...(effLookup(g.name, cur) || {}) }]; play("click"); keepScroll(render); } })}`; })()}
       <div class="btnrow"><button class="mini-btn" data-effsadd>+ ADD BY HAND</button></div>
       <div class="btnrow"><button class="pbtn" data-effsave>SAVE</button><button class="pbtn" data-effcancel>CANCEL</button>
         ${e.edited ? `<button class="pbtn danger" data-effreset>${e.custom ? "DELETE EFFECT" : "UNDO MY EDITS"}</button>` : ""}
@@ -3893,6 +3919,10 @@ const BEST_FIRST = 30;
     on("[data-effedit]", b => { const e = effList().find(x => x.key === b.dataset.effedit); if (!e) return; effView.edit = { key: e.key, draft: JSON.parse(JSON.stringify(e)) }; effView.open = e.key; play("click"); keepScroll(render); });
     on("[data-effcancel]", () => { if (effView.edit.isNew) delete overrides[EFF_PRE + effView.edit.key]; effView.edit = null; play("back"); keepScroll(render); });
     on("[data-effsadd]", () => { effReadDraft(); effView.edit.draft.sources = [...(effView.edit.draft.sources || []), { name: "", kind: "item" }]; keepScroll(render); });
+    screen.querySelectorAll('[data-effs][data-f="name"]').forEach(el => el.onchange = () => { effReadDraft(); const d = effView.edit.draft, src = d.sources[+el.dataset.effs], cur = effList().find(x => x.key === effView.edit.key);
+      if (!src || !cur) return; const f = effLookup(src.name, cur); if (!f) return; let changed = false;
+      ["amount", "tick", "length"].forEach(k => { if ((src[k] === undefined || src[k] === "") && f[k] != null) { src[k] = f[k]; changed = true; } }); if (f.kind && f.kind !== src.kind) { src.kind = f.kind; changed = true; }
+      if (changed) { play("click"); keepScroll(render); } });
     on("[data-effsdel]", b => { effReadDraft(); effView.edit.draft.sources.splice(+b.dataset.effsdel, 1); keepScroll(render); });
     on("[data-effsave]", async () => { effReadDraft(); const d = effView.edit.draft; if (!d.title) { toast("Give it a name."); play("warn"); return; }
       const body = effPayload(d); if (body.length > 7900) { toast("That's too long to save. Trim some text or sources."); play("warn"); return; }
