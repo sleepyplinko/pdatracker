@@ -3872,10 +3872,10 @@ const BEST_FIRST = 30;
           ${(e.removedBy || []).length ? `<p><span class="dim">REMOVED BY</span> ${e.removedBy.map(effLink).join(", ")}</p>` : ""}
           ${(e.immune || []).length ? `<p><span class="dim">IMMUNE WITH</span> ${e.immune.map(effLink).join(", ")}</p>` : ""}
           ${(e.notes || []).map(n => `<p class="dim">${esc(n)}</p>`).join("")}
-          <details class="effmore" data-effshut="${esc(e.key)}|src"${shut("src") ? "" : " open"}><summary>WHAT CAUSES IT <small>${src.length}</small></summary>
-            ${src.length ? `<div class="dtable"><table class="efftab"><thead><tr><th>FROM</th><th></th>${cols.amt ? `<th>${esc(e.amountLabel)}</th>` : ""}${cols.tick ? "<th>EVERY</th><th>PER SEC</th>" : ""}${cols.len ? "<th>LASTS</th>" : ""}</tr></thead><tbody>${src.map((s, i) => srcRow(e, s, i, cols)).join("")}</tbody></table></div>` : `<p class="dim">Nothing listed yet.</p>`}
-          </details>
-          ${e.bleedLevels ? `<details class="effmore" data-effshut="${esc(e.key)}|bl"${shut("bl") ? "" : " open"}><summary>BLEED LEVEL ON BULLETS <small>${bl.reduce((t, [, l]) => t + l.length, 0)}</small></summary>
+          ${src.length ? `<details class="effmore" data-effshut="${esc(e.key)}|src"${shut("src") ? "" : " open"}><summary>WHAT CAUSES IT <small>${src.length}</small></summary>
+            <div class="dtable"><table class="efftab"><thead><tr><th>FROM</th><th></th>${cols.amt ? `<th>${esc(e.amountLabel)}</th>` : ""}${cols.tick ? "<th>EVERY</th><th>PER SEC</th>" : ""}${cols.len ? "<th>LASTS</th>" : ""}</tr></thead><tbody>${src.map((s, i) => srcRow(e, s, i, cols)).join("")}</tbody></table></div>
+          </details>` : ""}
+          ${e.bleedLevels && (e.bleedLevels.length || bl.length) ? `<details class="effmore" data-effshut="${esc(e.key)}|bl"${shut("bl") ? "" : " open"}><summary>BLEED LEVEL ON BULLETS <small>${bl.reduce((t, [, l]) => t + l.length, 0)}</small></summary>
             ${e.bleedLevels.map(n => `<p>${esc(n)}</p>`).join("")}
             ${bl.length ? `<div class="dtable"><table class="efftab bltab"><thead><tr><th>LEVEL</th><th>ROUNDS</th></tr></thead><tbody>${bl.map(([lv, l]) => `<tr><td>${lv ? "LVL " + esc(lv) : ""}</td><td>${l.map(esc).join(", ")}</td></tr>`).join("")}</tbody></table></div>` : ""}
           </details>` : ""}
