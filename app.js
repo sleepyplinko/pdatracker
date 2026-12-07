@@ -3877,7 +3877,7 @@ const BEST_FIRST = 30;
           </details>
           ${e.bleedLevels ? `<details class="effmore" data-effshut="${esc(e.key)}|bl"${shut("bl") ? "" : " open"}><summary>BLEED LEVEL ON BULLETS <small>${bl.reduce((t, [, l]) => t + l.length, 0)}</small></summary>
             ${e.bleedLevels.map(n => `<p>${esc(n)}</p>`).join("")}
-            ${bl.length ? `<div class="dtable"><table class="efftab"><thead><tr><th>LEVEL</th><th>ROUNDS</th></tr></thead><tbody>${bl.map(([lv, l]) => `<tr><td>${lv ? "LVL " + esc(lv) : ""}</td><td>${l.map(esc).join(", ")}</td></tr>`).join("")}</tbody></table></div>` : ""}
+            ${bl.length ? `<div class="dtable"><table class="efftab bltab"><thead><tr><th>LEVEL</th><th>ROUNDS</th></tr></thead><tbody>${bl.map(([lv, l]) => `<tr><td>${lv ? "LVL " + esc(lv) : ""}</td><td>${l.map(esc).join(", ")}</td></tr>`).join("")}</tbody></table></div>` : ""}
           </details>` : ""}
           ${admin ? `<div class="btnrow"><button class="mini-btn" data-effedit="${esc(e.key)}">EDIT</button>${e.edited ? '<span class="dim">edited</span>' : ""}</div>` : ""}
         </div>`) : ""}</div>`; };
