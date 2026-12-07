@@ -1088,7 +1088,7 @@ const PDA_EFFECTS = [
   "title": "Motivated",
   "kind": "buff",
   "color": "#ff915e",
-  "desc": "Faster sprint speed and stamina will drain slower.",
+  "desc": "Sprint speed ×1.2 and stamina drains half as fast.",
   "does": [
    "Stamina drains half as fast",
    "Sprint speed ×1.2"
@@ -1127,7 +1127,7 @@ const PDA_EFFECTS = [
   "title": "Bandaid",
   "kind": "cure",
   "color": "#ff9e5d",
-  "desc": "Heavily reduces active bleed duration and will prevent incoming damage sources that apply bleed.",
+  "desc": "Drops active bleed to 10% of the time it has left and prevents bleed.",
   "does": [
    "Active Bleed drops to 10% of the time it has left"
   ],
