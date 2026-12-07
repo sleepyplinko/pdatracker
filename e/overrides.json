@@ -1,4 +1,15 @@
 {
+ "b|civilian|miguel birch": {
+  "desc": "Not an entry in the in-game PDA.",
+  "stats": {
+   "_PICFRAME": "52.88 100 1",
+   "_STYLE": "gold"
+  },
+  "imgs": [
+   "https://pda-tracker.gabewantsthewant.workers.dev/img/dc6a5b364772a157.webp"
+  ],
+  "updated": 1796604456
+ },
  "b|miscellaneous|monolithic guardian": {
   "desc": "[INFORMATION MISSING]",
   "stats": {
