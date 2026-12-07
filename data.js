@@ -5195,7 +5195,10 @@ const PDA_DATA = {
         [W("H&K G36C"), A("5.56x45mm HP"), M("30rnd G36C Mag")]), { img: "images/people/citizen-guard.webp" }),
       Object.assign(P("Citizen Escort", { Health: 120, Speed: 1, Defense: 20 },
         { Strength: "0.3x", "Aim Time Multiplier": "1.5x", "Aim Slowdown": "1.5x" },
-        [W("H&K MP5 RIS"), M("30rnd MP5 Mag")]), { img: "images/people/citizen-escort.webp" })
+        [W("H&K MP5 RIS"), M("30rnd MP5 Mag")]), { img: "images/people/citizen-escort.webp" }),
+      Object.assign(P("miguel birch", { Health: 80, Speed: 1.125 },
+        { Strength: "0.2x", "Aim Time Multiplier": "2.5x", "Aim Slowdown": "1.35x" },
+        [W("GLOCK 18"), A("9x19mm PSO gzh"), M("17rnd Glock Mag")]), { hidden: true, desc: "Not an entry in the in-game PDA." })
     ]},
     { name: "Volya", color: "#86e0b8", bg: "#0e241c", entries: [
       Object.assign(P("Benjamin Tarkovsky", { Health: 300, Speed: 0.5, Defense: 95, Shield: 150, Supershield: 5, "Super Armour": 32, "Burn Resistance": 85 },

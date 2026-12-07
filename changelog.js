@@ -1,6 +1,8 @@
 const PDA_CHANGELOG = [
   { date: "2026-12-06", items: [
-    "Ammo: 5.46x39mm PRS GS renamed 5.45x39mm (chart typo)"
+    "Ammo: 5.46x39mm PRS GS renamed 5.45x39mm (chart typo)",
+    "Calculator: shield piercing, fracture and weakness back to the ammo chart's values",
+    "miguel birch under Civilian (not a PDA entry, so he doesn't count)"
   ]},
   { date: "2026-12-05", items: [
     "Smoother switching between people on one card",
