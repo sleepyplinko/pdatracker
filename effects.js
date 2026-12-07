@@ -46,6 +46,22 @@ const PDA_EFFECTS = [
    "How much Bleed each level causes on a hit isn't known yet.",
    "Shops: each level above 1 adds 0.25 to the round's price, before rounding. The full price is (0.1 + damage × damage mult × pellets ÷ 24 + armor pen % × 1.3 + (bleed level − 1) × 0.25), times the round's price multiplier.",
    "Drops: unless a round has a set rarity, a bleed level above 1 makes it rarer. Its drop weight starts at 1000 and loses 40 × its bleed level."
+  ],
+  "givers": [
+   {
+    "name": "10x3 WHALING HARPOON",
+    "kind": "ammo",
+    "amount": 3,
+    "tick": 0.5,
+    "length": 30
+   },
+   {
+    "name": "5 KG-SOMAFLUID SLUG",
+    "kind": "ammo",
+    "amount": 3,
+    "tick": 0.5,
+    "length": 30
+   }
   ]
  },
  {
@@ -110,7 +126,51 @@ const PDA_EFFECTS = [
    }
   ],
   "amountLabel": "DAMAGE",
-  "notes": []
+  "notes": [],
+  "givers": [
+   {
+    "name": "Havoc Hotsauce",
+    "kind": "item",
+    "amount": 15,
+    "tick": 0.4,
+    "length": 60
+   },
+   {
+    "name": "PTA-AMP BOLTED",
+    "kind": "ammo",
+    "amount": 2,
+    "tick": 0.1,
+    "length": 10
+   },
+   {
+    "name": "10x3 GUNGNIR SPEAR",
+    "kind": "ammo",
+    "amount": 6,
+    "tick": 0.5,
+    "length": 10
+   },
+   {
+    "name": "Gasoline",
+    "kind": "ammo",
+    "amount": 3,
+    "tick": 0.5,
+    "length": 30
+   },
+   {
+    "name": "5.56x45mm INC+",
+    "kind": "ammo",
+    "amount": 0.5,
+    "tick": 0.1,
+    "length": 30
+   },
+   {
+    "name": "MOLTEN CELL",
+    "kind": "ammo",
+    "amount": 0.5,
+    "tick": 0.75,
+    "length": 5
+   }
+  ]
  },
  {
   "key": "Poison",
@@ -171,7 +231,51 @@ const PDA_EFFECTS = [
    }
   ],
   "amountLabel": "DAMAGE",
-  "notes": []
+  "notes": [],
+  "givers": [
+   {
+    "name": "PTA-AMP ROT",
+    "kind": "ammo",
+    "amount": 1,
+    "tick": 1,
+    "length": 20
+   },
+   {
+    "name": ".308 POIS",
+    "kind": "ammo",
+    "amount": 0.8,
+    "tick": 1,
+    "length": 120
+   },
+   {
+    "name": "8x30mm BC POIS",
+    "kind": "ammo",
+    "amount": 0.8,
+    "tick": 1,
+    "length": 30
+   },
+   {
+    "name": "INCARNARE IV",
+    "kind": "ammo",
+    "amount": 0.1,
+    "tick": 1,
+    "length": 120
+   },
+   {
+    "name": "Proto-Capsule POIS",
+    "kind": "ammo",
+    "amount": 0.1,
+    "tick": 1,
+    "length": 10
+   },
+   {
+    "name": "INCARNARE III",
+    "kind": "ammo",
+    "amount": 0.1,
+    "tick": 1.25,
+    "length": 60
+   }
+  ]
  },
  {
   "key": "Glomped",
@@ -196,7 +300,16 @@ const PDA_EFFECTS = [
    }
   ],
   "amountLabel": "DAMAGE",
-  "notes": []
+  "notes": [],
+  "givers": [
+   {
+    "name": "Glompsoda",
+    "kind": "item",
+    "amount": 1,
+    "tick": 0.5,
+    "length": 15
+   }
+  ]
  },
  {
   "key": "Fracture",
@@ -219,7 +332,8 @@ const PDA_EFFECTS = [
   "amountLabel": "",
   "notes": [
    "Comes from hits that can fracture."
-  ]
+  ],
+  "givers": []
  },
  {
   "key": "Fragile",
@@ -235,7 +349,8 @@ const PDA_EFFECTS = [
   "immune": [],
   "sources": [],
   "amountLabel": "",
-  "notes": []
+  "notes": [],
+  "givers": []
  },
  {
   "key": "Weakness",
@@ -353,7 +468,108 @@ const PDA_EFFECTS = [
    }
   ],
   "amountLabel": "DAMAGE",
-  "notes": []
+  "notes": [],
+  "givers": [
+   {
+    "name": "10x3 GUNGNIR SPEAR",
+    "kind": "ammo",
+    "amount": 2,
+    "tick": 0.5,
+    "length": 60
+   },
+   {
+    "name": "10x3 WHALING HARPOON",
+    "kind": "ammo",
+    "amount": 1,
+    "tick": 0.5,
+    "length": 10
+   },
+   {
+    "name": "Proto-Capsule ELECTRIFIED",
+    "kind": "ammo",
+    "amount": 1.2,
+    "length": 1.25
+   },
+   {
+    "name": "INCARNARE I",
+    "kind": "ammo",
+    "amount": 0.1,
+    "tick": 1,
+    "length": 30
+   },
+   {
+    "name": "INCARNARE II",
+    "kind": "ammo",
+    "amount": 0.1,
+    "tick": 1,
+    "length": 30
+   },
+   {
+    "name": ".308 SLW",
+    "kind": "ammo",
+    "length": 30
+   },
+   {
+    "name": ".50 BMG BALL M2",
+    "kind": "ammo",
+    "length": 30
+   },
+   {
+    "name": ".50 BMG M21",
+    "kind": "ammo",
+    "length": 30
+   },
+   {
+    "name": ".50 BMG M33",
+    "kind": "ammo",
+    "length": 30
+   },
+   {
+    "name": ".50 BMG SABOTED LIGHT ARMOR PENETRATOR SLAP",
+    "kind": "ammo",
+    "length": 30
+   },
+   {
+    "name": ".50 BMG SABOTED LIGHT ARMOR PENETRATOR TRACER (SLAP-T), M962",
+    "kind": "ammo",
+    "length": 30
+   },
+   {
+    "name": ".50 BMG TRACER M1",
+    "kind": "ammo",
+    "length": 30
+   },
+   {
+    "name": "ULTRA CELL",
+    "kind": "ammo",
+    "length": 30
+   },
+   {
+    "name": "Glompsoda",
+    "kind": "item",
+    "length": 15
+   },
+   {
+    "name": "12.7x55mm STs-130",
+    "kind": "ammo",
+    "length": 10
+   },
+   {
+    "name": "12.7x55mm STs-130PT2",
+    "kind": "ammo",
+    "length": 10
+   },
+   {
+    "name": "12.7x55mm STs-130PU",
+    "kind": "ammo",
+    "length": 10
+   },
+   {
+    "name": "12.7x55mm STs-130VPS",
+    "kind": "ammo",
+    "length": 10
+   }
+  ]
  },
  {
   "key": "Enervated",
@@ -416,7 +632,56 @@ const PDA_EFFECTS = [
    }
   ],
   "amountLabel": "DAMAGE",
-  "notes": []
+  "notes": [],
+  "givers": [
+   {
+    "name": "5 KG-SOMAFLUID SLUG",
+    "kind": "ammo",
+    "amount": 1.25,
+    "tick": 0.5,
+    "length": 30
+   },
+   {
+    "name": "12/70 GLDN XM8*",
+    "kind": "ammo",
+    "length": 120
+   },
+   {
+    "name": "9x19mm FXX2",
+    "kind": "ammo",
+    "length": 60
+   },
+   {
+    "name": ".50 BMG BALL M2",
+    "kind": "ammo",
+    "length": 10
+   },
+   {
+    "name": ".50 BMG M21",
+    "kind": "ammo",
+    "length": 10
+   },
+   {
+    "name": ".50 BMG M33",
+    "kind": "ammo",
+    "length": 10
+   },
+   {
+    "name": ".50 BMG SABOTED LIGHT ARMOR PENETRATOR SLAP",
+    "kind": "ammo",
+    "length": 10
+   },
+   {
+    "name": ".50 BMG SABOTED LIGHT ARMOR PENETRATOR TRACER (SLAP-T), M962",
+    "kind": "ammo",
+    "length": 10
+   },
+   {
+    "name": ".50 BMG TRACER M1",
+    "kind": "ammo",
+    "length": 10
+   }
+  ]
  },
  {
   "key": "Stun",
@@ -487,7 +752,63 @@ const PDA_EFFECTS = [
    }
   ],
   "amountLabel": "DAMAGE",
-  "notes": []
+  "notes": [],
+  "givers": [
+   {
+    "name": "5 KG-SOMAFLUID SLUG",
+    "kind": "ammo",
+    "amount": 1,
+    "tick": 0.5,
+    "length": 4
+   },
+   {
+    "name": "8x30mm BC STUN-C+",
+    "kind": "ammo",
+    "amount": 1.25,
+    "tick": 1,
+    "length": 1
+   },
+   {
+    "name": ".50 BMG BALL M2",
+    "kind": "ammo",
+    "length": 10
+   },
+   {
+    "name": ".50 BMG M21",
+    "kind": "ammo",
+    "length": 10
+   },
+   {
+    "name": ".50 BMG M33",
+    "kind": "ammo",
+    "length": 10
+   },
+   {
+    "name": ".50 BMG SABOTED LIGHT ARMOR PENETRATOR SLAP",
+    "kind": "ammo",
+    "length": 10
+   },
+   {
+    "name": ".50 BMG SABOTED LIGHT ARMOR PENETRATOR TRACER (SLAP-T), M962",
+    "kind": "ammo",
+    "length": 10
+   },
+   {
+    "name": ".50 BMG TRACER M1",
+    "kind": "ammo",
+    "length": 10
+   },
+   {
+    "name": "PTA-AMP STUN",
+    "kind": "ammo",
+    "length": 5
+   },
+   {
+    "name": "Proto-Capsule ELECTRIFIED",
+    "kind": "ammo",
+    "length": 4
+   }
+  ]
  },
  {
   "key": "Immobilized",
@@ -503,7 +824,8 @@ const PDA_EFFECTS = [
   "immune": [],
   "sources": [],
   "amountLabel": "",
-  "notes": []
+  "notes": [],
+  "givers": []
  },
  {
   "key": "PassiveHealing",
@@ -576,7 +898,65 @@ const PDA_EFFECTS = [
    }
   ],
   "amountLabel": "HEAL",
-  "notes": []
+  "notes": [],
+  "givers": [
+   {
+    "name": "HealingAmpule",
+    "kind": "item",
+    "amount": 3,
+    "tick": 0.2,
+    "length": 120
+   },
+   {
+    "name": "MCVE SENTINEL RIG",
+    "kind": "gear",
+    "amount": 1,
+    "tick": 0.2,
+    "length": 10
+   },
+   {
+    "name": "E3K Cola",
+    "kind": "item",
+    "amount": 0.5,
+    "tick": 0.1,
+    "length": 5
+   },
+   {
+    "name": "Syringe",
+    "kind": "item",
+    "amount": 1,
+    "tick": 0.25,
+    "length": 30
+   },
+   {
+    "name": "Advanced Bandage",
+    "kind": "item",
+    "amount": 2,
+    "tick": 0.5,
+    "length": 15
+   },
+   {
+    "name": "VLTS Cola",
+    "kind": "item",
+    "amount": 1,
+    "tick": 0.5,
+    "length": 120
+   },
+   {
+    "name": "Bandage",
+    "kind": "item",
+    "amount": 1,
+    "tick": 0.5,
+    "length": 15
+   },
+   {
+    "name": "Aseptic Bandage",
+    "kind": "item",
+    "amount": 1,
+    "tick": 1,
+    "length": 25
+   }
+  ]
  },
  {
   "key": "IronSkin",
@@ -610,7 +990,27 @@ const PDA_EFFECTS = [
    }
   ],
   "amountLabel": "DEFENSE",
-  "notes": []
+  "notes": [],
+  "givers": [
+   {
+    "name": "Syringe",
+    "kind": "item",
+    "amount": 15,
+    "length": 70
+   },
+   {
+    "name": "Havoc Hotsauce",
+    "kind": "item",
+    "amount": 100,
+    "length": 60
+   },
+   {
+    "name": "HealingAmpule",
+    "kind": "item",
+    "amount": 50,
+    "length": 30
+   }
+  ]
  },
  {
   "key": "Superskin",
@@ -631,7 +1031,14 @@ const PDA_EFFECTS = [
    }
   ],
   "amountLabel": "",
-  "notes": []
+  "notes": [],
+  "givers": [
+   {
+    "name": "VLTS Cola",
+    "kind": "item",
+    "length": 60
+   }
+  ]
  },
  {
   "key": "Prevention",
@@ -653,7 +1060,15 @@ const PDA_EFFECTS = [
    }
   ],
   "amountLabel": "AMOUNT",
-  "notes": []
+  "notes": [],
+  "givers": [
+   {
+    "name": "Havoc Hotsauce",
+    "kind": "item",
+    "amount": 30,
+    "length": 120
+   }
+  ]
  },
  {
   "key": "Overcharge",
@@ -674,7 +1089,14 @@ const PDA_EFFECTS = [
    }
   ],
   "amountLabel": "",
-  "notes": []
+  "notes": [],
+  "givers": [
+   {
+    "name": "Syringe",
+    "kind": "item",
+    "length": 15
+   }
+  ]
  },
  {
   "key": "Acceleration",
@@ -695,7 +1117,14 @@ const PDA_EFFECTS = [
    }
   ],
   "amountLabel": "",
-  "notes": []
+  "notes": [],
+  "givers": [
+   {
+    "name": "MCVE SENTINEL RIG",
+    "kind": "gear",
+    "length": 7
+   }
+  ]
  },
  {
   "key": "Invigorated",
@@ -716,7 +1145,14 @@ const PDA_EFFECTS = [
    }
   ],
   "amountLabel": "",
-  "notes": []
+  "notes": [],
+  "givers": [
+   {
+    "name": "Monolithic Substance",
+    "kind": "item",
+    "length": 120
+   }
+  ]
  },
  {
   "key": "Energized",
@@ -742,7 +1178,19 @@ const PDA_EFFECTS = [
    }
   ],
   "amountLabel": "",
-  "notes": []
+  "notes": [],
+  "givers": [
+   {
+    "name": "E3K Cola",
+    "kind": "item",
+    "length": 30
+   },
+   {
+    "name": "Havoc Hotsauce",
+    "kind": "item",
+    "length": 30
+   }
+  ]
  },
  {
   "key": "Motivated",
@@ -769,7 +1217,19 @@ const PDA_EFFECTS = [
    }
   ],
   "amountLabel": "",
-  "notes": []
+  "notes": [],
+  "givers": [
+   {
+    "name": "Espresso",
+    "kind": "item",
+    "length": 200
+   },
+   {
+    "name": "Rhodiola",
+    "kind": "item",
+    "length": 30
+   }
+  ]
  },
  {
   "key": "Bandaid",
@@ -800,7 +1260,24 @@ const PDA_EFFECTS = [
    }
   ],
   "amountLabel": "",
-  "notes": []
+  "notes": [],
+  "givers": [
+   {
+    "name": "Aseptic Bandage",
+    "kind": "item",
+    "length": 360
+   },
+   {
+    "name": "Bandage",
+    "kind": "item",
+    "length": 120
+   },
+   {
+    "name": "Advanced Bandage",
+    "kind": "item",
+    "length": 60
+   }
+  ]
  },
  {
   "key": "Splint",
@@ -822,7 +1299,14 @@ const PDA_EFFECTS = [
    }
   ],
   "amountLabel": "",
-  "notes": []
+  "notes": [],
+  "givers": [
+   {
+    "name": "Splint",
+    "kind": "item",
+    "length": 360
+   }
+  ]
  },
  {
   "key": "FocusVitamin",
@@ -854,7 +1338,24 @@ const PDA_EFFECTS = [
    }
   ],
   "amountLabel": "",
-  "notes": []
+  "notes": [],
+  "givers": [
+   {
+    "name": "Vitamin FE-8C",
+    "kind": "item",
+    "length": 90
+   },
+   {
+    "name": "Glompsoda",
+    "kind": "item",
+    "length": 15
+   },
+   {
+    "name": "Rhodiola",
+    "kind": "item",
+    "length": 15
+   }
+  ]
  },
  {
   "key": "Violas",
@@ -876,6 +1377,13 @@ const PDA_EFFECTS = [
    }
   ],
   "amountLabel": "",
-  "notes": []
+  "notes": [],
+  "givers": [
+   {
+    "name": "VLTS Cola",
+    "kind": "item",
+    "length": 200
+   }
+  ]
  }
 ];
