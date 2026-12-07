@@ -3765,7 +3765,7 @@ const BEST_FIRST = 30;
   const EFF_ID = "d|@effects|main", EFF_PRE = "d|@eff|";
   const effCfg = () => { const o = overrides[EFF_ID] || {}; return { pub: !!(o.stats && o.stats._PUBLIC === "YES") }; };
   function effectsVisible() { try { return amAdmin() || effCfg().pub; } catch { return false; } }
-  const effView = { kind: "all", q: "", open: "", edit: null };
+  const effView = { kind: "all", q: "", open: "", edit: null, closed: new Set(), shut: new Set() };
   const effNum = v => v == null || v === "" || !isFinite(+v) ? "" : String(Math.round(+v * 1000) / 1000);
   const EFF_KIND = { debuff: "BAD", buff: "GOOD", cure: "CURES" };
   const EFF_ICONS = new Set(["Bleed", "Burn", "Poison", "Fracture", "Weakness", "Enervated", "Stun", "PassiveHealing", "IronSkin", "Superskin", "Overcharge", "Invigorated", "Energized", "Motivated", "Bandaid", "Splint", "FocusVitamin", "Violas"]);
@@ -3860,10 +3860,11 @@ const BEST_FIRST = 30;
         <label class="chk"><input type="checkbox" id="effPub"${cfg.pub ? " checked" : ""}> SHOW THE EFFECTS TAB TO EVERYONE</label>
         <div class="btnrow"><button class="pbtn" id="effSave">SAVE</button><button class="pbtn" data-effnew>+ NEW EFFECT</button></div>
         <p class="dim">Only admins can see the EFFECTS tab until you tick the box. Open an effect and press EDIT to change it or its sources.</p></div></div>` : "";
-    const srcRow = (e, s, idx) => { const ent = effEntry(s.name), per = s.amount != null && +s.tick ? +s.amount / +s.tick : null, amt = s.amount != null ? (e.key === "IronSkin" ? "+" : "") + effNum(s.amount) : "";
-      return `<tr><td>${ent ? `<button class="linkish" data-effopen="${esc(ent.id)}">${esc(s.name)}</button>` : esc(s.name)}${s.note ? ` <span class="dim">${esc(s.note)}</span>` : ""}${amAdmin() ? ` <button class="linkish effx" data-effsrm="${esc(e.key)}|${idx}" title="Remove this from the list">✕</button>` : ""}</td><td class="dim">${esc((s.kind || "").toUpperCase())}</td>${e.amountLabel ? `<td>${amt}</td>` : ""}<td>${s.tick != null && s.tick !== "" ? effNum(s.tick) + "s" : ""}</td><td>${per != null ? effNum(per) + "/s" : ""}</td><td>${s.length != null && s.length !== "" ? effNum(s.length) + "s" : ""}</td></tr>`; };
-    const card = e => { const open = effView.open === e.key || !!q, editing = effView.edit && effView.edit.key === e.key;
-      const src = e.sources || [], ticks = src.some(s => s.tick != null && s.tick !== ""), bl = e.key !== "Bleed" ? [] : e.bleedExamples && e.bleedExamples.length ? e.bleedExamples.map(x => { const m = /^\s*(?:LVL|LEVEL)?\s*([^:]+?)\s*:\s*(.*)$/i.exec(x); return m ? [m[1], m[2].split(",").map(y => y.trim()).filter(Boolean)] : ["", [x]]; }) : bleedRounds();
+    const has = v => v != null && v !== "";
+    const srcRow = (e, s, idx, c) => { const ent = effEntry(s.name), per = has(s.amount) && +s.tick ? +s.amount / +s.tick : null, amt = has(s.amount) ? (e.key === "IronSkin" ? "+" : "") + effNum(s.amount) : "";
+      return `<tr><td>${ent ? `<button class="linkish" data-effopen="${esc(ent.id)}">${esc(s.name)}</button>` : esc(s.name)}${s.note ? ` <span class="dim">${esc(s.note)}</span>` : ""}${amAdmin() ? ` <button class="linkish effx" data-effsrm="${esc(e.key)}|${idx}" title="Remove this from the list">✕</button>` : ""}</td><td class="dim">${esc((s.kind || "").toUpperCase())}</td>${c.amt ? `<td>${amt}</td>` : ""}${c.tick ? `<td>${has(s.tick) ? effNum(s.tick) + "s" : ""}</td><td>${per != null ? effNum(per) + "/s" : ""}</td>` : ""}${c.len ? `<td>${has(s.length) ? effNum(s.length) + "s" : ""}</td>` : ""}</tr>`; };
+    const card = e => { const editing = effView.edit && effView.edit.key === e.key, open = editing || !!q || !effView.closed.has(e.key), shut = k => !q && effView.shut.has(e.key + "|" + k);
+      const src = e.sources || [], ticks = src.some(s => has(s.tick)), cols = { amt: !!e.amountLabel && src.some(s => has(s.amount)), tick: ticks, len: src.some(s => has(s.length)) }, bl = e.key !== "Bleed" ? [] : e.bleedExamples && e.bleedExamples.length ? e.bleedExamples.map(x => { const m = /^\s*(?:LVL|LEVEL)?\s*([^:]+?)\s*:\s*(.*)$/i.exec(x); return m ? [m[1], m[2].split(",").map(y => y.trim()).filter(Boolean)] : ["", [x]]; }) : bleedRounds();
       return `<div class="effcard${open ? " open" : ""}${e.removed ? " effhidden" : ""}" style="--ec:${esc(e.color || "#ffffff")}">
         <button class="effhead" data-efftoggle="${esc(e.key)}">${EFF_ICONS.has(e.key) ? `<img class="efficon" src="images/effects/${e.key.toLowerCase()}.webp" alt="" loading="lazy">` : "<i></i>"}<b>${esc((e.title || "").toUpperCase())}</b><span class="effkind">${EFF_KIND[e.kind] || ""}</span>${e.removed ? '<span class="effkind">HIDDEN</span>' : ""}<span class="dim efflead">${esc(e.desc || "")}</span></button>
         ${open ? (editing ? effEditHTML(e) : `<div class="effbody">
@@ -3871,10 +3872,10 @@ const BEST_FIRST = 30;
           ${(e.removedBy || []).length ? `<p><span class="dim">REMOVED BY</span> ${e.removedBy.map(effLink).join(", ")}</p>` : ""}
           ${(e.immune || []).length ? `<p><span class="dim">IMMUNE WITH</span> ${e.immune.map(effLink).join(", ")}</p>` : ""}
           ${(e.notes || []).map(n => `<p class="dim">${esc(n)}</p>`).join("")}
-          <details class="effmore"${q ? " open" : ""}><summary>WHAT CAUSES IT <small>${src.length}</small></summary>
-            ${src.length ? `<div class="dtable"><table class="efftab"><thead><tr><th>FROM</th><th></th>${e.amountLabel ? `<th>${esc(e.amountLabel)}</th>` : ""}<th>${ticks ? "EVERY" : ""}</th><th>${ticks ? "PER SEC" : ""}</th><th>LASTS</th></tr></thead><tbody>${src.map((s, i) => srcRow(e, s, i)).join("")}</tbody></table></div>` : `<p class="dim">Nothing listed yet.</p>`}
+          <details class="effmore" data-effshut="${esc(e.key)}|src"${shut("src") ? "" : " open"}><summary>WHAT CAUSES IT <small>${src.length}</small></summary>
+            ${src.length ? `<div class="dtable"><table class="efftab"><thead><tr><th>FROM</th><th></th>${cols.amt ? `<th>${esc(e.amountLabel)}</th>` : ""}${cols.tick ? "<th>EVERY</th><th>PER SEC</th>" : ""}${cols.len ? "<th>LASTS</th>" : ""}</tr></thead><tbody>${src.map((s, i) => srcRow(e, s, i, cols)).join("")}</tbody></table></div>` : `<p class="dim">Nothing listed yet.</p>`}
           </details>
-          ${e.bleedLevels ? `<details class="effmore"><summary>BLEED LEVEL ON BULLETS <small>${bl.reduce((t, [, l]) => t + l.length, 0)}</small></summary>
+          ${e.bleedLevels ? `<details class="effmore" data-effshut="${esc(e.key)}|bl"${shut("bl") ? "" : " open"}><summary>BLEED LEVEL ON BULLETS <small>${bl.reduce((t, [, l]) => t + l.length, 0)}</small></summary>
             ${e.bleedLevels.map(n => `<p>${esc(n)}</p>`).join("")}
             ${bl.length ? `<div class="dtable"><table class="efftab"><thead><tr><th>LEVEL</th><th>ROUNDS</th></tr></thead><tbody>${bl.map(([lv, l]) => `<tr><td>${lv ? "LVL " + esc(lv) : ""}</td><td>${l.map(esc).join(", ")}</td></tr>`).join("")}</tbody></table></div>` : ""}
           </details>` : ""}
@@ -3918,7 +3919,8 @@ const BEST_FIRST = 30;
     if (saveBtn) saveBtn.onclick = async () => { if (await effPut(EFF_ID, { desc: "", stats: { _PUBLIC: $("#effPub").checked ? "YES" : "NO" } }, "Saved.")) { renderTabs(); keepScroll(render); } };
     const on = (sel, fn) => screen.querySelectorAll(sel).forEach(b => b.onclick = () => fn(b));
     on("[data-effkind]", b => { effView.kind = b.dataset.effkind; play("click"); keepScroll(render); });
-    on("[data-efftoggle]", b => { if (effView.edit) return; effView.open = effView.open === b.dataset.efftoggle ? "" : b.dataset.efftoggle; play("click"); keepScroll(render); });
+    on("[data-efftoggle]", b => { if (effView.edit) return; const k = b.dataset.efftoggle; if (effView.closed.has(k)) effView.closed.delete(k); else effView.closed.add(k); play("click"); keepScroll(render); });
+    screen.querySelectorAll("[data-effshut]").forEach(dt => dt.addEventListener("toggle", () => { if (dt.open) effView.shut.delete(dt.dataset.effshut); else effView.shut.add(dt.dataset.effshut); }));
     on("[data-effopen]", b => openEntry({ id: b.dataset.effopen }));
     on("[data-effedit]", b => { const e = effList().find(x => x.key === b.dataset.effedit); if (!e) return; effView.edit = { key: e.key, draft: JSON.parse(JSON.stringify(e)) }; effView.open = e.key; play("click"); keepScroll(render); });
     on("[data-effcancel]", () => { if (effView.edit.isNew) delete overrides[EFF_PRE + effView.edit.key]; effView.edit = null; play("back"); keepScroll(render); });
