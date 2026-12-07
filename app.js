@@ -3768,7 +3768,9 @@ const BEST_FIRST = 30;
   const effView = { kind: "all", q: "", open: "", edit: null };
   const effNum = v => v == null || v === "" || !isFinite(+v) ? "" : String(Math.round(+v * 1000) / 1000);
   const EFF_KIND = { debuff: "BAD", buff: "GOOD", cure: "CURES" };
-  function effEntry(name) { const k = String(name || "").toLowerCase(); return entries.find(e => !e.unknown && e.name.toLowerCase() === k) || null; }
+  const EFF_ICONS = new Set(["Bleed", "Burn", "Poison", "Fracture", "Weakness", "Enervated", "Stun", "PassiveHealing", "IronSkin", "Superskin", "Overcharge", "Invigorated", "Energized", "Motivated", "Bandaid", "Splint", "FocusVitamin", "Violas"]);
+  function effEntry(name) { const k = String(name || "").toLowerCase().replace(/\s*\(.*$/, "").replace(/[^a-z0-9]/g, ""); return k ? entries.find(e => !e.unknown && e.name.toLowerCase().replace(/[^a-z0-9]/g, "") === k) || null : null; }
+  const effLink = n => { const ent = effEntry(n); return ent ? `<button class="linkish" data-effopen="${esc(ent.id)}">${esc(n)}</button>` : esc(n); };
   function effOv(key) { const o = overrides[EFF_PRE + key]; if (!o || typeof o.desc !== "string" || !o.desc) return null; try { const j = JSON.parse(o.desc); return j && typeof j === "object" ? j : null; } catch { return null; } }
   function effList() {
     const base = (typeof PDA_EFFECTS === "undefined" ? [] : PDA_EFFECTS).map(e => { const o = effOv(e.key); return o ? { ...e, ...o, key: e.key, edited: true } : e; });
@@ -3800,15 +3802,13 @@ const BEST_FIRST = 30;
     const a = ammoAll.find(x => effNorm(x.name) === k);
     if (a) { const st = effStatus(a.raw && a.raw.statuses, e); return { kind: "ammo", ...(st || {}) }; }
     const ent = entries.find(x => x.section === "tools" && effNorm(x.name) === k);
-    if (ent) return { kind: ent.gkey === "GEARS" ? "gear" : "item" };
+    if (ent) return { kind: ent.gkey === "GEARS" ? "gear" : ent.gkey === "AMMO" ? "ammo" : "item" };
     return null;
   }
   function effPickList(e, have) {
-    const out = [], seen = new Set(have.map(effNorm));
-    effGivers(e.key).forEach(g => { if (!seen.has(effNorm(g.name))) { seen.add(effNorm(g.name)); out.push({ name: g.name, group: "KNOWN TO CAUSE IT", note: g.note || "" }); } });
-    ammoAll.forEach(a => { if (seen.has(effNorm(a.name))) return; seen.add(effNorm(a.name)); const st = effStatus(a.raw && a.raw.statuses, e); out.push({ name: a.name, group: st ? "AMMO THAT CAUSES IT" : "OTHER AMMO", note: st ? "" : a.caliber }); });
-    entries.filter(x => x.section === "tools" && !x.unknown).forEach(x => { if (seen.has(effNorm(x.name))) return; seen.add(effNorm(x.name)); out.push({ name: x.name, group: x.group || "TOOLS", note: "" }); });
-    const order = ["KNOWN TO CAUSE IT", "AMMO THAT CAUSES IT"]; return out.sort((x, y) => { const a = order.indexOf(x.group), b = order.indexOf(y.group); return (a < 0 ? 9 : a) - (b < 0 ? 9 : b); });
+    const seen = new Set(have.map(effNorm)), known = new Set(effGivers(e.key).map(g => effNorm(g.name))), out = [];
+    entries.filter(x => x.section === "tools" && !x.unknown).forEach(x => { const k = effNorm(x.name); if (seen.has(k)) return; seen.add(k); out.push({ name: x.name, group: known.has(k) ? "KNOWN TO CAUSE IT" : (x.group || "TOOLS"), note: "" }); });
+    return out.sort((x, y) => (y.group === "KNOWN TO CAUSE IT") - (x.group === "KNOWN TO CAUSE IT"));
   }
   function effEditHTML(e) {
     const d = effView.edit.draft, n = v => esc(v == null ? "" : String(v));
@@ -3838,7 +3838,7 @@ const BEST_FIRST = 30;
           <td><button class="mini-btn danger" data-effsdel="${i}">REMOVE</button></td></tr>`).join("")}
       </tbody></table></div>
       ${(() => { const left = effPickList(e, (d.sources || []).map(s => s.name));
-        return `<label>ADD SOMETHING THAT CAUSES IT <span class="dim">(its numbers fill in by themselves when they're known)</span></label>${pickerHTML("effsrc", { label: "Add a source", placeholder: "Type a bullet, item or gear…",
+        return `<label>ADD SOMETHING THAT CAUSES IT <span class="dim">(its numbers fill in by themselves when they're known)</span></label>${pickerHTML("effsrc", { label: "Add a source", placeholder: "Type an item, gear or mag with a PDA page…",
           items: left.map((g, i) => ({ v: String(i), label: g.name + (g.note ? "  (" + g.note + ")" : ""), group: g.group })),
           onPick: v => { effReadDraft(); const g = left[+v]; if (!g) return; const cur = effList().find(x => x.key === effView.edit.key) || e; effView.edit.draft.sources = [...(effView.edit.draft.sources || []), { name: g.name, kind: "item", ...(effLookup(g.name, cur) || {}) }]; play("click"); keepScroll(render); } })}`; })()}
       <div class="btnrow"><button class="mini-btn" data-effsadd>+ ADD BY HAND</button></div>
@@ -3862,11 +3862,11 @@ const BEST_FIRST = 30;
     const card = e => { const open = effView.open === e.key || !!q, editing = effView.edit && effView.edit.key === e.key;
       const src = e.sources || [], ticks = src.some(s => s.tick != null && s.tick !== ""), bl = e.key === "Bleed" ? bleedRounds() : [];
       return `<div class="effcard${open ? " open" : ""}${e.removed ? " effhidden" : ""}" style="--ec:${esc(e.color || "#ffffff")}">
-        <button class="effhead" data-efftoggle="${esc(e.key)}"><i></i><b>${esc((e.title || "").toUpperCase())}</b><span class="effkind">${EFF_KIND[e.kind] || ""}</span>${e.removed ? '<span class="effkind">HIDDEN</span>' : ""}<span class="dim efflead">${esc(e.desc || "")}</span></button>
+        <button class="effhead" data-efftoggle="${esc(e.key)}">${EFF_ICONS.has(e.key) ? `<img class="efficon" src="images/effects/${e.key.toLowerCase()}.webp" alt="" loading="lazy">` : "<i></i>"}<b>${esc((e.title || "").toUpperCase())}</b><span class="effkind">${EFF_KIND[e.kind] || ""}</span>${e.removed ? '<span class="effkind">HIDDEN</span>' : ""}<span class="dim efflead">${esc(e.desc || "")}</span></button>
         ${open ? (editing ? effEditHTML(e) : `<div class="effbody">
           ${(e.does || []).length ? `<ul class="effdoes">${e.does.map(d => `<li>${esc(d)}</li>`).join("")}</ul>` : ""}
-          ${(e.removedBy || []).length ? `<p><span class="dim">REMOVED BY</span> ${e.removedBy.map(esc).join(", ")}</p>` : ""}
-          ${(e.immune || []).length ? `<p><span class="dim">IMMUNE WITH</span> ${e.immune.map(esc).join(", ")}</p>` : ""}
+          ${(e.removedBy || []).length ? `<p><span class="dim">REMOVED BY</span> ${e.removedBy.map(effLink).join(", ")}</p>` : ""}
+          ${(e.immune || []).length ? `<p><span class="dim">IMMUNE WITH</span> ${e.immune.map(effLink).join(", ")}</p>` : ""}
           ${(e.notes || []).map(n => `<p class="dim">${esc(n)}</p>`).join("")}
           <details class="effmore"${q ? " open" : ""}><summary>WHAT CAUSES IT <small>${src.length}</small></summary>
             ${src.length ? `<div class="dtable"><table class="efftab"><thead><tr><th>FROM</th><th></th>${e.amountLabel ? `<th>${esc(e.amountLabel)}</th>` : ""}<th>${ticks ? "EVERY" : ""}</th><th>${ticks ? "PER SEC" : ""}</th><th>LASTS</th></tr></thead><tbody>${src.map((s, i) => srcRow(e, s, i)).join("")}</tbody></table></div>` : `<p class="dim">Nothing listed yet.</p>`}

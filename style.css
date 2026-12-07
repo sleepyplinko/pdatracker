@@ -1338,3 +1338,4 @@ body.light .admin .dform input:not([type=checkbox]):not([type=color]):not([type=
 .effsrcedit td { padding: 2px 3px; }
 .effx { margin-left: 6px; color: #c66; }
 .effx[data-sure] { color: #ff6b6b; font-weight: 700; }
+.effhead .efficon { height: 28px; width: auto; max-width: 48px; object-fit: contain; border-radius: 3px; flex: none; align-self: center; }

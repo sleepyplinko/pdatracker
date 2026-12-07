@@ -278,40 +278,6 @@ const PDA_EFFECTS = [
   ]
  },
  {
-  "key": "Glomped",
-  "title": "GLOMPED",
-  "kind": "buff",
-  "color": "#ffff00",
-  "desc": "+60 SuperArmour and constant damage overtime.",
-  "does": [
-   "Super armour +60",
-   "Deals its damage every tick, ignoring defense and shield",
-   "Poison resistance lowers that damage"
-  ],
-  "removedBy": [],
-  "immune": [],
-  "sources": [
-   {
-    "name": "Glompsoda",
-    "kind": "item",
-    "amount": 1,
-    "tick": 0.5,
-    "length": 15
-   }
-  ],
-  "amountLabel": "DAMAGE",
-  "notes": [],
-  "givers": [
-   {
-    "name": "Glompsoda",
-    "kind": "item",
-    "amount": 1,
-    "tick": 0.5,
-    "length": 15
-   }
-  ]
- },
- {
   "key": "Fracture",
   "title": "Fracture",
   "kind": "debuff",
@@ -811,23 +777,6 @@ const PDA_EFFECTS = [
   ]
  },
  {
-  "key": "Immobilized",
-  "title": "Immobilized",
-  "kind": "debuff",
-  "color": "#7d64be",
-  "desc": "Inability to use, move, or equip.",
-  "does": [
-   "Walk speed ×0",
-   "Stunned, and can't equip anything"
-  ],
-  "removedBy": [],
-  "immune": [],
-  "sources": [],
-  "amountLabel": "",
-  "notes": [],
-  "givers": []
- },
- {
   "key": "PassiveHealing",
   "title": "Heal",
   "kind": "buff",
@@ -1041,36 +990,6 @@ const PDA_EFFECTS = [
   ]
  },
  {
-  "key": "Prevention",
-  "title": "Death Prevention",
-  "kind": "buff",
-  "color": "#ff267d",
-  "desc": "After reaching less than a threshold, all incoming damage will be nullified.",
-  "does": [
-   "Adds its amount to your death-prevention threshold"
-  ],
-  "removedBy": [],
-  "immune": [],
-  "sources": [
-   {
-    "name": "Havoc Hotsauce",
-    "kind": "item",
-    "amount": 30,
-    "length": 120
-   }
-  ],
-  "amountLabel": "AMOUNT",
-  "notes": [],
-  "givers": [
-   {
-    "name": "Havoc Hotsauce",
-    "kind": "item",
-    "amount": 30,
-    "length": 120
-   }
-  ]
- },
- {
   "key": "Overcharge",
   "title": "Overcharge",
   "kind": "buff",
@@ -1099,34 +1018,6 @@ const PDA_EFFECTS = [
   ]
  },
  {
-  "key": "Acceleration",
-  "title": "Acceleration",
-  "kind": "buff",
-  "color": "#0dff00",
-  "desc": "Walkspeed is boosted by 1.4x",
-  "does": [
-   "Walk speed ×1.4"
-  ],
-  "removedBy": [],
-  "immune": [],
-  "sources": [
-   {
-    "name": "MCVE SENTINEL RIG",
-    "kind": "gear",
-    "length": 7
-   }
-  ],
-  "amountLabel": "",
-  "notes": [],
-  "givers": [
-   {
-    "name": "MCVE SENTINEL RIG",
-    "kind": "gear",
-    "length": 7
-   }
-  ]
- },
- {
   "key": "Invigorated",
   "title": "Invigorated",
   "kind": "buff",
@@ -1139,7 +1030,7 @@ const PDA_EFFECTS = [
   "immune": [],
   "sources": [
    {
-    "name": "Monolithic Substance",
+    "name": "Monolithic Cola",
     "kind": "item",
     "length": 120
    }
@@ -1148,7 +1039,7 @@ const PDA_EFFECTS = [
   "notes": [],
   "givers": [
    {
-    "name": "Monolithic Substance",
+    "name": "Monolithic Cola",
     "kind": "item",
     "length": 120
    }
