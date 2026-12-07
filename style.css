@@ -1338,5 +1338,5 @@ body.light .admin .dform input:not([type=checkbox]):not([type=color]):not([type=
 .effsrcedit td { padding: 2px 3px; }
 .effx { margin-left: 6px; color: #c66; }
 .effx[data-sure] { color: #ff6b6b; font-weight: 700; }
-.effhead .efficon { height: 44px; width: auto; max-width: 72px; object-fit: contain; border-radius: 3px; flex: none; align-self: center; }
+.effhead .efficon { height: 44px; width: 44px; object-fit: contain; flex: none; align-self: center; }
 .efftab.bltab td:first-child { white-space: nowrap; }
