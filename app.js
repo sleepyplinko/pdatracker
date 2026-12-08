@@ -1292,7 +1292,7 @@
   function wikiOf(e) {
     const o = overrides[WIKI_PRE + e.id], base = WIKI_BASE[e.baseKey != null ? e.baseKey : e.name];
     if (!o && !base) return null;
-    const j = o ? parseJSON(o.desc || "") || {} : base, pics = l => (l || []).filter(x => x && okSrc(x.src)).map(x => ({ src: x.src, cap: String(x.cap || ""), frame: String(x.frame || "") }));
+    const j = o ? parseJSON(o.desc || "") || {} : base, pics = l => (l || []).filter(x => x && okSrc(x.src)).map(x => ({ src: x.src, cap: String(x.cap || ""), frame: String(x.frame || ""), at: String(x.at || "") }));
     const imgs = pics(j.imgs); if (okSrc(j.pda) && !imgs.some(x => x.src === j.pda)) imgs.unshift({ src: j.pda, cap: "", frame: "" });
     return { info: String(j.info || ""), imgs, pda: "", gallery: pics(j.gallery), credit: j.creditText != null ? String(j.creditText) : /^https:\/\/[\w.-]+\.fandom\.com\//.test(j.credit || "") ? `Text and pictures from the [Once A Normal City Wiki](${j.credit}).` : "", text: String(o ? o.comment || "" : base.text || ""), name: String(j.name || ""), base: !o };
   }
@@ -1404,12 +1404,17 @@
   }
   function wikiArticleHTML(e, w, live) {
     const got = isFound(e.id), l = label(e), g = PDA_DATA.documents[e.groupIndex];
-    const body = wkBody(w && w.text);
+    const body = wkBody(w && w.text), ids = new Set(body.toc.map(x => x.id)), placed = [];
+    (w ? w.gallery : []).filter(x => okSrc(x.src) && x.at && ids.has(x.at)).forEach(x => placed.push(x));
+    let side = 0;
+    placed.forEach(x => { const m = body.html.match(new RegExp(`id="${x.at}">[\\s\\S]*?</h[23]>`)); if (!m) return; const at = m.index + m[0].length;
+      body.html = body.html.slice(0, at) + wkFig(x.cap, x.src, side++ % 2 ? "left" : "right") + body.html.slice(at); });
+    body.html = body.html.split(/(?=<h2 class="wkh")/).map(x => `<div class="wksec">${x}</div>`).join("");
     const lead = w && w.text.trim() ? "" : (() => { const look = DOC_LOOK[e.name] || {}; let t = e.nopda ? "" : e.desc != null ? e.desc : DOC_DESC[e.name] || ""; const title = look.t || e.name; if (t.startsWith(title + "\n")) t = t.slice(title.length + 1).replace(/^\n+/, "");
       return `<p><b>${esc(l)}</b> is a location in Once A Normal City.</p>${amAdmin() && !live ? '<div class="wktip">No article yet. Press EDIT PAGE to write one.</div>' : ""}`; })();
     const others = allLocs(), nf = x => !x.nopda && !isFound(x.id);
     const nav = live ? "" : `<div class="wknav"><div class="wknav-h">LOCATIONS</div><div class="wknav-l">${others.map(x => x.id === e.id ? `<b>${esc(label(x))}</b>` : `<button class="linkish${nf(x) ? " wknf" : ""}" data-docnav="${esc(x.id)}"${nf(x) ? ' title="Not found yet"' : ""}>${esc(label(x))}</button>`).join('<span class="wkdot">·</span>')}</div></div>`;
-    const gl = w ? w.gallery.filter(x => okSrc(x.src)) : [], gal = gl.length ? `<h2 class="wkh" id="wk-gallery">Gallery</h2><div class="wkgal">${gl.map(x => `<figure><img src="${esc(x.src)}" alt="" loading="lazy" class="wkzoom">${x.cap ? `<figcaption>${wkInline(x.cap)}</figcaption>` : ""}</figure>`).join("")}</div>` : "";
+    const gl = w ? w.gallery.filter(x => okSrc(x.src) && !placed.includes(x)) : [], gal = gl.length ? `<h2 class="wkh" id="wk-gallery">Gallery</h2><div class="wkgal">${gl.map(x => `<figure><img src="${esc(x.src)}" alt="" loading="lazy" class="wkzoom">${x.cap ? `<figcaption>${wkInline(x.cap)}</figcaption>` : ""}</figure>`).join("")}</div>` : "";
     const toc = tocHTML(body.toc.concat(gal ? [{ lv: 2, t: "Gallery", id: "wk-gallery" }] : []));
     const cred = w && w.credit.trim() ? `<p class="wkcredit">${wkInline(w.credit.trim())}</p>` : "";
     return `<h1 class="wktitle"${e.ecolor ? ` style="color:${e.ecolor}"` : ""}>${esc(l)}</h1>
@@ -1419,15 +1424,18 @@
         <div class="wkclear"></div>${nav}
         ${live ? "" : `<div class="wkcats">Categories: <span>Locations</span>${e.nopda ? " · <span>Not in the PDA</span>" : got ? " · <span>Found</span>" : ""}</div>`}`;
   }
+  let wkZoom = +(load("pda-wk-zoom", 1)) || 1;
+  const wkViewBtns = () => `<span class="wkview"><button class="hbtn" data-wkz="-1" title="Smaller text">A−</button><button class="hbtn" data-wkz="1" title="Bigger text">A+</button><button class="hbtn${wk.fs ? " on" : ""}" data-wkfs="1" title="Full screen (Esc to leave)">${wk.fs ? "EXIT FULL SCREEN" : "FULL SCREEN"}</button></span>`;
+  document.addEventListener("keydown", ev => { if (ev.key === "Escape" && wk.fs) { wk.fs = false; ev.stopPropagation(); keepScroll(render); } }, true);
   function renderWiki(e) {
-    if (wk.for !== e.id) { wk.for = e.id; wk.pda = false; wk.edit = null; wk.prev = false; wk.notes = false; wk.img = 0; }
+    if (wk.for !== e.id) { wk.for = e.id; wk.fs = false; wk.pda = false; wk.edit = null; wk.prev = false; wk.notes = false; wk.img = 0; }
     if (wk.edit && !wk.prev) return renderWikiEdit(e);
     const w = wk.edit ? wk.edit.draft : wikiOf(e);
     const got = isFound(e.id), l = label(e), g = PDA_DATA.documents[e.groupIndex];
     const hasNotes = !!(notes[e.id] || "").trim();
-    screen.innerHTML = `<div class="wk${wk.edit ? " preview" : ""}">
+    screen.innerHTML = `<div class="wk${wk.edit ? " preview" : ""}${wk.fs ? " fs" : ""}" style="--wkz:${wkZoom}">
       <div class="wkbar"><span class="wkcrumb"><button class="linkish" data-wkret="1">LOCATIONS</button> › ${esc(l)}</span>
-        <span class="hright">${wk.edit ? '<span class="chip" style="color:#ffcf4a">PREVIEW</span><button class="hbtn on" data-wkprev="0">BACK TO EDITING</button>' : e.nopda ? `${amAdmin() && !viewOnly ? '<button class="hbtn" data-wkedit="1">EDIT PAGE</button>' : ""}<button class="hbtn${wk.notes ? " on" : ""}" data-wknotes="1">MY NOTES${hasNotes ? " •" : ""}</button><button class="return" id="ret">RETURN</button>` : `${flowBtns(e)}${amAdmin() && !viewOnly ? '<button class="hbtn" data-wkedit="1">EDIT PAGE</button>' : ""}<button class="hbtn${wk.notes ? " on" : ""}" data-wknotes="1">MY NOTES${hasNotes ? " •" : ""}</button>${moreMenu(linkBtn(e.id) + suggestBtn(e.id))}${favBtn(e.id)}<button class="wkstar${got ? " on" : ""}" data-star="${esc(e.id)}" aria-pressed="${got}" title="${got ? "Found: click to unmark" : "Click to mark as found"}">${I.star(got)}</button><button class="return" id="ret">RETURN</button>`}</span></div>
+        <span class="hright">${wk.edit ? '<span class="chip" style="color:#ffcf4a">PREVIEW</span><button class="hbtn on" data-wkprev="0">BACK TO EDITING</button>' : e.nopda ? `${amAdmin() && !viewOnly ? '<button class="hbtn" data-wkedit="1">EDIT PAGE</button>' : ""}<button class="hbtn${wk.notes ? " on" : ""}" data-wknotes="1">MY NOTES${hasNotes ? " •" : ""}</button>${wkViewBtns()}<button class="return" id="ret">RETURN</button>` : `${wkViewBtns()}${flowBtns(e)}${amAdmin() && !viewOnly ? '<button class="hbtn" data-wkedit="1">EDIT PAGE</button>' : ""}<button class="hbtn${wk.notes ? " on" : ""}" data-wknotes="1">MY NOTES${hasNotes ? " •" : ""}</button>${moreMenu(linkBtn(e.id) + suggestBtn(e.id))}${favBtn(e.id)}<button class="wkstar${got ? " on" : ""}" data-star="${esc(e.id)}" aria-pressed="${got}" title="${got ? "Found: click to unmark" : "Click to mark as found"}">${I.star(got)}</button><button class="return" id="ret">RETURN</button>`}</span></div>
       <div class="wkscroll"><article class="wkpage">${wikiArticleHTML(e, w)}</article></div></div>`;
   }
   const imgListHTML = (key, list) => `<div class="wkimgs" data-wklist="${key}">${(list.length ? list : [{ src: "", cap: "" }]).map((x, k) => `<div class="wkimgrow"><input data-wkf="${key}.src" value="${esc(x.src)}" placeholder="https:// link, or press UPLOAD" id="wk-${key}-${k}"><button type="button" class="mini-btn" data-upload="#wk-${key}-${k}">UPLOAD</button><input data-wkf="${key}.cap" value="${esc(x.cap || "")}" placeholder="Caption (optional)" maxlength="120"><button type="button" class="mini-btn danger" data-wkrm="${key}|${k}" title="Remove">✕</button>${okSrc(x.src) ? `<img src="${esc(x.src)}" alt="">` : "<span></span>"}</div>`).join("")}</div><button type="button" class="mini-btn" data-wkadd="${key}">+ ANOTHER PICTURE</button>`;
@@ -1448,8 +1456,9 @@
       <div class="wkpc-pic">${top ? `<div class="framewrap" data-framewrap="#${id}"${okSrc(x.src) ? "" : " hidden"}><div class="framer wkframer" data-framer data-def="50 50 1" data-fx="${f.x}" data-fy="${f.y}" data-fz="${f.z}"${x.frame ? ' data-touched="1"' : ""}><img data-imgprev="#${id}" src="${esc(x.src)}" alt="" draggable="false"${frameStyle(f)}></div>
         <div class="framectl"><label>ZOOM <input type="range" min="1" max="4" step="0.05" value="${f.z}" data-framez></label><button type="button" class="mini-btn" data-framereset>RESET</button></div></div>` : okSrc(x.src) ? `<img class="wkpc-thumb" data-imgprev="#${id}" src="${esc(x.src)}" alt="">` : ""}${okSrc(x.src) ? "" : `<button type="button" class="wkpc-empty" data-upload="#${id}">+ UPLOAD A PICTURE</button>`}</div>
       <div class="wkpc-f"><div class="wkimgrow"><input data-wkf="${key}.src" id="${id}" value="${esc(x.src)}" placeholder="Paste an https:// link or press UPLOAD"><button type="button" class="mini-btn" data-upload="#${id}">UPLOAD</button></div>
-        <input data-wkf="${key}.cap" value="${esc(x.cap || "")}" placeholder="${top ? "Tab name (only shows with 2+ pictures)" : "Caption (optional)"}" maxlength="120">
+        <input data-wkf="${key}.cap" value="${esc(x.cap || "")}" placeholder="${top ? "Tab name (only shows with 2+ pictures)" : "Caption (optional)"}" maxlength="120">${top ? "" : `<label class="wkat">SHOW IT <select data-wkf="${key}.at" data-at="${esc(x.at || "")}">${wkAtOpts(x.at)}</select></label>`}
         <div class="wkpc-b"><button type="button" class="mini-btn" data-wkmv="${key}|${k}|-1"${k ? "" : " disabled"} title="Move up">▲</button><button type="button" class="mini-btn" data-wkmv="${key}|${k}|1"${k < n - 1 ? "" : " disabled"} title="Move down">▼</button><button type="button" class="mini-btn danger" data-wkrm="${key}|${k}">REMOVE</button>${top ? '<span class="dim">Drag the picture to move it, zoom with the slider or wheel.</span>' : ""}</div></div></div>`; };
+  const wkAtOpts = at => { const toc = wk.edit ? wkBody(wk.edit.draft.text).toc : []; return `<option value="">in the Gallery at the bottom</option>${toc.map(h => `<option value="${esc(h.id)}"${h.id === at ? " selected" : ""}>beside: ${esc(h.t.replace(/[*_`~\[\]]/g, ""))}</option>`).join("")}`; };
   function renderWikiEdit(e) {
     const d = wk.edit.draft, l = label(e), pub = !!overrides[WIKI_PRE + e.id];
     if (!d.rows) d.rows = infoParse(d.info);
@@ -1472,14 +1481,14 @@
     wkCount();
   }
   let wkLiveT = 0;
-  function wkLive() { clearTimeout(wkLiveT); wkLiveT = setTimeout(() => { const box = document.getElementById("wklive"); if (!box || !wk.edit) return; const e = detail && byId.get(detail.id); if (!e) return; wkRead(); box.innerHTML = wikiArticleHTML(e, wk.edit.draft, true); }, 180); }
+  function wkLive() { clearTimeout(wkLiveT); wkLiveT = setTimeout(() => { const box = document.getElementById("wklive"); if (!box || !wk.edit) return; const e = detail && byId.get(detail.id); if (!e) return; wkRead(); box.innerHTML = wikiArticleHTML(e, wk.edit.draft, true); screen.querySelectorAll('[data-wkf="gallery.at"]').forEach(sel => { const v = sel.value; sel.innerHTML = wkAtOpts(v); sel.value = [...sel.options].some(o => o.value === v) ? v : ""; }); }, 180); }
   function wkCount() { screen.querySelectorAll("[data-count]").forEach(c => { const ta = document.getElementById(c.dataset.count); if (ta) c.textContent = `${ta.value.length} / 8000`; }); }
   function wkRead() {
     const ed = wk.edit || wk.gedit; if (!ed) return; const d = ed.draft;
     if (!screen.querySelector("[data-wkf]")) return;
     ["imgs", "gallery"].forEach(k => { const box = screen.querySelector(`[data-wklist="${k}"]`); if (!box) return;
       d[k] = [...box.querySelectorAll(".wkpc")].map(r => { const fm = r.querySelector("[data-framer]"), fr = fm && fm.dataset.touched ? frameStr(parseFrame([fm.dataset.fx, fm.dataset.fy, fm.dataset.fz].join(" "))) : "";
-        return { src: r.querySelector(`[data-wkf="${k}.src"]`).value.trim(), cap: r.querySelector(`[data-wkf="${k}.cap"]`).value.trim(), frame: fr }; }); });
+        const at = r.querySelector(`[data-wkf="${k}.at"]`); return { src: r.querySelector(`[data-wkf="${k}.src"]`).value.trim(), cap: r.querySelector(`[data-wkf="${k}.cap"]`).value.trim(), frame: fr, at: at ? at.value : "" }; }); });
     if (screen.querySelector(".wkirs")) { d.rows = [...screen.querySelectorAll("[data-wkir]")].map(r => r.classList.contains("head") ? { h: r.querySelector("[data-wkih]").value } : { k: r.querySelector("[data-wkik]").value, v: r.querySelector("[data-wkiv]").value }); d.info = infoText(d.rows); }
     screen.querySelectorAll("[data-wkf]").forEach(el => { const f = el.dataset.wkf; if (!f.includes(".") && f !== "info") d[f] = f === "text" ? el.value : el.value.trim(); });
   }
@@ -1547,7 +1556,9 @@
     if ((b = t.closest(".wkzoom"))) { curImgs = [...screen.querySelectorAll(".wkzoom")].map(x => ({ src: x.getAttribute("src"), caption: x.alt || "" })); imgIndex = curImgs.findIndex(x => x.src === b.getAttribute("src")); openLightbox(); return; }
     if ((b = t.closest("[data-wkimg]"))) { wk.img = +b.dataset.wkimg; play("click"); keepScroll(render); return; }
     if (t.closest("[data-wkpda]")) { wk.pda = true; ui.btab = "desc"; play("open"); render(); return; }
-    if (t.closest("[data-wkret]")) { play("close"); detail = null; render(); return; }
+    if (t.closest("[data-wkret]")) { play("close"); wk.fs = false; detail = null; render(); return; }
+    if ((b = t.closest("[data-wkz]"))) { wkZoom = Math.round(Math.max(0.8, Math.min(1.6, wkZoom + 0.1 * b.dataset.wkz)) * 10) / 10; save("pda-wk-zoom", wkZoom); play("click"); keepScroll(render); return; }
+    if (t.closest("[data-wkfs]")) { wk.fs = !wk.fs; play("click"); keepScroll(render); return; }
     if (t.closest("[data-wkback]")) { wk.pda = false; play("back"); render(); return; }
     if (t.closest("[data-wknotes]")) { wk.notes = !wk.notes; play("click"); keepScroll(render); if (wk.notes) { const ta = screen.querySelector(".wknotes textarea"); if (ta) ta.focus(); } return; }
     const e = cur(); if (!e) return;
@@ -1568,7 +1579,7 @@
       const inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/png,image/jpeg,image/webp,image/gif";
       inp.onchange = () => { if (inp.files && inp.files[0]) uploadImage(inp.files[0], hold); else hold.remove(); }; inp.click(); return; }
     if (t.closest("[data-wksave]") && wk.edit) { wkRead(); const d = wk.edit.draft;
-      const clean = l => (l || []).filter(x => okSrc(x.src)).map(x => Object.assign({ src: x.src }, x.cap ? { cap: x.cap.slice(0, 120) } : {}, parseFrame(x.frame) ? { frame: x.frame } : {}));
+      const clean = l => (l || []).filter(x => okSrc(x.src)).map(x => Object.assign({ src: x.src }, x.cap ? { cap: x.cap.slice(0, 120) } : {}, parseFrame(x.frame) ? { frame: x.frame } : {}, x.at ? { at: String(x.at).slice(0, 60) } : {}));
       const bad = [...(d.imgs || []), ...(d.gallery || [])].filter(x => x.src && !okSrc(x.src)).length + (d.pda && !okSrc(d.pda) ? 1 : 0);
       if (bad) { toast("A picture link doesn't look right. It needs to start with https://"); play("warn"); return; }
       if (e.nopda && !String(d.name || "").trim()) { toast("Give the place a name."); play("warn"); return; }
@@ -4812,7 +4823,7 @@ Built with AI (Claude).`;
       if (+docs.dataset.docs === ui.docs) { askTier(`tab:docs:${ui.docs}`); keepScroll(render); return; }
       play("switch"); ui.docs = +docs.dataset.docs; persistUI(); render(); return;
     }
-    if (t.closest("#ret")) { play(detail && detail.type === "person" ? "bioClose" : "close"); detail = null; render(); return; }
+    if (t.closest("#ret")) { play(detail && detail.type === "person" ? "bioClose" : "close"); wk.fs = false; detail = null; render(); return; }
   });
   screen.addEventListener("change", ev => {
     const sel = ev.target;

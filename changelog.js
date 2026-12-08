@@ -1,5 +1,6 @@
 const PDA_CHANGELOG = [
   { date: "2026-12-08", items: [
+    "Location pages: pictures beside the text, full screen, text size",
     "Location pages: full PDA entry at the top",
     "Locations back in DOCUMENTS too",
     "CHECKLIST tab moved to the end, arrows on the tab bar",

@@ -1517,3 +1517,12 @@ body.light .admin .dform input:not([type=checkbox]):not([type=color]):not([type=
 .locrow .locn { flex: 1; color: #cfeff2; }
 .locrow small { width: 70px; }
 .locrow select { height: 24px; max-width: 160px; }
+.wk .wkpage { zoom: var(--wkz, 1); }
+.wk.fs { position: fixed; inset: 0; z-index: 900; border: 0; background: #031013; }
+.wk.fs .wkpage { max-width: 1300px; }
+.wkview { display: inline-flex; gap: 4px; margin-right: 4px; }
+.wkat { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #7a9a9e; letter-spacing: .06em; }
+.wkat select { flex: 1; height: 26px; }
+.wkart .wkfig.right, .wkart .wkfig.left { width: min(300px, 38%); }
+.wkart h2.wkh + .wkfig, .wkart h3.wkh + .wkfig { margin-top: 4px; }
+.wksec { display: flow-root; }
