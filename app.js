@@ -1275,7 +1275,8 @@
   function wikiOf(e) {
     const o = overrides[WIKI_PRE + e.id]; if (!o) return null;
     const j = parseJSON(o.desc || "") || {};
-    return { info: String(j.info || ""), imgs: (j.imgs || []).filter(x => x && okSrc(x.src)), pda: okSrc(j.pda) ? j.pda : "", gallery: (j.gallery || []).filter(x => x && okSrc(x.src)), text: String(o.comment || "") };
+    const imgs = (j.imgs || []).filter(x => x && okSrc(x.src)); if (okSrc(j.pda) && !imgs.some(x => x.src === j.pda)) imgs.unshift({ src: j.pda, cap: "" });
+    return { info: String(j.info || ""), imgs, pda: "", gallery: (j.gallery || []).filter(x => x && okSrc(x.src)), text: String(o.comment || "") };
   }
   function guideOf(e) {
     for (const id of [e.id, e.card && e.card.entry && e.card.entry.id]) {
@@ -1341,7 +1342,7 @@
   }
   function pdaPanel(e, w, slim) {
     const got = isFound(e.id), look = DOC_LOOK[e.name] || {};
-    const inner = w && w.pda ? `<img src="${esc(w.pda)}" alt="PDA entry" loading="lazy">` : slim ? `<span class="wkpdaslim">${I.wifi}<span>${esc(look.t || e.name)}</span></span>`
+    const inner = slim ? `<span class="wkpdaslim">${I.wifi}<span>${esc(look.t || e.name)}</span></span>`
       : `<div class="wkpdatext"><div class="gtitle"><span${look.tc ? ` style="color:${look.tc}"` : ""}>${esc(look.t || e.name)}</span></div>${gameDocText(e, look)}</div>`;
     return `<div class="wkbox-h">PDA ENTRY <span class="chip ${got ? "status-found" : "status-missing"}">${got ? "FOUND" : "MISSING"}</span></div>
       <button class="wkpda" data-wkpda="1" title="Open the PDA entry">${inner}<span class="wkpda-go">OPEN IN PDA ›</span></button>`;
@@ -1392,9 +1393,7 @@
     const d = wk.edit.draft, l = label(e), pub = !!overrides[WIKI_PRE + e.id];
     screen.innerHTML = `<div class="wk"><div class="wkbar"><span class="wkcrumb">EDITING: ${esc(l)}</span><span class="hright"><button class="hbtn" data-wkprev="1">PREVIEW</button><button class="hbtn go" data-wksave="1">SAVE</button><button class="hbtn" data-wkcancel="1">CANCEL</button></span></div>
       <div class="wkscroll"><div class="dform wkform">
-        <label>PICTURES <small>top of the infobox; the first one also shows on the tile. Captions become tabs when there's more than one.</small></label>${imgListHTML("imgs", d.imgs)}
-        <label>PDA PHOTO <small>a screenshot of the PDA entry; leave blank to show the PDA text instead</small></label>
-        <div class="wkimgrow"><input data-wkf="pda" id="wk-pda" value="${esc(d.pda)}" placeholder="https:// link, or press UPLOAD"><button type="button" class="mini-btn" data-upload="#wk-pda">UPLOAD</button>${okSrc(d.pda) ? `<img src="${esc(d.pda)}" alt="">` : ""}</div>
+        <label>PICTURES <small>shown at the top of the page box and on the tile (the first one). Captions become tabs when there's more than one.</small></label>${imgListHTML("imgs", d.imgs)}
         <label>INFOBOX <small>one per line as <code>Label: value</code> (use ; for line breaks), <code># Heading</code> for a group. e.g. Area: Frieden · Enemies: [[Scavenger]]; [[Tony]] · Danger: High</small></label>
         <textarea data-wkf="info" rows="7" placeholder="# General&#10;Area: &#10;Type: &#10;# Gameplay&#10;Enemies: &#10;Loot: ">${esc(d.info)}</textarea>
         <label>ARTICLE</label>${TOOLBAR("wk-text")}<textarea data-wkf="text" id="wk-text" rows="20" maxlength="8000" placeholder="Write the page here. Start with a sentence or two about the place, then ## sections like Layout, Enemies, Loot, Tips, Trivia.">${esc(d.text)}</textarea>${HELP}
