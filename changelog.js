@@ -1,5 +1,7 @@
 const PDA_CHANGELOG = [
   { date: "2026-12-08", items: [
+    "Location pages: easier editor with picture framing and live preview",
+    "Mill page copied from the OANC Wiki",
     "Location pages: the picture now sits at the top and shows on the tile",
     "Locations are now wiki pages: infobox, pictures, sections, gallery, with the PDA entry on the side",
     "Characters can have a guide tab"

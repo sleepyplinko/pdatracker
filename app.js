@@ -1272,11 +1272,13 @@
   const wk = { for: "", pda: false, edit: null, prev: false, notes: false, full: "", gedit: null };
   const okSrc = u => /^https?:\/\/[^\s"'<>]{4,500}$/.test(u || "") || /^images\/[\w\-.\/]{1,200}$/.test(u || "");
   const parseJSON = s => { try { const j = JSON.parse(s); return j && typeof j === "object" ? j : null; } catch { return null; } };
+  const WIKI_BASE = typeof PDA_WIKI_BASE === "object" ? PDA_WIKI_BASE : {};
   function wikiOf(e) {
-    const o = overrides[WIKI_PRE + e.id]; if (!o) return null;
-    const j = parseJSON(o.desc || "") || {};
-    const imgs = (j.imgs || []).filter(x => x && okSrc(x.src)); if (okSrc(j.pda) && !imgs.some(x => x.src === j.pda)) imgs.unshift({ src: j.pda, cap: "" });
-    return { info: String(j.info || ""), imgs, pda: "", gallery: (j.gallery || []).filter(x => x && okSrc(x.src)), text: String(o.comment || "") };
+    const o = overrides[WIKI_PRE + e.id], base = WIKI_BASE[e.name];
+    if (!o && !base) return null;
+    const j = o ? parseJSON(o.desc || "") || {} : base, pics = l => (l || []).filter(x => x && okSrc(x.src)).map(x => ({ src: x.src, cap: String(x.cap || ""), frame: String(x.frame || "") }));
+    const imgs = pics(j.imgs); if (okSrc(j.pda) && !imgs.some(x => x.src === j.pda)) imgs.unshift({ src: j.pda, cap: "", frame: "" });
+    return { info: String(j.info || ""), imgs, pda: "", gallery: pics(j.gallery), credit: /^https:\/\/[\w.-]+\.fandom\.com\//.test(j.credit || "") ? j.credit : "", text: String(o ? o.comment || "" : base.text || ""), base: !o };
   }
   function guideOf(e) {
     for (const id of [e.id, e.card && e.card.entry && e.card.entry.id]) {
@@ -1351,32 +1353,36 @@
     if (!imgs.length) return `<div class="wkbox-img none">${I.wifi}</div>`;
     const k = ((wk.img || 0) % imgs.length + imgs.length) % imgs.length, im = imgs[k];
     const tabs = imgs.length > 1 ? `<div class="wkimgtabs">${imgs.map((x, j) => `<button class="${j === k ? "on" : ""}" data-wkimg="${j}">${esc(x.cap || "Pic " + (j + 1))}</button>`).join("")}</div>` : "";
-    return `${tabs}<div class="wkbox-img"><img src="${esc(im.src)}" alt="${esc(name)}" class="wkzoom"></div>${im.cap && imgs.length === 1 ? `<div class="wkcap">${wkInline(im.cap)}</div>` : ""}`;
+    const fr = parseFrame(im.frame);
+    return `${tabs}<div class="wkbox-img"><img src="${esc(im.src)}" alt="${esc(name)}" class="wkzoom${fr ? " framed" : ""}"${frameStyle(fr)}></div>${im.cap && imgs.length === 1 ? `<div class="wkcap">${wkInline(im.cap)}</div>` : ""}`;
+  }
+  function wikiArticleHTML(e, w, live) {
+    const got = isFound(e.id), l = label(e), g = PDA_DATA.documents[e.groupIndex];
+    const body = wkBody(w && w.text);
+    const lead = w && w.text.trim() ? "" : (() => { const look = DOC_LOOK[e.name] || {}; let t = e.desc != null ? e.desc : DOC_DESC[e.name] || ""; const title = look.t || e.name; if (t.startsWith(title + "\n")) t = t.slice(title.length + 1).replace(/^\n+/, "");
+      return `<p><b>${esc(l)}</b> is a location in Once A Normal City.</p>${t ? `<h2 class="wkh" id="wk-pda-entry">PDA entry</h2><blockquote class="wkpdaquote">${esc(t).replace(/\n/g, "<br>")}</blockquote>${e.desc ? "" : wikiCredit("docs", e.name)}` : ""}${amAdmin() && !live ? '<div class="wktip">No article yet. Press EDIT PAGE to write one.</div>' : ""}`; })();
+    const others = g.items.filter(x => !x.unknown && x.kind === e.kind);
+    const nav = live ? "" : `<div class="wknav"><div class="wknav-h">${esc(g.name.toUpperCase())}</div><div class="wknav-l">${others.map(x => x.id === e.id ? `<b>${esc(x.name)}</b>` : `<button class="linkish${isFound(x.id) ? "" : " wknf"}" data-docnav="${esc(x.id)}"${isFound(x.id) ? "" : ' title="Not found yet"'}>${esc(x.name)}</button>`).join('<span class="wkdot">·</span>')}</div></div>`;
+    const gal = w && w.gallery.length ? `<h2 class="wkh" id="wk-gallery">Gallery</h2><div class="wkgal">${w.gallery.map(x => `<figure><img src="${esc(x.src)}" alt="" loading="lazy" class="wkzoom">${x.cap ? `<figcaption>${wkInline(x.cap)}</figcaption>` : ""}</figure>`).join("")}</div>` : "";
+    const toc = tocHTML(body.toc.concat(gal ? [{ lv: 2, t: "Gallery", id: "wk-gallery" }] : []));
+    const cred = w && w.credit ? `<p class="wkcredit">Text and pictures from the <a href="${esc(w.credit)}" target="_blank" rel="noopener">Once A Normal City Wiki</a>.</p>` : "";
+    return `<h1 class="wktitle"${e.ecolor ? ` style="color:${e.ecolor}"` : ""}>${esc(l)}</h1>
+        <aside class="wkbox"><div class="wkbox-t">${esc(l)}</div>${wkImgsHTML(w ? w.imgs : [], l)}${infoRows(w && w.info)}${pdaPanel(e, w, !(w && w.text.trim()))}</aside>
+        ${wk.notes && !live ? `<div class="wknotes"><div class="wkbox-h">MY NOTES <small class="dim">only you can see these, saved in this browser</small></div><textarea class="notes" data-note="${esc(e.id)}" placeholder="Where you found it, what it needs...">${esc(notes[e.id] || "")}</textarea></div>` : ""}
+        <div class="wkart">${lead}${toc}${body.html}${gal}${cred}</div>
+        <div class="wkclear"></div>${nav}
+        ${live ? "" : `<div class="wkcats">Categories: <span>${esc(g.name)}</span>${got ? " · <span>Found</span>" : ""}</div>`}`;
   }
   function renderWiki(e) {
     if (wk.for !== e.id) { wk.for = e.id; wk.pda = false; wk.edit = null; wk.prev = false; wk.notes = false; wk.img = 0; }
     if (wk.edit && !wk.prev) return renderWikiEdit(e);
-    const saved = wikiOf(e), w = wk.edit ? wk.edit.draft : saved;
+    const w = wk.edit ? wk.edit.draft : wikiOf(e);
     const got = isFound(e.id), l = label(e), g = PDA_DATA.documents[e.groupIndex];
-    const body = wkBody(w && w.text);
-    const lead = w && w.text.trim() ? "" : (() => { const look = DOC_LOOK[e.name] || {}; let t = e.desc != null ? e.desc : DOC_DESC[e.name] || ""; const title = look.t || e.name; if (t.startsWith(title + "\n")) t = t.slice(title.length + 1).replace(/^\n+/, "");
-      return `<p><b>${esc(l)}</b> is a location in Once A Normal City.</p>${t ? `<h2 class="wkh" id="wk-pda-entry">PDA entry</h2><blockquote class="wkpdaquote">${esc(t).replace(/\n/g, "<br>")}</blockquote>${e.desc ? "" : wikiCredit("docs", e.name)}` : ""}${amAdmin() ? '<div class="wktip">No article yet. Press EDIT PAGE to write one.</div>' : ""}`; })();
-    const others = g.items.filter(x => !x.unknown && x.kind === e.kind);
-    const nav = `<div class="wknav"><div class="wknav-h">${esc(g.name.toUpperCase())}</div><div class="wknav-l">${others.map(x => x.id === e.id ? `<b>${esc(x.name)}</b>` : `<button class="linkish${isFound(x.id) ? "" : " wknf"}" data-docnav="${esc(x.id)}"${isFound(x.id) ? "" : ' title="Not found yet"'}>${esc(x.name)}</button>`).join('<span class="wkdot">·</span>')}</div></div>`;
-    const gal = w && w.gallery.length ? `<h2 class="wkh" id="wk-gallery">Gallery</h2><div class="wkgal">${w.gallery.map(x => `<figure><img src="${esc(x.src)}" alt="" loading="lazy" class="wkzoom">${x.cap ? `<figcaption>${wkInline(x.cap)}</figcaption>` : ""}</figure>`).join("")}</div>` : "";
     const hasNotes = !!(notes[e.id] || "").trim();
-    const toc = tocHTML(body.toc.concat(gal ? [{ lv: 2, t: "Gallery", id: "wk-gallery" }] : []));
     screen.innerHTML = `<div class="wk${wk.edit ? " preview" : ""}">
       <div class="wkbar"><span class="wkcrumb"><button class="linkish" data-wkret="1">${esc(g.name.toUpperCase())}</button> › ${esc(l)}</span>
         <span class="hright">${wk.edit ? '<span class="chip" style="color:#ffcf4a">PREVIEW</span><button class="hbtn on" data-wkprev="0">BACK TO EDITING</button>' : `${flowBtns(e)}${amAdmin() && !viewOnly ? '<button class="hbtn" data-wkedit="1">EDIT PAGE</button>' : ""}<button class="hbtn${wk.notes ? " on" : ""}" data-wknotes="1">MY NOTES${hasNotes ? " •" : ""}</button>${moreMenu(linkBtn(e.id) + suggestBtn(e.id))}${favBtn(e.id)}<button class="wkstar${got ? " on" : ""}" data-star="${esc(e.id)}" aria-pressed="${got}" title="${got ? "Found: click to unmark" : "Click to mark as found"}">${I.star(got)}</button><button class="return" id="ret">RETURN</button>`}</span></div>
-      <div class="wkscroll"><article class="wkpage">
-        <h1 class="wktitle"${e.ecolor ? ` style="color:${e.ecolor}"` : ""}>${esc(l)}</h1>
-        <aside class="wkbox"><div class="wkbox-t">${esc(l)}</div>${wkImgsHTML(w ? w.imgs : [], l)}${infoRows(w && w.info)}${pdaPanel(e, w, !(w && w.text.trim()))}</aside>
-        ${wk.notes ? `<div class="wknotes"><div class="wkbox-h">MY NOTES <small class="dim">only you can see these, saved in this browser</small></div><textarea class="notes" data-note="${esc(e.id)}" placeholder="Where you found it, what it needs...">${esc(notes[e.id] || "")}</textarea></div>` : ""}
-        <div class="wkart">${lead}${toc}${body.html}${gal}</div>
-        <div class="wkclear"></div>${nav}
-        <div class="wkcats">Categories: <span>${esc(g.name)}</span>${got ? " · <span>Found</span>" : ""}${communityHTML(e) ? "" : ""}</div>
-      </article></div></div>`;
+      <div class="wkscroll"><article class="wkpage">${wikiArticleHTML(e, w)}</article></div></div>`;
   }
   const imgListHTML = (key, list) => `<div class="wkimgs" data-wklist="${key}">${(list.length ? list : [{ src: "", cap: "" }]).map((x, k) => `<div class="wkimgrow"><input data-wkf="${key}.src" value="${esc(x.src)}" placeholder="https:// link, or press UPLOAD" id="wk-${key}-${k}"><button type="button" class="mini-btn" data-upload="#wk-${key}-${k}">UPLOAD</button><input data-wkf="${key}.cap" value="${esc(x.cap || "")}" placeholder="Caption (optional)" maxlength="120"><button type="button" class="mini-btn danger" data-wkrm="${key}|${k}" title="Remove">✕</button>${okSrc(x.src) ? `<img src="${esc(x.src)}" alt="">` : "<span></span>"}</div>`).join("")}</div><button type="button" class="mini-btn" data-wkadd="${key}">+ ANOTHER PICTURE</button>`;
   const TOOLBAR = id => `<div class="wktools" data-for="${id}">
@@ -1389,27 +1395,45 @@
     <button type="button" class="mini-btn" data-wkins="{gallery}\n^\n{/gallery}" title="A row of pictures: put picture lines between these">GALLERY</button>
     <span class="dim wkcount" data-count="${id}"></span></div>`;
   const HELP = `<details class="wkhelp"><summary>How to write</summary><p><code>## Heading</code> starts a section (3 or more make a contents box) · <code>### Sub</code> · <code>**bold**</code> <code>*italic*</code> · <code>- item</code> lists · <code>&gt; quote</code> · <code>!&gt; tip</code> box · <code>[[Doe]]</code> or <code>[[Doe|her house]]</code> links to a page on the site · <code>[text](https://…)</code> outside link · <code>![caption](link)</code> a picture on the right; <code>![caption|left](link)</code>, <code>|center</code> or <code>|wide</code> to move it · <code>| a | b |</code> table rows · <code>---</code> line.</p></details>`;
+  const infoParse = t => String(t || "").split("\n").map(x => x.trim()).filter(Boolean).map(x => { let m; if ((m = x.match(/^#\s*(.*)$/))) return { h: m[1] }; if ((m = x.match(/^([^:]{1,40}):\s*(.*)$/))) return { k: m[1].trim(), v: m[2] }; return { k: "", v: x }; });
+  const infoText = rows => rows.map(r => r.h != null ? (r.h.trim() ? "# " + r.h.trim() : "") : r.k.trim() ? `${r.k.trim()}: ${r.v.trim()}` : r.v.trim()).filter(Boolean).join("\n");
+  const wkPicCard = (key, x, k, n) => { const id = `wk-${key}-${k}`, f = parseFrame(x.frame) || { x: 50, y: 50, z: 1 }, top = key === "imgs";
+    return `<div class="wkpc" data-wkrow="${key}|${k}">
+      <div class="wkpc-pic">${top ? `<div class="framewrap" data-framewrap="#${id}"${okSrc(x.src) ? "" : " hidden"}><div class="framer wkframer" data-framer data-def="50 50 1" data-fx="${f.x}" data-fy="${f.y}" data-fz="${f.z}"${x.frame ? ' data-touched="1"' : ""}><img data-imgprev="#${id}" src="${esc(x.src)}" alt="" draggable="false"${frameStyle(f)}></div>
+        <div class="framectl"><label>ZOOM <input type="range" min="1" max="4" step="0.05" value="${f.z}" data-framez></label><button type="button" class="mini-btn" data-framereset>RESET</button></div></div>` : okSrc(x.src) ? `<img class="wkpc-thumb" data-imgprev="#${id}" src="${esc(x.src)}" alt="">` : ""}${okSrc(x.src) ? "" : `<button type="button" class="wkpc-empty" data-upload="#${id}">+ UPLOAD A PICTURE</button>`}</div>
+      <div class="wkpc-f"><div class="wkimgrow"><input data-wkf="${key}.src" id="${id}" value="${esc(x.src)}" placeholder="Paste an https:// link or press UPLOAD"><button type="button" class="mini-btn" data-upload="#${id}">UPLOAD</button></div>
+        <input data-wkf="${key}.cap" value="${esc(x.cap || "")}" placeholder="${top ? "Tab name (only shows with 2+ pictures)" : "Caption (optional)"}" maxlength="120">
+        <div class="wkpc-b"><button type="button" class="mini-btn" data-wkmv="${key}|${k}|-1"${k ? "" : " disabled"} title="Move up">▲</button><button type="button" class="mini-btn" data-wkmv="${key}|${k}|1"${k < n - 1 ? "" : " disabled"} title="Move down">▼</button><button type="button" class="mini-btn danger" data-wkrm="${key}|${k}">REMOVE</button>${top ? '<span class="dim">Drag the picture to move it, zoom with the slider or wheel.</span>' : ""}</div></div></div>`; };
   function renderWikiEdit(e) {
     const d = wk.edit.draft, l = label(e), pub = !!overrides[WIKI_PRE + e.id];
-    screen.innerHTML = `<div class="wk"><div class="wkbar"><span class="wkcrumb">EDITING: ${esc(l)}</span><span class="hright"><button class="hbtn" data-wkprev="1">PREVIEW</button><button class="hbtn go" data-wksave="1">SAVE</button><button class="hbtn" data-wkcancel="1">CANCEL</button></span></div>
-      <div class="wkscroll"><div class="dform wkform">
-        <label>PICTURES <small>shown at the top of the page box and on the tile (the first one). Captions become tabs when there's more than one.</small></label>${imgListHTML("imgs", d.imgs)}
-        <label>INFOBOX <small>one per line as <code>Label: value</code> (use ; for line breaks), <code># Heading</code> for a group. e.g. Area: Frieden · Enemies: [[Scavenger]]; [[Tony]] · Danger: High</small></label>
-        <textarea data-wkf="info" rows="7" placeholder="# General&#10;Area: &#10;Type: &#10;# Gameplay&#10;Enemies: &#10;Loot: ">${esc(d.info)}</textarea>
-        <label>ARTICLE</label>${TOOLBAR("wk-text")}<textarea data-wkf="text" id="wk-text" rows="20" maxlength="8000" placeholder="Write the page here. Start with a sentence or two about the place, then ## sections like Layout, Enemies, Loot, Tips, Trivia.">${esc(d.text)}</textarea>${HELP}
-        <label>GALLERY <small>pictures at the bottom of the page</small></label>${imgListHTML("gallery", d.gallery)}
-        <div class="btnrow"><button class="pbtn" data-wksave="1">SAVE</button><button class="pbtn" data-wkprev="1">PREVIEW</button><button class="pbtn" data-wkcancel="1">CANCEL</button>${pub ? '<button class="pbtn danger" data-wkreset="1">DELETE PAGE</button>' : ""}</div>
+    if (!d.rows) d.rows = infoParse(d.info);
+    const sec = (n, t, sub, inner) => `<section class="wkes"><div class="wkes-h"><b>${n}</b> ${t}${sub ? ` <small>${sub}</small>` : ""}</div>${inner}</section>`;
+    const rows = d.rows.map((r, k) => r.h != null ? `<div class="wkir head" data-wkir="${k}"><input data-wkih value="${esc(r.h)}" placeholder="Group name, e.g. General" maxlength="40"><button type="button" class="mini-btn danger" data-wkirm="${k}" title="Remove">✕</button></div>`
+      : `<div class="wkir" data-wkir="${k}"><input data-wkik value="${esc(r.k)}" placeholder="Label" maxlength="40"><input data-wkiv value="${esc(r.v)}" placeholder="Value, e.g. [[Doe]] or Outside Freiden"><button type="button" class="mini-btn danger" data-wkirm="${k}" title="Remove">✕</button></div>`).join("");
+    const list = key => (d[key].length ? d[key] : []).map((x, k) => wkPicCard(key, x, k, d[key].length)).join("");
+    screen.innerHTML = `<div class="wk wkediting"><div class="wkbar"><span class="wkcrumb">EDITING: ${esc(l)}</span><span class="hright"><span class="dim wksaved">${d.base ? "Starting from the wiki copy" : ""}</span><button class="hbtn go" data-wksave="1">SAVE</button><button class="hbtn" data-wkcancel="1">CANCEL</button></span></div>
+      <div class="wkedgrid"><div class="wkscroll wkedl"><div class="dform wkform">
+        ${sec(1, "PICTURES", "top of the page box; the first one also shows on the tile", `<div class="wkpcs" data-wklist="imgs">${list("imgs")}</div><button type="button" class="mini-btn go" data-wkadd="imgs">+ ADD PICTURE</button>`)}
+        ${sec(2, "INFO BOX", "short facts under the picture", `<div class="wkirs">${rows || '<p class="dim">Nothing yet.</p>'}</div><div class="btnrow"><button type="button" class="mini-btn go" data-wkiadd="row">+ ROW</button><button type="button" class="mini-btn" data-wkiadd="head">+ GROUP HEADING</button></div>`)}
+        ${sec(3, "ARTICLE", "", `${TOOLBAR("wk-text")}<textarea data-wkf="text" id="wk-text" rows="16" maxlength="8000" placeholder="Start with a sentence or two about the place, then sections like ## Layout, ## Enemies, ## Loot, ## Tips.">${esc(d.text)}</textarea>${HELP}`)}
+        ${sec(4, "GALLERY", "pictures at the bottom of the page", `<div class="wkpcs" data-wklist="gallery">${list("gallery")}</div><button type="button" class="mini-btn" data-wkadd="gallery">+ ADD PICTURE</button>`)}
+        <div class="btnrow"><button class="pbtn" data-wksave="1">SAVE</button><button class="pbtn" data-wkcancel="1">CANCEL</button>${pub ? '<button class="pbtn danger" data-wkreset="1">DELETE PAGE</button>' : ""}</div>
         <p class="dim">Saved pages show for everyone within a minute.</p>
-      </div></div></div>`;
+      </div></div>
+      <div class="wkscroll wkedr"><div class="wkedr-h">LIVE PREVIEW</div><article class="wkpage" id="wklive">${wikiArticleHTML(e, d, true)}</article></div></div></div>`;
     wkCount();
   }
+  let wkLiveT = 0;
+  function wkLive() { clearTimeout(wkLiveT); wkLiveT = setTimeout(() => { const box = document.getElementById("wklive"); if (!box || !wk.edit) return; const e = detail && byId.get(detail.id); if (!e) return; wkRead(); box.innerHTML = wikiArticleHTML(e, wk.edit.draft, true); }, 180); }
   function wkCount() { screen.querySelectorAll("[data-count]").forEach(c => { const ta = document.getElementById(c.dataset.count); if (ta) c.textContent = `${ta.value.length} / 8000`; }); }
   function wkRead() {
     const ed = wk.edit || wk.gedit; if (!ed) return; const d = ed.draft;
     if (!screen.querySelector("[data-wkf]")) return;
     ["imgs", "gallery"].forEach(k => { const box = screen.querySelector(`[data-wklist="${k}"]`); if (!box) return;
-      d[k] = [...box.querySelectorAll(".wkimgrow")].map(r => ({ src: r.querySelector(`[data-wkf="${k}.src"]`).value.trim(), cap: r.querySelector(`[data-wkf="${k}.cap"]`).value.trim() })); });
-    screen.querySelectorAll("[data-wkf]").forEach(el => { const f = el.dataset.wkf; if (!f.includes(".")) d[f] = f === "text" ? el.value : el.value.trim(); });
+      d[k] = [...box.querySelectorAll(".wkpc")].map(r => { const fm = r.querySelector("[data-framer]"), fr = fm && fm.dataset.touched ? frameStr(parseFrame([fm.dataset.fx, fm.dataset.fy, fm.dataset.fz].join(" "))) : "";
+        return { src: r.querySelector(`[data-wkf="${k}.src"]`).value.trim(), cap: r.querySelector(`[data-wkf="${k}.cap"]`).value.trim(), frame: fr }; }); });
+    if (screen.querySelector(".wkirs")) { d.rows = [...screen.querySelectorAll("[data-wkir]")].map(r => r.classList.contains("head") ? { h: r.querySelector("[data-wkih]").value } : { k: r.querySelector("[data-wkik]").value, v: r.querySelector("[data-wkiv]").value }); d.info = infoText(d.rows); }
+    screen.querySelectorAll("[data-wkf]").forEach(el => { const f = el.dataset.wkf; if (!f.includes(".") && f !== "info") d[f] = f === "text" ? el.value : el.value.trim(); });
   }
   async function wkPut(id, data, msg) {
     const [st, r] = await api("PUT", "/api/admin/overrides/" + encodeURIComponent(id), { data, what: "wiki" }).catch(() => [0, {}]);
@@ -1463,7 +1487,9 @@
     wk.gedit = { draft: { title: gd ? gd.title : "", text: gd ? gd.text : "", shared: !!(gd && cardId && gd.id === cardId && gd.id !== e.id) }, was: gd ? gd.id : "" };
     wk.full = e.id; wk.prev = false;
   }
-  screen.addEventListener("input", ev => { if (ev.target.id === "wk-text") wkCount(); });
+  screen.addEventListener("input", ev => { if (ev.target.id === "wk-text") wkCount(); if (wk.edit && ev.target.closest(".wkform")) wkLive(); });
+  screen.addEventListener("change", ev => { if (!wk.edit || !ev.target.closest(".wkform")) return; if (ev.target.matches('[data-wkf$=".src"]')) { wkRead(); keepScroll(render); return; } wkLive(); });
+  ["pointerup", "wheel"].forEach(t => screen.addEventListener(t, ev => { if (wk.edit && ev.target.closest && ev.target.closest(".wkform [data-framer]")) wkLive(); }, { passive: true }));
   screen.addEventListener("click", async ev => {
     const t = ev.target; if (!t.closest) return;
     const cur = () => detail && byId.get(detail.id) && (byId.get(detail.id).isCard ? byId.get(detail.id).card.members[0] : byId.get(detail.id));
@@ -1477,10 +1503,13 @@
     if (t.closest("[data-wkback]")) { wk.pda = false; play("back"); render(); return; }
     if (t.closest("[data-wknotes]")) { wk.notes = !wk.notes; play("click"); keepScroll(render); if (wk.notes) { const ta = screen.querySelector(".wknotes textarea"); if (ta) ta.focus(); } return; }
     const e = cur(); if (!e) return;
-    if (t.closest("[data-wkedit]") && amAdmin()) { const w = wikiOf(e) || { info: "", imgs: [], pda: "", gallery: [], text: "" }; wk.edit = { draft: JSON.parse(JSON.stringify(w)) }; wk.prev = false; play("click"); render(); screen.querySelector(".wkscroll").scrollTop = 0; return; }
+    if (t.closest("[data-wkedit]") && amAdmin()) { const w = wikiOf(e) || { info: "", imgs: [], pda: "", gallery: [], text: "", credit: "" }; wk.edit = { draft: JSON.parse(JSON.stringify(w)) }; if (!wk.edit.draft.imgs.length) wk.edit.draft.imgs.push({ src: "", cap: "", frame: "" }); wk.prev = false; play("click"); render(); return; }
+    if ((b = t.closest("[data-wkmv]")) && wk.edit) { wkRead(); const [k, i, dir] = b.dataset.wkmv.split("|"), a = wk.edit.draft[k], j = +i + +dir; if (j < 0 || j >= a.length) return; [a[+i], a[j]] = [a[j], a[+i]]; play("click"); keepScroll(render); return; }
+    if ((b = t.closest("[data-wkiadd]")) && wk.edit) { wkRead(); wk.edit.draft.rows.push(b.dataset.wkiadd === "head" ? { h: "" } : { k: "", v: "" }); play("click"); keepScroll(render); const last = [...screen.querySelectorAll("[data-wkir] input")].slice(b.dataset.wkiadd === "head" ? -1 : -2)[0]; if (last) last.focus(); return; }
+    if ((b = t.closest("[data-wkirm]")) && wk.edit) { wkRead(); wk.edit.draft.rows.splice(+b.dataset.wkirm, 1); wk.edit.draft.info = infoText(wk.edit.draft.rows); play("unmarked"); keepScroll(render); return; }
     if ((b = t.closest("[data-wkprev]"))) { wkRead(); wk.prev = b.dataset.wkprev === "1"; play("click"); render(); return; }
     if (t.closest("[data-wkcancel]")) { wk.edit = null; wk.prev = false; play("back"); render(); return; }
-    if ((b = t.closest("[data-wkadd]"))) { wkRead(); (wk.edit.draft[b.dataset.wkadd] = wk.edit.draft[b.dataset.wkadd] || []).push({ src: "", cap: "" }); keepScroll(render); return; }
+    if ((b = t.closest("[data-wkadd]"))) { wkRead(); (wk.edit.draft[b.dataset.wkadd] = wk.edit.draft[b.dataset.wkadd] || []).push({ src: "", cap: "", frame: "" }); play("click"); keepScroll(render); return; }
     if ((b = t.closest("[data-wkrm]"))) { wkRead(); const [k, i] = b.dataset.wkrm.split("|"); wk.edit.draft[k].splice(+i, 1); play("unmarked"); keepScroll(render); return; }
     if ((b = t.closest("[data-wkins]"))) { const ta = b.closest(".wkform").querySelector("#" + (b.parentNode.dataset.for || "wk-text")); const [a, c] = b.dataset.wkins.split("^"); insertAt(ta, a, c || ""); return; }
     if ((b = t.closest("[data-wkwrap]"))) { const ta = b.closest(".wkform").querySelector("#wk-text"); insertAt(ta, b.dataset.wkwrap, b.dataset.wkwrap); return; }
@@ -1491,10 +1520,10 @@
       const inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/png,image/jpeg,image/webp,image/gif";
       inp.onchange = () => { if (inp.files && inp.files[0]) uploadImage(inp.files[0], hold); else hold.remove(); }; inp.click(); return; }
     if (t.closest("[data-wksave]") && wk.edit) { wkRead(); const d = wk.edit.draft;
-      const clean = l => (l || []).filter(x => okSrc(x.src)).map(x => x.cap ? { src: x.src, cap: x.cap.slice(0, 120) } : { src: x.src });
+      const clean = l => (l || []).filter(x => okSrc(x.src)).map(x => Object.assign({ src: x.src }, x.cap ? { cap: x.cap.slice(0, 120) } : {}, parseFrame(x.frame) ? { frame: x.frame } : {}));
       const bad = [...(d.imgs || []), ...(d.gallery || [])].filter(x => x.src && !okSrc(x.src)).length + (d.pda && !okSrc(d.pda) ? 1 : 0);
       if (bad) { toast("A picture link doesn't look right. It needs to start with https://"); play("warn"); return; }
-      const json = JSON.stringify({ info: d.info || "", imgs: clean(d.imgs), pda: d.pda || "", gallery: clean(d.gallery) });
+      const json = JSON.stringify(Object.assign({ info: d.info || "", imgs: clean(d.imgs), gallery: clean(d.gallery) }, d.credit ? { credit: d.credit } : {}));
       if (json.length > 7900) { toast("The infobox and picture lists are too long to save. Trim some."); play("warn"); return; }
       if ((d.text || "").length > 8000) { toast("The article is over 8000 characters. Trim it a little."); play("warn"); return; }
       if (await wkPut(WIKI_PRE + e.id, { desc: json, comment: d.text || "" }, "Page saved.")) { wk.edit = null; wk.prev = false; render(); } return; }
@@ -1541,7 +1570,7 @@
     }
     const gc = PDA_DATA.documents[e.groupIndex].color, dc = e.ecolor || gc;
     return `<button class="doc ${e.kind}${ecls(e)}" data-open-doc="${esc(e.id)}" data-entry="${esc(e.id)}"${dc ? ` style="--dc:${dc};--dbg:${mixHex(dc, 0.06)}"` : ""} title="${esc(l)}">
-      <span class="pic">${(() => { const w = e.kind === "location" && wikiOf(e); return w && w.imgs.length ? `<img class="wkpic" src="${esc(w.imgs[0].src)}" alt="" loading="lazy">` : icon; })()}</span>${hstar(e.id, l)}${badges(e)}<span class="nm" style="${fit(l, 26)}">${esc(l)}</span></button>`;
+      <span class="pic">${(() => { const w = e.kind === "location" && wikiOf(e); return w && w.imgs.length ? `<img class="wkpic" src="${esc(w.imgs[0].src)}" alt="" loading="lazy"${parseFrame(w.imgs[0].frame) ? ` style="object-position:${parseFrame(w.imgs[0].frame).x}% ${parseFrame(w.imgs[0].frame).y}%"` : ""}>` : icon; })()}</span>${hstar(e.id, l)}${badges(e)}<span class="nm" style="${fit(l, 26)}">${esc(l)}</span></button>`;
   }
   function renderDocs(tab) {
     const list = docGroups(tab);
@@ -2879,7 +2908,7 @@ const BEST_FIRST = 30;
   });
   document.addEventListener("wheel", ev => { const fm = ev.target.closest && ev.target.closest("[data-framer]"); if (!fm) return; ev.preventDefault(); const f = getFrame(fm); f.z = Math.round((f.z - ev.deltaY * 0.002) * 100) / 100; setFrame(fm, f); }, { passive: false });
   document.addEventListener("input", ev => { const sl = ev.target.closest && ev.target.closest("[data-framez]"); if (!sl) return; const fm = sl.closest(".framewrap").querySelector("[data-framer]"); const f = getFrame(fm); f.z = +sl.value; setFrame(fm, f); });
-  document.addEventListener("click", ev => { const b = ev.target.closest && ev.target.closest("[data-framereset]"); if (!b) return; setFrame(b.closest(".framewrap").querySelector("[data-framer]"), { x: 50, y: 0, z: 1 }); });
+  document.addEventListener("click", ev => { const b = ev.target.closest && ev.target.closest("[data-framereset]"); if (!b) return; const fm = b.closest(".framewrap").querySelector("[data-framer]"), d = (fm.dataset.def || "50 0 1").split(" ").map(Number); setFrame(fm, { x: d[0], y: d[1], z: d[2] }); if (wk.edit) wkLive(); });
   const imgRowHTML = (u, fr) => { const k = "admImg" + (imgRowN++), f = fr || { x: 50, y: 0, z: 1 }; return `<div class="imgitem"><div class="imgrow"><input id="${k}" data-admimgi value="${esc(u)}" placeholder="https://">${upBtn("#" + k)}<button type="button" class="mini-btn" data-admimgdel title="Remove this picture">✕</button></div>
     <div class="framewrap" data-framewrap="#${k}"${u ? "" : " hidden"}><div class="framer" data-framer data-orig="${esc(frameStr(fr))}" data-fx="${f.x}" data-fy="${f.y}" data-fz="${f.z}"><img data-imgprev="#${k}" src="${esc(u)}" alt="" draggable="false"${frameStyle(fr ? f : { x: 50, y: 0, z: 1 })}></div>
     <div class="framectl"><label>ZOOM <input type="range" min="1" max="4" step="0.05" value="${f.z}" data-framez></label><button type="button" class="mini-btn" data-framereset>RESET</button><span class="dim">Drag the picture to move it. This box is the size of the picture on the entry page.</span></div></div></div>`; };
