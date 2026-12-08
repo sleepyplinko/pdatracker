@@ -213,20 +213,60 @@
   "updated": 1795276105
  },
  "d|@eff|Bleed": {
-  "desc": "{\"title\":\"Bleed\",\"kind\":\"debuff\",\"color\":\"#ff002f\",\"desc\":\"Lose health over time. Will no longer deal damage after the health reaches less than a specific threshold.\",\"does\":[\"Deals its damage every tick\",\"Stops hurting once your health is at 20 + the tick damage or lower\",\"Ignores defense, shield and super shield\",\"Bleed resistance shortens it\"],\"removedBy\":[\"Bandaid\",\"Recovery\",\"Bleed immunity\"],\"immune\":[\"Emerald Amulet (also cuts an active Bleed to 25%)\",\"MCVE SENTINEL RIG\"],\"notes\":[\"Guns and rounds with a bleed level can cause it too (see BLEED LEVEL ON BULLETS below).\"],\"bleedLevels\":[\"Every round has a bleed level. Level 1 is normal; anything above that is a bleeding round.\",\"How much Bleed each level causes on a hit isn't known yet.\",\"Shops: each level above 1 adds 0.25 to the round's price, before rounding. The full price is (0.1 + damage × damage mult × pellets ÷ 24 + armor pen % × 1.3 + (bleed level − 1) × 0.25), times the round's price multiplier.\",\"Drops: unless a round has a set rarity, a bleed level above 1 makes it rarer. Its drop weight starts at 1000 and loses 40 × its bleed level.\"],\"amountLabel\":\"DAMAGE\",\"sources\":[{\"name\":\"9x19 RIP\",\"kind\":\"ammo\",\"note\":\"bleed LVL 5\"},{\"name\":\".44 Magnum\",\"kind\":\"item\"}]}",
-  "updated": 1796686238
+  "desc": "{\"title\":\"Bleed\",\"kind\":\"debuff\",\"color\":\"#ff002f\",\"desc\":\"Lose health over time. Will no longer deal damage after the health reaches less than a specific threshold.\",\"does\":[\"Deals its damage every tick\",\"Stops hurting once your health is at 20 + the tick damage or lower\",\"Ignores defense, shield and super shield\",\"Bleed resistance shortens it\"],\"removedBy\":[\"Bandaid\",\"Recovery\",\"Bleed immunity\"],\"immune\":[\"Emerald Amulet (also cuts an active Bleed to 25%)\",\"MCVE SENTINEL RIG\"],\"notes\":[\"Guns and rounds with a bleed level can cause it too (see BLEED LEVEL ON BULLETS below).\"],\"bleedLevels\":[\"Every round has a bleed level. Level 1 is normal; anything above that is a bleeding round.\",\"How much Bleed each level causes on a hit isn't known yet.\",\"Shops: each level above 1 adds 0.25 to the round's price, before rounding. The full price is (0.1 + damage × damage mult × pellets ÷ 24 + armor pen % × 1.3 + (bleed level − 1) × 0.25), times the round's price multiplier.\",\"Drops: unless a round has a set rarity, a bleed level above 1 makes it rarer. Its drop weight starts at 1000 and loses 40 × its bleed level.\"],\"bleedExamples\":[\"LVL 10: .950 JDJ\",\"LVL 5: 9x19 RIP, 12/70 Superformance HP, 50 BMG\",\"LVL 4: 5.56x45mm M995\",\"LVL 3: .45 ACP RIP, .40 S&W SGD HP, .357 SIG JHP, 4.6x30mm JSP SX, 12/70 RIP, 12/70 Copper Premier HP, .44 JSP\",\"LVL 2: .40 S&W JHP, .40 Nosler JSP, .40 S&W XPB HP, 10x25mm HP, 5.56x45mm SSA AP, 5.56x45mm HP, 5.45x39mm HP, 7.62x39mm US GZH, 4.73X33 HP, 12.7x55 STS-130, 12.7x55 STS-130PT2, .357 JHP, .357 HP, .357 +P, .357 Barnes XPB, .357 Hardcast Cowboy, .44 LFN, .44 JHP COR-BON, .44 +P, .44AMP HP, .44AMP JHP,\"],\"amountLabel\":\"DAMAGE\",\"sources\":[]}",
+  "updated": 1796687107
  },
- "d|@eff|Fracture": {
-  "desc": "{\"title\":\"Fracture\",\"kind\":\"debuff\",\"color\":\"#ff4102\",\"desc\":\"Reduced aim time and all inventory related managing speed.\",\"does\":[\"Hits that can fracture build it up; at 100 you fracture and the build-up resets\"],\"removedBy\":[\"Recovery\",\"Splint\",\"Fracture immunity\"],\"immune\":[\"Recovery\",\"Splint.\"],\"notes\":[\"Comes from hits that can fracture.\"],\"amountLabel\":\"\",\"sources\":[]}",
-  "updated": 1796686010
+ "d|@eff|Burn": {
+  "desc": "{\"title\":\"Burn\",\"kind\":\"debuff\",\"color\":\"#ff9d00\",\"desc\":\"Applies slowdown and damage over time. Touching other entities will also spread. Contact with water will stop the burn.\",\"does\":[\"Deals its damage every tick, ignoring defense\",\"Walk speed ×0.6; burn resistance lessens the slow, never below ×0.2\",\"Makes an active Bleed 25% stronger\",\"A stronger or longer Burn on top keeps the higher damage, the longer time and the faster tick\",\"Burn resistance shortens it\"],\"removedBy\":[\"Burn immunity\"],\"immune\":[],\"notes\":[],\"amountLabel\":\"DAMAGE\",\"sources\":[{\"name\":\"Gasoline\",\"kind\":\"ammo\",\"amount\":3,\"tick\":0.5,\"length\":30},{\"name\":\"WC 'XT' Flame Unit\",\"kind\":\"npc\",\"amount\":0.5,\"tick\":0.1,\"length\":30}]}",
+  "updated": 1796687035
+ },
+ "d|@eff|Energized": {
+  "desc": "{\"title\":\"Energized\",\"kind\":\"buff\",\"color\":\"#ffea00\",\"desc\":\"1.3x walk speed multiplier.\",\"does\":[\"Walk speed ×1.3\"],\"removedBy\":[],\"immune\":[],\"notes\":[],\"amountLabel\":\"\",\"sources\":[{\"name\":\"E3K Cola\",\"kind\":\"item\",\"length\":30}]}",
+  "updated": 1796687298
+ },
+ "d|@eff|Enervated": {
+  "desc": "{\"title\":\"Enervated\",\"kind\":\"debuff\",\"color\":\"#dd3c67\",\"desc\":\"Reduced super armour causing incoming damage sources to deal more.\",\"does\":[\"Super armour −14\"],\"removedBy\":[],\"immune\":[],\"notes\":[],\"amountLabel\":\"DAMAGE\",\"sources\":[{\"name\":\"All .50 BMG Ammo\",\"kind\":\"item\",\"length\":10},{\"name\":\"WC Emissary\",\"kind\":\"npc\",\"length\":60}]}",
+  "updated": 1796686785
+ },
+ "d|@eff|FocusVitamin": {
+  "desc": "{\"title\":\"Focus\",\"kind\":\"cure\",\"color\":\"#5770ff\",\"desc\":\"Reduces fracture duration and boosts aim and reload speed.\",\"does\":[\"Fracture build-up resets to 0\",\"Active Fracture drops to 25% of its length\"],\"removedBy\":[],\"immune\":[],\"notes\":[],\"amountLabel\":\"\",\"sources\":[{\"name\":\"Vitamin FE-8C\",\"kind\":\"item\",\"length\":90}]}",
+  "updated": 1796686567
+ },
+ "d|@eff|Fragile": {
+  "desc": "{\"title\":\"Fragile\",\"kind\":\"debuff\",\"color\":\"#ff5b55\",\"desc\":\"Slowdown (x0.6) and negative defense. (-75)\",\"does\":[\"Defense −75\",\"Walk speed ×0.6\"],\"removedBy\":[\"Splint\",\"VLTS Cola\"],\"immune\":[],\"notes\":[\"Using a splint, after already having the splint effect (WON'T remove the Fragile effect.)\"],\"amountLabel\":\"\",\"sources\":[{\"name\":\"Security Bot E\",\"kind\":\"npc\",\"length\":60}]}",
+  "updated": 1796687363
+ },
+ "d|@eff|IronSkin": {
+  "desc": "{\"title\":\"Iron Skin\",\"kind\":\"buff\",\"color\":\"#ffe13a\",\"desc\":\"Boosts defense percentage. (15%)\",\"does\":[\"Defense + the amount the source gives\"],\"removedBy\":[],\"immune\":[],\"notes\":[],\"amountLabel\":\"DEFENSE\",\"sources\":[{\"name\":\"Syringe\",\"kind\":\"item\",\"amount\":15,\"length\":70}]}",
+  "updated": 1796687268
+ },
+ "d|@eff|Motivated": {
+  "desc": "{\"title\":\"Motivated\",\"kind\":\"buff\",\"color\":\"#ff915e\",\"desc\":\"Faster sprint speed (x1.2) and stamina will drain slower. (Half as fast.)\",\"does\":[\"Stamina drains half as fast\",\"Sprint speed ×1.2\"],\"removedBy\":[],\"immune\":[],\"notes\":[],\"amountLabel\":\"\",\"sources\":[{\"name\":\"Espresso\",\"kind\":\"item\",\"length\":200}]}",
+  "updated": 1796687432
+ },
+ "d|@eff|PassiveHealing": {
+  "desc": "{\"title\":\"Heal\",\"kind\":\"buff\",\"color\":\"#45ff80\",\"desc\":\"Heal over time.\",\"does\":[\"Heals its amount every tick\",\"Several Heals can run at once\"],\"removedBy\":[],\"immune\":[],\"notes\":[],\"amountLabel\":\"HEAL\",\"sources\":[{\"name\":\"E3K Cola\",\"kind\":\"item\",\"amount\":0.5,\"tick\":0.1,\"length\":5},{\"name\":\"Syringe\",\"kind\":\"item\",\"amount\":1,\"tick\":0.25,\"length\":30},{\"name\":\"Advanced Bandage\",\"kind\":\"item\",\"amount\":2,\"tick\":0.5,\"length\":15},{\"name\":\"VLTS Cola\",\"kind\":\"item\",\"amount\":1,\"tick\":0.5,\"length\":120},{\"name\":\"Bandage\",\"kind\":\"item\",\"amount\":1,\"tick\":0.5,\"length\":15},{\"name\":\"Aseptic Bandage\",\"kind\":\"item\",\"amount\":1,\"tick\":1,\"length\":25}]}",
+  "updated": 1796686663
+ },
+ "d|@eff|Poison": {
+  "desc": "{\"title\":\"Poison\",\"kind\":\"debuff\",\"color\":\"#69c10b\",\"desc\":\"Damage over time.\",\"does\":[\"Deals its damage every tick, ignoring defense and shield\",\"Poison resistance lowers that damage\"],\"removedBy\":[\"Recovery\"],\"immune\":[],\"notes\":[],\"amountLabel\":\"DAMAGE\",\"sources\":[{\"name\":\"Witch\",\"kind\":\"npc\"},{\"name\":\"Rat\",\"kind\":\"npc\"}]}",
+  "updated": 1796686978
+ },
+ "d|@eff|Splint": {
+  "desc": "{\"title\":\"Splint\",\"kind\":\"cure\",\"color\":\"#cbff86\",\"desc\":\"Prevents damage sources that apply fracture and reduces the duration of fracture, fragile and weakness if present. (10%)\",\"does\":[\"Fracture build-up resets to 0\",\"Active Fracture, Fragile and Weakness drop to 10% of the time they have left\"],\"removedBy\":[],\"immune\":[],\"notes\":[],\"amountLabel\":\"\",\"sources\":[{\"name\":\"Splint\",\"kind\":\"item\",\"length\":360}]}",
+  "updated": 1796687454
  },
  "d|@eff|Stun": {
-  "desc": "{\"title\":\"Stun\",\"kind\":\"debuff\",\"color\":\"#ffc235\",\"desc\":\"Inability to use items.\",\"does\":[\"Can't use or equip items\",\"Stun resistance shortens it by that %; 100% or more blocks it\"],\"removedBy\":[],\"immune\":[],\"notes\":[],\"amountLabel\":\"DAMAGE\",\"sources\":[{\"name\":\".50 BMG BALL M2\",\"kind\":\"ammo\",\"length\":10},{\"name\":\".50 BMG M21\",\"kind\":\"ammo\",\"length\":10},{\"name\":\".50 BMG M33\",\"kind\":\"ammo\",\"length\":10},{\"name\":\"Shovel\",\"kind\":\"item\"}]}",
-  "updated": 1796685946
+  "desc": "{\"title\":\"Stun\",\"kind\":\"debuff\",\"color\":\"#ffc235\",\"desc\":\"Inability to use items.\",\"does\":[\"Can't use or equip items\",\"Stun resistance shortens it by that %; 100% or more blocks it\"],\"removedBy\":[],\"immune\":[],\"notes\":[],\"amountLabel\":\"DAMAGE\",\"sources\":[{\"name\":\"Shovel\",\"kind\":\"item\"},{\"name\":\"Security Bot E\",\"kind\":\"npc\",\"length\":5}]}",
+  "updated": 1796686701
+ },
+ "d|@eff|Superskin": {
+  "desc": "{\"title\":\"Superskin\",\"kind\":\"buff\",\"color\":\"#99ff00\",\"desc\":\"Boosted super armour. (20)\",\"does\":[\"Super armour +20\"],\"removedBy\":[],\"immune\":[],\"notes\":[],\"amountLabel\":\"\",\"sources\":[{\"name\":\"VLTS Cola\",\"kind\":\"item\",\"length\":60}]}",
+  "updated": 1796687290
  },
  "d|@eff|Weakness": {
-  "desc": "{\"title\":\"Weakness\",\"kind\":\"debuff\",\"color\":\"#433aa5\",\"desc\":\"Reduced defense and walk speed slowdown.\",\"does\":[\"Defense −15\",\"Walk speed ×0.7\"],\"removedBy\":[\"Recovery\"],\"immune\":[],\"notes\":[],\"amountLabel\":\"DAMAGE\",\"sources\":[{\"name\":\".50 BMG BALL M2\",\"kind\":\"ammo\",\"length\":30},{\"name\":\".50 BMG M21\",\"kind\":\"ammo\",\"length\":30},{\"name\":\".50 BMG M33\",\"kind\":\"ammo\",\"length\":30},{\"name\":\".50 BMG SABOTED LIGHT ARMOR PENETRATOR SLAP\",\"kind\":\"ammo\",\"length\":30},{\"name\":\".50 BMG TRACER M1\",\"kind\":\"ammo\",\"length\":30},{\"name\":\"12.7x55mm STs-130\",\"kind\":\"ammo\",\"length\":10},{\"name\":\"12.7x55mm STs-130PT2\",\"kind\":\"ammo\",\"length\":10},{\"name\":\"12.7x55mm STs-130PU\",\"kind\":\"ammo\",\"length\":10},{\"name\":\"12.7x55mm STs-130VPS\",\"kind\":\"ammo\",\"length\":10}]}",
-  "updated": 1796685984
+  "desc": "{\"title\":\"Weakness\",\"kind\":\"debuff\",\"color\":\"#433aa5\",\"desc\":\"Reduced defense (-15) and walk speed slowdown. (x0.7)\",\"does\":[\"Defense −15\",\"Walk speed ×0.7\"],\"removedBy\":[\"Recovery\"],\"immune\":[],\"notes\":[],\"amountLabel\":\"DAMAGE\",\"sources\":[{\"name\":\"All .50 BMG Ammo\",\"kind\":\"ammo\",\"length\":30},{\"name\":\"All 12.7x55 Ammo\",\"kind\":\"item\",\"length\":10},{\"name\":\"Maria Hatty Kirsten (Lunge Attack)\",\"kind\":\"npc\"}]}",
+  "updated": 1796687338
  },
  "d|@manual|text": {
   "desc": "== ABOUT ==\nFan-made. Not affiliated with the game.\n# Credits & Other Tools\nSome of the images and descriptions are from the [OANC WIKI](https://once-a-normal-city-roblox.fandom.com/wiki/Once_A_Normal_City_Roblox_Wiki)\nMajority of Calculators ammo stats are taken from this [Chart.](https://docs.google.com/spreadsheets/d/1mYZNMzwVYPd5Bts4Goy7LZol-SsWZl5navPDvob-PEw/edit?gid=2131518432#gid=2131518432)\nIf this site ever stops updating you can go to this [Damage Calculator](https://www.desmos.com/calculator/fslgwxs9by)\n#What is this site for?\nWebsite is designed for the purpose of tracking your PDAS. There's also a few other tools, like a calculator and a map if you need either of those aswell.\n# Is the site VibeCoded? (Coded with AI)\nYes. Sorry if there's any issues with the site due to that, I didn't expect people to even find this site to be honest.\n# Will this site get updated?\nI will continue to try to push updates to it unless there's other tools like this. I \"made\" this simply as there was no other tools, and it bothered me.\n# Where can I send criticism?\nIn the submit section, just make it apparent in your note its not about a specific submission please.\n== GUIDE ==\n# Mark something found\nPress the star on it. Shift + star marks a range.\n# Mark a lot at once\nClick a TIER bar, or the tab you're on.\n# Undo\nCtrl+Z, or UNDO on the message at the bottom.\n# See what's missing\nMISSING next to search, or the WHAT'S LEFT tab.\n# Stats\nClick an entry. Cards with variants count as one find.\n# Search\nNames or stats, like \"9x19mm\" or \"tier 5\". ENTER marks the top result.\n# Keep going\nFOUND + NEXT (N) marks and opens the next missing one. NEXT MISSING (M) skips.\n# Compare weapons\nCOMPARE + on up to 3 weapons, then VIEW.\n# Share\nLINK copies a link to a page. CLOUD has a link to your whole PDA.\n# Don't lose progress\nIt's saved in this browser only. Back it up in CLOUD.\n# Send info\nSUBMIT, or FIX? on any page. No account needed.\n== KEYS ==\n- ARROWS - MOVE\n- SPACE - MARK\n- ENTER - OPEN\n- CTRL + Z - UNDO\n- / - SEARCH\n- ESC - BACK",
