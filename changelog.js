@@ -1,4 +1,8 @@
 const PDA_CHANGELOG = [
+  { date: "2026-12-08", items: [
+    "Locations are now wiki pages: infobox, pictures, sections, gallery, with the PDA entry on the side",
+    "Characters can have a guide tab"
+  ]},
   { date: "2026-12-07", items: [
     "Calculator: removed 38 extra rounds no NPC uses"
   ]},
