@@ -496,12 +496,12 @@
   if (ui.tab === "loadout") ui.tab = "damage";
   const docTab = () => ui.tab === "documents" ? "" : ui.tab === "locations" ? "@loc" : /^x:/.test(ui.tab) ? ui.tab.slice(2) : null;
   const docTabName = g => g.tab ? "x:" + g.tab : "documents";
-  const entryTab = e => e.section === "docs" ? (e.kind === "location" && (e.nopda || ui.tab === "locations") ? "locations" : docTabName(PDA_DATA.documents[e.groupIndex])) : { tools: "tools", bio: "biography" }[e.section];
+  const entryTab = e => e.section === "docs" ? (e.kind === "location" && amAdmin() && (e.nopda || ui.tab === "locations") ? "locations" : docTabName(PDA_DATA.documents[e.groupIndex])) : { tools: "tools", bio: "biography" }[e.section];
   const docGroups = tab => PDA_DATA.documents.map((g, i) => [g, i]).filter(([g]) => tab === "@loc" ? g.kind === "location" && !g.tab : (g.tab || "") === tab);
   let BOTTOM_TABS = ["profile", "cloud", "manual", "settings", "community"];
   const tabBtn = t => `<button class="tab" role="tab" data-tab="${esc(t)}" aria-selected="${!query && ui.tab === t}"${/^x:/.test(t) ? ` style="--tabc:${tabOf(t.slice(2)).color}"` : ""}>${I[t] || I.documents}<span>${esc(TAB_LABEL[t] || t.toUpperCase())}</span></button>`;
   function renderTabs() {
-    [["#tabs", [...TOP_TABS, ...(effectsVisible() ? ["effects"] : []), "missing"]], ["#tabs2", BOTTOM_TABS]].forEach(([sel, list]) => {
+    [["#tabs", [...TOP_TABS.filter(t => t !== "locations" || amAdmin()), ...(effectsVisible() ? ["effects"] : []), "missing"]], ["#tabs2", BOTTOM_TABS]].forEach(([sel, list]) => {
       const el = $(sel), x = el.scrollLeft;
       el.innerHTML = list.map(tabBtn).join("");
       el.scrollLeft = x;
@@ -737,6 +737,7 @@
 
   function renderInner() {
     syncLocs();
+    if (ui.tab === "locations" && !amAdmin()) ui.tab = "documents";
     screen.classList.toggle("show-locked-names", !!settings.lockedNames);
     screen.classList.toggle("compact", !!ui.compact);
     document.body.classList.toggle("crt", !!settings.crt);
@@ -3718,7 +3719,6 @@ const BEST_FIRST = 30;
     { h: "On a page", detail: true, el: near("[data-marknext]", ".hright, span"), p: "<b>FOUND + NEXT</b> marks this and opens the next one you're missing." },
     { h: "Checklist", tab: "missing", el: near("[data-unlockall]", "div"), p: "Everything you still need, in one list. Already found it all in game? Press <b>UNLOCK ALL</b>." },
     { h: "Calculator", tab: "damage", el: near("[data-pk='dmggun']", ".dbox"), p: "Pick a weapon, ammo and target to see hits to kill." },
-    { h: "Locations", tab: "locations", el: () => $('#tabs [data-tab="locations"]'), p: "Scroll the tab bar to find more tabs. <b>LOCATIONS</b> has a page for each place, with what's there and its PDA entry." },
     { h: "Save your progress", tab: "cloud", el: near("#exp", "div"), p: "Progress is stored in this browser only. Download a backup, or use a transfer link to move it to another device." },
     { h: "Done", p: "<b>Ctrl+Z</b> undoes a mistake. Replay this tour in <b>SETTINGS</b>." }
   ];
