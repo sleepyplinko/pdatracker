@@ -1292,7 +1292,7 @@
   function wikiOf(e) {
     const o = overrides[WIKI_PRE + e.id], base = WIKI_BASE[e.baseKey != null ? e.baseKey : e.name];
     if (!o && !base) return null;
-    const j = o ? parseJSON(o.desc || "") || {} : base, pics = l => (l || []).filter(x => x && okSrc(x.src)).map(x => ({ src: x.src, cap: String(x.cap || ""), frame: String(x.frame || ""), at: String(x.at || "") }));
+    const j = o ? parseJSON(o.desc || "") || {} : base, pics = l => (l || []).filter(x => x && okSrc(x.src)).map(x => ({ src: x.src, cap: String(x.cap || ""), frame: String(x.frame || ""), at: String(x.at || ""), n: +x.n || 0, side: String(x.side || ""), w: +x.w || 0, h: +x.h || 0 }));
     const imgs = pics(j.imgs); if (okSrc(j.pda) && !imgs.some(x => x.src === j.pda)) imgs.unshift({ src: j.pda, cap: "", frame: "" });
     return { info: String(j.info || ""), imgs, pda: "", gallery: pics(j.gallery), credit: j.creditText != null ? String(j.creditText) : /^https:\/\/[\w.-]+\.fandom\.com\//.test(j.credit || "") ? `Text and pictures from the [Once A Normal City Wiki](${j.credit}).` : "", text: String(o ? o.comment || "" : base.text || ""), name: String(j.name || ""), base: !o };
   }
@@ -1371,7 +1371,7 @@
       para.push(t); i++;
     }
     flush();
-    return { html: out.join(""), toc };
+    return { html: out.join(""), toc, blocks: out };
   }
   const tocHTML = toc => toc.filter(x => x.lv === 2).length < 3 ? "" : `<nav class="wktoc"><div class="wktoc-h">CONTENTS</div><ol>${(() => { let n = 0, s = 0; return toc.map(x => x.lv === 2 ? `<li><a href="#${x.id}" data-wktoc="${x.id}"><span class="dim">${++n}</span> ${wkInline(x.t)}</a></li>` : `<li class="sub"><a href="#${x.id}" data-wktoc="${x.id}"><span class="dim">${n}.${++s}</span> ${wkInline(x.t)}</a></li>`).join(""); })()}</ol></nav>`;
   function infoRows(info) {
@@ -1402,19 +1402,33 @@
     const fr = parseFrame(im.frame);
     return `${tabs}<div class="wkbox-img"><img src="${esc(im.src)}" alt="${esc(name)}" class="wkzoom${fr ? " framed" : ""}"${frameStyle(fr)}></div>${im.cap && imgs.length === 1 ? `<div class="wkcap">${wkInline(im.cap)}</div>` : ""}`;
   }
+  const wkCl = (v, a, b) => { v = Math.round(+v || 0); return v ? Math.max(a, Math.min(b, v)) : 0; };
+  function wkPlacedFig(x, gi, live, side) {
+    const w = wkCl(x.w, 100, 1000), h = wkCl(x.h, 60, 1000), sel = live && wk.sel === gi;
+    return `<figure class="wkfig ${side}${live ? " wkedfig" : ""}${sel ? " sel" : ""}" data-gi="${gi}"${w ? ` style="width:${w}px"` : ""}><img src="${esc(x.src)}" alt="${esc(x.cap || "")}" loading="lazy" class="wkzoom" draggable="false"${h ? ` style="height:${h}px;object-fit:cover"` : ""}>${x.cap ? `<figcaption>${wkInline(x.cap)}</figcaption>` : ""}${live ? `<span class="wkrs" title="Drag to resize. Double-click to undo the crop."></span><span class="wkdim"></span>` : ""}${sel ? `<div class="wkfigbar"><button data-figside="left"${side === "left" ? ' class="on"' : ""}>LEFT</button><button data-figside="center"${side === "center" ? ' class="on"' : ""}>MIDDLE</button><button data-figside="right"${side === "right" ? ' class="on"' : ""}>RIGHT</button><button data-figfit="1" title="Undo the crop and size">RESET SIZE</button><button data-figgal="1">TO GALLERY</button></div>` : ""}</figure>`;
+  }
+  function wkPlace(blocks, placed, gall, live) {
+    let alt = 0; const sides = new Map(placed.map(x => [x, /^(left|right|center)$/.test(x.side || "") ? x.side : alt++ % 2 ? "left" : "right"]));
+    const fig = l => l.map(x => wkPlacedFig(x, gall.indexOf(x), live, sides.get(x))).join("");
+    const drop = (a, n) => live ? `<div class="wkdrop" data-at="${a}" data-n="${n}"></div>` : "";
+    const secs = []; let cur = [], anchor = null, k = 0;
+    const end = () => { if (anchor) cur.push(fig(placed.filter(x => x.at === anchor && (+x.n || 0) > k))); };
+    blocks.forEach(b => { const h = /^<h([23]) class="wkh" id="([^"]+)"/.exec(b);
+      if (h) { end(); if (h[1] === "2" && cur.length) { secs.push(cur); cur = []; } anchor = h[2]; k = 0; cur.push(b, drop(anchor, 0), fig(placed.filter(x => x.at === anchor && !(+x.n)))); return; }
+      cur.push(b); if (anchor) { k++; cur.push(drop(anchor, k), fig(placed.filter(x => x.at === anchor && +x.n === k))); } });
+    end(); if (cur.length) secs.push(cur);
+    return secs.map(c => `<div class="wksec">${c.join("")}</div>`).join("");
+  }
   function wikiArticleHTML(e, w, live) {
     const got = isFound(e.id), l = label(e), g = PDA_DATA.documents[e.groupIndex];
-    const body = wkBody(w && w.text), ids = new Set(body.toc.map(x => x.id)), placed = [];
-    (w ? w.gallery : []).filter(x => okSrc(x.src) && x.at && ids.has(x.at)).forEach(x => placed.push(x));
-    let side = 0;
-    placed.forEach(x => { const m = body.html.match(new RegExp(`id="${x.at}">[\\s\\S]*?</h[23]>`)); if (!m) return; const at = m.index + m[0].length;
-      body.html = body.html.slice(0, at) + wkFig(x.cap, x.src, side++ % 2 ? "left" : "right") + body.html.slice(at); });
-    body.html = body.html.split(/(?=<h2 class="wkh")/).map(x => `<div class="wksec">${x}</div>`).join("");
+    const body = wkBody(w && w.text), ids = new Set(body.toc.map(x => x.id)), gall = w ? w.gallery : [];
+    const placed = gall.filter(x => okSrc(x.src) && x.at && ids.has(x.at));
+    body.html = wkPlace(body.blocks, placed, gall, live);
     const lead = w && w.text.trim() ? "" : (() => { const look = DOC_LOOK[e.name] || {}; let t = e.nopda ? "" : e.desc != null ? e.desc : DOC_DESC[e.name] || ""; const title = look.t || e.name; if (t.startsWith(title + "\n")) t = t.slice(title.length + 1).replace(/^\n+/, "");
       return `<p><b>${esc(l)}</b> is a location in Once A Normal City.</p>${amAdmin() && !live ? '<div class="wktip">No article yet. Press EDIT PAGE to write one.</div>' : ""}`; })();
     const others = allLocs(), nf = x => !x.nopda && !isFound(x.id);
     const nav = live ? "" : `<div class="wknav"><div class="wknav-h">LOCATIONS</div><div class="wknav-l">${others.map(x => x.id === e.id ? `<b>${esc(label(x))}</b>` : `<button class="linkish${nf(x) ? " wknf" : ""}" data-docnav="${esc(x.id)}"${nf(x) ? ' title="Not found yet"' : ""}>${esc(label(x))}</button>`).join('<span class="wkdot">·</span>')}</div></div>`;
-    const gl = w ? w.gallery.filter(x => okSrc(x.src) && !placed.includes(x)) : [], gal = gl.length ? `<h2 class="wkh" id="wk-gallery">Gallery</h2><div class="wkgal">${gl.map(x => `<figure><img src="${esc(x.src)}" alt="" loading="lazy" class="wkzoom">${x.cap ? `<figcaption>${wkInline(x.cap)}</figcaption>` : ""}</figure>`).join("")}</div>` : "";
+    const gl = w ? w.gallery.filter(x => okSrc(x.src) && !placed.includes(x)) : [], gal = (gl.length ? `<h2 class="wkh" id="wk-gallery">Gallery</h2><div class="wkgal">${gl.map(x => `<figure${live ? ` class="wkgalfig" data-gi="${gall.indexOf(x)}"` : ""}><img src="${esc(x.src)}" alt="" loading="lazy" class="wkzoom">${x.cap ? `<figcaption>${wkInline(x.cap)}</figcaption>` : ""}</figure>`).join("")}</div>` : "") + (live && gall.some(x => okSrc(x.src)) ? '<div class="wkdrop gal" data-gal="1">PUT IT BACK IN THE GALLERY</div>' : "");
     const toc = tocHTML(body.toc.concat(gal ? [{ lv: 2, t: "Gallery", id: "wk-gallery" }] : []));
     const cred = w && w.credit.trim() ? `<p class="wkcredit">${wkInline(w.credit.trim())}</p>` : "";
     return `<h1 class="wktitle"${e.ecolor ? ` style="color:${e.ecolor}"` : ""}>${esc(l)}</h1>
@@ -1477,18 +1491,59 @@
         <div class="btnrow"><button class="pbtn" data-wksave="1">SAVE</button><button class="pbtn" data-wkcancel="1">CANCEL</button>${e.nopda ? '<button class="pbtn danger" data-wkreset="1">REMOVE PAGE</button>' : pub ? '<button class="pbtn danger" data-wkreset="1">DELETE PAGE</button>' : ""}</div>
         <p class="dim">Saved pages show for everyone within a minute.</p>
       </div></div>
-      <div class="wkscroll wkedr"><div class="wkedr-h">LIVE PREVIEW</div><article class="wkpage" id="wklive">${wikiArticleHTML(e, d, true)}</article></div></div></div>`;
+      <div class="wkscroll wkedr"><div class="wkedr-h">LIVE PREVIEW <small>drag Gallery pictures into the text · click one for options · drag its corner to resize</small></div><article class="wkpage" id="wklive">${wikiArticleHTML(e, d, true)}</article></div></div></div>`;
     wkCount();
   }
-  let wkLiveT = 0;
-  function wkLive() { clearTimeout(wkLiveT); wkLiveT = setTimeout(() => { const box = document.getElementById("wklive"); if (!box || !wk.edit) return; const e = detail && byId.get(detail.id); if (!e) return; wkRead(); box.innerHTML = wikiArticleHTML(e, wk.edit.draft, true); screen.querySelectorAll('[data-wkf="gallery.at"]').forEach(sel => { const v = sel.value; sel.innerHTML = wkAtOpts(v); sel.value = [...sel.options].some(o => o.value === v) ? v : ""; }); }, 180); }
+  let wkLiveT = 0, wkDrag = null;
+  const wkSetAt = (gi, at) => { const sel = screen.querySelectorAll('[data-wkf="gallery.at"]')[gi]; if (sel) { if (at && ![...sel.options].some(o => o.value === at)) sel.innerHTML = wkAtOpts(at); sel.value = at; } };
+  screen.addEventListener("pointerdown", ev => {
+    if (!wk.edit || ev.button) return; const fig = ev.target.closest && ev.target.closest("#wklive [data-gi]"); if (!fig || ev.target.closest(".wkfigbar")) return;
+    ev.preventDefault(); try { getSelection().removeAllRanges(); } catch {} document.body.classList.add("wknosel"); const img = fig.querySelector("img"), r = fig.getBoundingClientRect();
+    wkDrag = { gi: +fig.dataset.gi, size: !!ev.target.closest(".wkrs"), x0: ev.clientX, y0: ev.clientY, w0: fig.offsetWidth, h0: img.offsetHeight, sc: r.width / (fig.offsetWidth || 1) || 1, side: ["left", "right", "center"].find(c => fig.classList.contains(c)) || "", fig, img, moved: false };
+  });
+  document.addEventListener("pointermove", ev => {
+    const D = wkDrag; if (!D) return; const dx = (ev.clientX - D.x0) / D.sc, dy = (ev.clientY - D.y0) / D.sc;
+    if (D.size) { D.w = wkCl(D.w0 + dx * (D.side === "right" ? -1 : D.side === "center" ? 2 : 1), 100, 1000); D.h = wkCl(D.h0 + dy, 60, 1000); D.moved = true;
+      D.fig.style.width = D.w + "px"; D.img.style.height = D.h + "px"; D.img.style.objectFit = "cover"; const dm = D.fig.querySelector(".wkdim"); if (dm) dm.textContent = `${D.img.offsetWidth} × ${D.h}`; D.fig.classList.add("sizing"); return; }
+    if (!D.moved && Math.hypot(ev.clientX - D.x0, ev.clientY - D.y0) < 6) return;
+    if (!D.moved) { D.moved = true; document.body.classList.add("wkdragging"); D.ghost = document.createElement("img"); D.ghost.src = D.img.src; D.ghost.className = "wkghost"; document.body.appendChild(D.ghost);
+      const sc = D.fig.closest(".wkedr"); D.timer = setInterval(() => { if (sc && D.vy) sc.scrollTop += D.vy; }, 16); }
+    { const sc = D.fig.closest(".wkedr"); if (sc) { const r = sc.getBoundingClientRect(); D.vy = ev.clientY < r.top + 50 ? -12 : ev.clientY > r.bottom - 50 ? 12 : 0; } }
+    D.ghost.style.left = ev.clientX + 12 + "px"; D.ghost.style.top = ev.clientY + 12 + "px";
+    const zones = [...document.querySelectorAll("#wklive .wkdrop")]; let best = null, bd = 1e9;
+    zones.forEach(z => { const zr = z.getBoundingClientRect(); const d = ev.clientY < zr.top ? zr.top - ev.clientY : ev.clientY > zr.bottom ? ev.clientY - zr.bottom : 0; z.classList.remove("hot"); if (d < bd) { bd = d; best = z; } });
+    if (best) best.classList.add("hot"); D.zone = best;
+    const art = document.querySelector("#wklive .wkart"); if (art) { const ar = art.getBoundingClientRect(), rel = (ev.clientX - ar.left) / ar.width; D.drop = rel < 0.38 ? "left" : rel > 0.62 ? "right" : "center"; } if (best && !best.dataset.gal) best.dataset.side = { left: "ON THE LEFT", right: "ON THE RIGHT", center: "IN THE MIDDLE" }[D.drop] || "";
+  });
+  document.addEventListener("pointerup", () => {
+    const D = wkDrag; if (!D) return; wkDrag = null; clearInterval(D.timer); document.body.classList.remove("wkdragging", "wknosel"); if (D.ghost) D.ghost.remove();
+    const x = wk.edit && wk.edit.draft.gallery[D.gi]; if (!x) return;
+    if (D.size) { if (D.moved) { x.w = D.w; x.h = D.h; } wk.sel = D.gi; wkLive(1); return; }
+    if (!D.moved) { if (x.at) { wk.sel = wk.sel === D.gi ? null : D.gi; play("click"); wkLive(1); } return; }
+    const z = D.zone; if (!z) return;
+    if (z.dataset.gal) { x.at = ""; x.n = 0; wk.sel = null; wkSetAt(D.gi, ""); }
+    else { x.at = z.dataset.at; x.n = +z.dataset.n; x.side = D.drop || x.side; wk.sel = D.gi; wkSetAt(D.gi, x.at); }
+    play("click"); wkLive(1);
+  });
+  screen.addEventListener("dblclick", ev => { const rs = ev.target.closest && ev.target.closest("#wklive .wkrs"); if (!rs || !wk.edit) return; const x = wk.edit.draft.gallery[+rs.closest("[data-gi]").dataset.gi]; if (x) { x.h = 0; wkLive(1); } });
+  screen.addEventListener("click", ev => {
+    if (!wk.edit) return; const b = ev.target.closest && ev.target.closest("#wklive .wkfigbar button"); if (!b) return;
+    const gi = +b.closest("[data-gi]").dataset.gi, x = wk.edit.draft.gallery[gi]; if (!x) return; play("click");
+    if (b.dataset.figside) x.side = b.dataset.figside;
+    if (b.dataset.figfit) { x.w = 0; x.h = 0; }
+    if (b.dataset.figgal) { x.at = ""; x.n = 0; wk.sel = null; wkSetAt(gi, ""); }
+    wkLive(1);
+  });
+  function wkLive(now) { clearTimeout(wkLiveT); wkLiveT = setTimeout(() => { const box = document.getElementById("wklive"); if (!box || !wk.edit) return; const e = detail && byId.get(detail.id); if (!e) return; wkRead(); box.innerHTML = wikiArticleHTML(e, wk.edit.draft, true); screen.querySelectorAll('[data-wkf="gallery.at"]').forEach(sel => { const v = sel.value; sel.innerHTML = wkAtOpts(v); sel.value = [...sel.options].some(o => o.value === v) ? v : ""; }); }, now ? 0 : 180); }
   function wkCount() { screen.querySelectorAll("[data-count]").forEach(c => { const ta = document.getElementById(c.dataset.count); if (ta) c.textContent = `${ta.value.length} / 8000`; }); }
   function wkRead() {
     const ed = wk.edit || wk.gedit; if (!ed) return; const d = ed.draft;
     if (!screen.querySelector("[data-wkf]")) return;
     ["imgs", "gallery"].forEach(k => { const box = screen.querySelector(`[data-wklist="${k}"]`); if (!box) return;
-      d[k] = [...box.querySelectorAll(".wkpc")].map(r => { const fm = r.querySelector("[data-framer]"), fr = fm && fm.dataset.touched ? frameStr(parseFrame([fm.dataset.fx, fm.dataset.fy, fm.dataset.fz].join(" "))) : "";
-        const at = r.querySelector(`[data-wkf="${k}.at"]`); return { src: r.querySelector(`[data-wkf="${k}.src"]`).value.trim(), cap: r.querySelector(`[data-wkf="${k}.cap"]`).value.trim(), frame: fr, at: at ? at.value : "" }; }); });
+      const old = d[k] || [];
+      d[k] = [...box.querySelectorAll(".wkpc")].map((r, ri) => { const fm = r.querySelector("[data-framer]"), fr = fm && fm.dataset.touched ? frameStr(parseFrame([fm.dataset.fx, fm.dataset.fy, fm.dataset.fz].join(" "))) : "";
+        const at = r.querySelector(`[data-wkf="${k}.at"]`), o = old[ri] || {}, av = at ? at.value : "";
+        return { src: r.querySelector(`[data-wkf="${k}.src"]`).value.trim(), cap: r.querySelector(`[data-wkf="${k}.cap"]`).value.trim(), frame: fr, at: av, n: o.at === av ? o.n || 0 : 0, side: o.side || "", w: o.w || 0, h: o.h || 0 }; }); });
     if (screen.querySelector(".wkirs")) { d.rows = [...screen.querySelectorAll("[data-wkir]")].map(r => r.classList.contains("head") ? { h: r.querySelector("[data-wkih]").value } : { k: r.querySelector("[data-wkik]").value, v: r.querySelector("[data-wkiv]").value }); d.info = infoText(d.rows); }
     screen.querySelectorAll("[data-wkf]").forEach(el => { const f = el.dataset.wkf; if (!f.includes(".") && f !== "info") d[f] = f === "text" ? el.value : el.value.trim(); });
   }
@@ -1553,7 +1608,7 @@
     let b;
     if ((b = t.closest("[data-wlink]"))) { play("click"); wk.full = ""; openEntry({ id: b.dataset.wlink }); return; }
     if ((b = t.closest("[data-wktoc]"))) { ev.preventDefault(); const h = document.getElementById(b.dataset.wktoc); if (h) h.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
-    if ((b = t.closest(".wkzoom"))) { curImgs = [...screen.querySelectorAll(".wkzoom")].map(x => ({ src: x.getAttribute("src"), caption: x.alt || "" })); imgIndex = curImgs.findIndex(x => x.src === b.getAttribute("src")); openLightbox(); return; }
+    if ((b = t.closest(".wkzoom")) && !b.closest("#wklive")) { curImgs = [...screen.querySelectorAll(".wkzoom")].map(x => ({ src: x.getAttribute("src"), caption: x.alt || "" })); imgIndex = curImgs.findIndex(x => x.src === b.getAttribute("src")); openLightbox(); return; }
     if ((b = t.closest("[data-wkimg]"))) { wk.img = +b.dataset.wkimg; play("click"); keepScroll(render); return; }
     if (t.closest("[data-wkpda]")) { wk.pda = true; ui.btab = "desc"; play("open"); render(); return; }
     if (t.closest("[data-wkret]")) { play("close"); wk.fs = false; detail = null; render(); return; }
@@ -1562,7 +1617,7 @@
     if (t.closest("[data-wkback]")) { wk.pda = false; play("back"); render(); return; }
     if (t.closest("[data-wknotes]")) { wk.notes = !wk.notes; play("click"); keepScroll(render); if (wk.notes) { const ta = screen.querySelector(".wknotes textarea"); if (ta) ta.focus(); } return; }
     const e = cur(); if (!e) return;
-    if (t.closest("[data-wkedit]") && amAdmin()) { const w = wikiOf(e) || { info: "", imgs: [], pda: "", gallery: [], text: "", credit: "" }; wk.edit = { draft: JSON.parse(JSON.stringify(w)) }; if (!wk.edit.draft.imgs.length) wk.edit.draft.imgs.push({ src: "", cap: "", frame: "" }); wk.prev = false; play("click"); render(); return; }
+    if (t.closest("[data-wkedit]") && amAdmin()) { const w = wikiOf(e) || { info: "", imgs: [], pda: "", gallery: [], text: "", credit: "" }; wk.edit = { draft: JSON.parse(JSON.stringify(w)) }; wk.sel = null; if (!wk.edit.draft.imgs.length) wk.edit.draft.imgs.push({ src: "", cap: "", frame: "" }); wk.prev = false; play("click"); render(); return; }
     if ((b = t.closest("[data-wkmv]")) && wk.edit) { wkRead(); const [k, i, dir] = b.dataset.wkmv.split("|"), a = wk.edit.draft[k], j = +i + +dir; if (j < 0 || j >= a.length) return; [a[+i], a[j]] = [a[j], a[+i]]; play("click"); keepScroll(render); return; }
     if ((b = t.closest("[data-wkiadd]")) && wk.edit) { wkRead(); wk.edit.draft.rows.push(b.dataset.wkiadd === "head" ? { h: "" } : { k: "", v: "" }); play("click"); keepScroll(render); const last = [...screen.querySelectorAll("[data-wkir] input")].slice(b.dataset.wkiadd === "head" ? -1 : -2)[0]; if (last) last.focus(); return; }
     if ((b = t.closest("[data-wkirm]")) && wk.edit) { wkRead(); wk.edit.draft.rows.splice(+b.dataset.wkirm, 1); wk.edit.draft.info = infoText(wk.edit.draft.rows); play("unmarked"); keepScroll(render); return; }
@@ -1579,7 +1634,7 @@
       const inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/png,image/jpeg,image/webp,image/gif";
       inp.onchange = () => { if (inp.files && inp.files[0]) uploadImage(inp.files[0], hold); else hold.remove(); }; inp.click(); return; }
     if (t.closest("[data-wksave]") && wk.edit) { wkRead(); const d = wk.edit.draft;
-      const clean = l => (l || []).filter(x => okSrc(x.src)).map(x => Object.assign({ src: x.src }, x.cap ? { cap: x.cap.slice(0, 120) } : {}, parseFrame(x.frame) ? { frame: x.frame } : {}, x.at ? { at: String(x.at).slice(0, 60) } : {}));
+      const clean = l => (l || []).filter(x => okSrc(x.src)).map(x => Object.assign({ src: x.src }, x.cap ? { cap: x.cap.slice(0, 120) } : {}, parseFrame(x.frame) ? { frame: x.frame } : {}, x.at ? { at: String(x.at).slice(0, 60) } : {}, x.at && +x.n ? { n: Math.max(0, Math.min(500, +x.n | 0)) } : {}, /^(left|right|center)$/.test(x.side || "") ? { side: x.side } : {}, wkCl(x.w, 100, 1000) ? { w: wkCl(x.w, 100, 1000) } : {}, wkCl(x.h, 60, 1000) ? { h: wkCl(x.h, 60, 1000) } : {}));
       const bad = [...(d.imgs || []), ...(d.gallery || [])].filter(x => x.src && !okSrc(x.src)).length + (d.pda && !okSrc(d.pda) ? 1 : 0);
       if (bad) { toast("A picture link doesn't look right. It needs to start with https://"); play("warn"); return; }
       if (e.nopda && !String(d.name || "").trim()) { toast("Give the place a name."); play("warn"); return; }
