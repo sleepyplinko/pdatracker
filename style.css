@@ -1525,7 +1525,9 @@ body.light .admin .dform input:not([type=checkbox]):not([type=color]):not([type=
 .wkat select { flex: 1; height: 26px; }
 .wkart .wkfig.right, .wkart .wkfig.left { width: min(300px, 38%); }
 .wkart h2.wkh + .wkfig, .wkart h3.wkh + .wkfig { margin-top: 4px; }
-.wksec { display: flow-root; }
+.wksec { display: block; }
+.wkart h2.wkh { overflow: hidden; }
+.wkart #wk-gallery, .wkart .wkdrop.gal, .wkcredit { clear: both; }
 .wkart .wkfig { max-width: 100%; box-sizing: border-box; position: relative; }
 .wkart .wkfig.center { width: fit-content; }
 .wkedr-h small { color: #7a9a9e; letter-spacing: 0; margin-left: 8px; font-size: 11px; }

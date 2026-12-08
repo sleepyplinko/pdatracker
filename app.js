@@ -1409,15 +1409,23 @@
   }
   function wkPlace(blocks, placed, gall, live) {
     let alt = 0; const sides = new Map(placed.map(x => [x, /^(left|right|center)$/.test(x.side || "") ? x.side : alt++ % 2 ? "left" : "right"]));
-    const fig = l => l.map(x => wkPlacedFig(x, gall.indexOf(x), live, sides.get(x))).join("");
     const drop = (a, n) => live ? `<div class="wkdrop" data-at="${a}" data-n="${n}"></div>` : "";
-    const secs = []; let cur = [], anchor = null, k = 0;
-    const end = () => { if (anchor) cur.push(fig(placed.filter(x => x.at === anchor && (+x.n || 0) > k))); };
+    const groups = []; let g = { h2: true, head: "", anchor: null, items: [] };
     blocks.forEach(b => { const h = /^<h([23]) class="wkh" id="([^"]+)"/.exec(b);
-      if (h) { end(); if (h[1] === "2" && cur.length) { secs.push(cur); cur = []; } anchor = h[2]; k = 0; cur.push(b, drop(anchor, 0), fig(placed.filter(x => x.at === anchor && !(+x.n)))); return; }
-      cur.push(b); if (anchor) { k++; cur.push(drop(anchor, k), fig(placed.filter(x => x.at === anchor && +x.n === k))); } });
-    end(); if (cur.length) secs.push(cur);
-    return secs.map(c => `<div class="wksec">${c.join("")}</div>`).join("");
+      if (h) { groups.push(g); g = { h2: h[1] === "2", head: b, anchor: h[2], items: [] }; } else g.items.push(b); });
+    groups.push(g);
+    const secs = []; let cur = [];
+    groups.forEach(gr => {
+      if (gr.h2 && cur.length) { secs.push(cur); cur = []; }
+      const n = gr.items.length, at = new Map();
+      if (gr.anchor) placed.filter(x => x.at === gr.anchor).forEach(x => { let p = Math.max(0, Math.min(n, +x.n || 0)); if (p === n && n && sides.get(x) !== "center") p = n - 1; (at.get(p) || at.set(p, []).get(p)).push(x); });
+      const figs = p => (at.get(p) || []).map(x => wkPlacedFig(x, gall.indexOf(x), live, sides.get(x))).join("");
+      cur.push(gr.head);
+      if (gr.anchor) cur.push(drop(gr.anchor, 0), figs(0));
+      gr.items.forEach((b, i) => { cur.push(b); if (gr.anchor) cur.push(drop(gr.anchor, i + 1), figs(i + 1)); });
+    });
+    if (cur.length) secs.push(cur);
+    return secs.map(c => `<div class="wksec">${c.join("")}</div>`).filter(x => x !== '<div class="wksec"></div>').join("");
   }
   function wikiArticleHTML(e, w, live) {
     const got = isFound(e.id), l = label(e), g = PDA_DATA.documents[e.groupIndex];
