@@ -4022,7 +4022,7 @@ const BEST_FIRST = 30;
   const effView = { kind: "all", q: "", open: "", edit: null, closed: new Set(), shut: new Set() };
   const effNum = v => v == null || v === "" || !isFinite(+v) ? "" : String(Math.round(+v * 1000) / 1000);
   const EFF_KIND = { debuff: "BAD", buff: "GOOD", cure: "CURES" };
-  const EFF_ICONS = new Set(["Bleed", "Burn", "Poison", "Fracture", "Weakness", "Enervated", "Stun", "PassiveHealing", "IronSkin", "Superskin", "Overcharge", "Invigorated", "Energized", "Motivated", "Bandaid", "Splint", "FocusVitamin", "Violas", "Fragile"]);
+  const EFF_ICONS = new Set(["Bleed", "Burn", "Poison", "Fracture", "Weakness", "Enervated", "Stun", "PassiveHealing", "IronSkin", "Superskin", "Overcharge", "Invigorated", "Energized", "Motivated", "Bandaid", "Splint", "FocusVitamin", "Violas", "Fragile", "AmethystAmulet", "LapisAmulet", "EmeraldAmulet"]);
   function effEntry(name) { const k = String(name || "").toLowerCase().replace(/\s*\(.*$/, "").replace(/[^a-z0-9]/g, ""); const m = e => !e.unknown && e.name.toLowerCase().replace(/[^a-z0-9]/g, "") === k; return k ? entries.find(m) || people.find(m) || null : null; }
   const effLink = n => { const ent = effEntry(n); return ent ? `<button class="linkish" data-effopen="${esc(ent.id)}">${esc(n)}</button>` : esc(n); };
   function effOv(key) { const o = overrides[EFF_PRE + key]; if (!o || typeof o.desc !== "string" || !o.desc) return null; try { const j = JSON.parse(o.desc); return j && typeof j === "object" ? j : null; } catch { return null; } }

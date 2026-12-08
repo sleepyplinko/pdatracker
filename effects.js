@@ -1192,6 +1192,100 @@ const PDA_EFFECTS = [
   ]
  },
  {
+  "key": "AmethystAmulet",
+  "title": "Amethyst Amulet",
+  "kind": "buff",
+  "color": "#9b5de5",
+  "desc": "Sleight of hands: faster mag loading, healing, equipping and reloading.",
+  "does": [
+   "Loading and unloading mags, healing and equipping: ×0.6 time",
+   "Reloading: ×0.4 time (60% faster)"
+  ],
+  "removedBy": [],
+  "immune": [],
+  "sources": [
+   {
+    "name": "Amethyst Amulet",
+    "kind": "gear",
+    "note": "while worn"
+   }
+  ],
+  "amountLabel": "",
+  "notes": [
+   "You can only wear one amulet at a time."
+  ],
+  "givers": [
+   {
+    "name": "Amethyst Amulet",
+    "kind": "gear",
+    "note": "while worn"
+   }
+  ]
+ },
+ {
+  "key": "LapisAmulet",
+  "title": "Lapis Amulet",
+  "kind": "buff",
+  "color": "#3a6fe0",
+  "desc": "Faster reaction: quicker aiming and equipping.",
+  "does": [
+   "Aiming and equipping: ×0.75 time"
+  ],
+  "removedBy": [],
+  "immune": [],
+  "sources": [
+   {
+    "name": "Lapis Amulet",
+    "kind": "gear",
+    "note": "while worn"
+   }
+  ],
+  "amountLabel": "",
+  "notes": [
+   "You can only wear one amulet at a time."
+  ],
+  "givers": [
+   {
+    "name": "Lapis Amulet",
+    "kind": "gear",
+    "note": "while worn"
+   }
+  ]
+ },
+ {
+  "key": "EmeraldAmulet",
+  "title": "Emerald Amulet",
+  "kind": "buff",
+  "color": "#2ecc71",
+  "desc": "Bleed immunity and slow healing after a hit.",
+  "does": [
+   "Immune to Bleed",
+   "Putting it on cuts any current Bleed to 25% of its time left",
+   "Heals +1 HP per second, starting 1 second after a hit, until you're full",
+   "Taking damage stops the healing; it starts again after another second"
+  ],
+  "removedBy": [],
+  "immune": [],
+  "sources": [
+   {
+    "name": "Emerald Amulet",
+    "kind": "gear",
+    "note": "while worn"
+   }
+  ],
+  "amountLabel": "",
+  "notes": [
+   "You can only wear one amulet at a time."
+  ],
+  "givers": [
+   {
+    "name": "Emerald Amulet",
+    "kind": "gear",
+    "note": "while worn"
+   }
+  ]
+ },
+ {
   "key": "Bandaid",
   "title": "Bandaid",
   "kind": "cure",
