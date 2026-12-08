@@ -291,6 +291,21 @@
   },
   "updated": 1795118282
  },
+ "d|@wiki|d|locations|mill": {
+  "comment": "Hellooo",
+  "desc": "{\"info\":\"\",\"imgs\":[],\"pda\":\"\",\"gallery\":[]}",
+  "updated": 1796720292
+ },
+ "d|locations|maintenance park": {
+  "desc": "The Maintenance Park powered a few of the necessary supplies for the citizens. Surrounded by a fence and with multiple buildings dedicated to several different aspects, as far as to someone living there, despite the conditions. Guarded and handled by professionals, everyone is happy with how it's going. All before the rebellion, of course. Now, ransacked by rogue thieves, everything is gone, a shadow of its former glory. No one knows what could be inside the Maintenance Block, considering its renovations were done during the rebellion. I can't get inside to check either, so it's all theories. Spying around, I spot a few rogue citizens here. Careful around the corners, you never know what could hit. The brick house has the younger brother of a popular rock band player. He's a golfer. Looking through the window with binoculars, I saw him hold a Golf Club. Might be using it as a weapon. Interesting!",
+  "stats": {
+   "_PICFRAME": "59.38 0 1"
+  },
+  "imgs": [
+   "https://pda-tracker.gabewantsthewant.workers.dev/img/0bc01f04695f07e0.webp"
+  ],
+  "updated": 1796719926
+ },
  "d|locations|mill": {
   "desc": "A dilapidated, broken down mill. Unsure what purpose it was supposed to serve before the rebellion or after. Now it's ransacked by some rather rude people who shoot anyone on sight approaching their precious... mess of a house. It's surrounded by trees so I guess it's not too hard to sneak by, get close. I took a peek once and saw a Ruger there, pretty good gun they have... would be a shame if someone stole it. Not me though, I don't steal. Though the place feels sketchy, unsafe, if I WERE gonna steal, I would be careful with my step. People have all sorts of devices nowadays...",
   "stats": {
