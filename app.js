@@ -3022,12 +3022,15 @@ const BEST_FIRST = 30;
       const [st, r] = await api("GET", "/api/overrides");
       if (st !== 200) return;
       if (JSON.stringify(r) === JSON.stringify(overrides)) return;
+      const effWas = effectsVisible();
       overrides = r; save("pda-overrides-v1", r);
       if (addedSig(r) !== ADDED_SIG) {
         if (!touched || adm.reloadAfter) { location.reload(); return true; }
         toast("New entries were added to the site. Reload the page to see them.");
       }
-      applyOverrides(r); keepScroll(render);
+      applyOverrides(r);
+      if (effWas !== effectsVisible()) { if (!effectsVisible() && ui.tab === "effects") ui.tab = "tools"; renderTabs(); if (tourOpen()) requestAnimationFrame(() => tourPlace(TOUR[tourAt] && TOUR[tourAt].el ? (() => { try { return TOUR[tourAt].el(); } catch { return null; } })() : null)); }
+      keepScroll(render);
     } catch {}
   }
   let touched = false;
