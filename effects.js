@@ -282,9 +282,12 @@ const PDA_EFFECTS = [
   "title": "Fracture",
   "kind": "debuff",
   "color": "#ff4102",
-  "desc": "Reduced aim time and all inventory related managing speed.",
+  "desc": "Every hand action takes ×1.5 as long (50% slower).",
   "does": [
-   "Hits that can fracture build it up; at 100 you fracture and the build-up resets"
+   "Aim time, equipping, loading and unloading mags, reloading (and unjamming), healing and every other progress bar: ×1.5 time",
+   "On semi-auto guns the gap between shots goes through aim time too, so follow-up shots are slower",
+   "Hits build up hidden Fracture Points; at 100 you're fractured and the points reset to 0",
+   "Doesn't stack; getting fractured again resets its timer"
   ],
   "removedBy": [
    "Recovery",
@@ -292,14 +295,86 @@ const PDA_EFFECTS = [
    "Fracture immunity"
   ],
   "immune": [
-   "MCVE SENTINEL RIG"
+   "Recovery",
+   "Splint."
   ],
   "sources": [],
   "amountLabel": "",
   "notes": [
-   "Comes from hits that can fracture."
+   "Time multipliers multiply together. Under ×1 is faster, over ×1 is slower.",
+   "Amethyst Amulet: loading/unloading mags, healing and equipping ×0.6, reloading ×0.4. Lapis Amulet: aiming and equipping ×0.75. Both: equipping ×0.45.",
+   "Other speed-ups that stack: Recovery healing ×0.25, UNSC buff every hand action ×0.2, chest rig reloading ×0.5, convenience bag equipping ×0.5.",
+   "How long it lasts and how many Fracture Points a hit adds is decided by the server, so it isn't known."
   ],
-  "givers": []
+  "givers": [],
+  "table": {
+   "title": "WITH AND WITHOUT AMULETS",
+   "head": [
+    "ACTION",
+    "NORMAL",
+    "FRACTURED",
+    "+ FOCUS",
+    "+ AMETHYST",
+    "+ LAPIS",
+    "+ BOTH AMULETS"
+   ],
+   "rows": [
+    [
+     "Aim time",
+     "×1",
+     "×1.5",
+     "×0.9",
+     "×1.5",
+     "×1.125",
+     "×1.125"
+    ],
+    [
+     "Equipping",
+     "×1",
+     "×1.5",
+     "×0.9",
+     "×0.9",
+     "×1.125",
+     "×0.675"
+    ],
+    [
+     "Loading / unloading mags",
+     "×1",
+     "×1.5",
+     "×0.9",
+     "×0.9",
+     "×1.5",
+     "×0.9"
+    ],
+    [
+     "Reloading (and unjamming)",
+     "×1",
+     "×1.5",
+     "×0.9",
+     "×0.6",
+     "×1.5",
+     "×0.6"
+    ],
+    [
+     "Healing",
+     "×1",
+     "×1.5",
+     "×1.5",
+     "×0.9",
+     "×1.5",
+     "×0.9"
+    ],
+    [
+     "Other progress bars",
+     "×1",
+     "×1.5",
+     "×1.5",
+     "×1.5",
+     "×1.5",
+     "×1.5"
+    ]
+   ]
+  }
  },
  {
   "key": "Fragile",
@@ -1204,10 +1279,12 @@ const PDA_EFFECTS = [
   "title": "Focus",
   "kind": "cure",
   "color": "#5770ff",
-  "desc": "Reduces fracture duration and boosts aim and reload speed.",
+  "desc": "Gun handling takes ×0.6 as long (40% faster) and cuts Fracture.",
   "does": [
-   "Fracture build-up resets to 0",
-   "Active Fracture drops to 25% of its length"
+   "Aiming, equipping, loading, unloading and reloading: ×0.6 time",
+   "Doesn't speed up healing or other progress bars",
+   "When it starts, Fracture Points reset to 0 and an active Fracture drops to 25% of its time left",
+   "With Fracture, gun actions come out at 1.5 × 0.6 = ×0.9, slightly faster than normal"
   ],
   "removedBy": [],
   "immune": [],
@@ -1255,6 +1332,7 @@ const PDA_EFFECTS = [
   "color": "#fb83ff",
   "desc": "All medical items use speed will be greatly boosted. Heavily reduces the duration of fracture, bleed, poison, weakness and fragile.",
   "does": [
+   "Healing takes ×0.25 as long",
    "Fracture build-up resets to 0",
    "Active Fracture, Bleed, Poison, Weakness and Fragile drop to 5% of their length"
   ],

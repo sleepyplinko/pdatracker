@@ -3875,6 +3875,9 @@ const BEST_FIRST = 30;
           ${src.length ? `<details class="effmore" data-effshut="${esc(e.key)}|src"${shut("src") ? "" : " open"}><summary>WHAT CAUSES IT <small>${src.length}</small></summary>
             <div class="dtable"><table class="efftab"><thead><tr><th>FROM</th><th></th>${cols.amt ? `<th>${esc(e.amountLabel)}</th>` : ""}${cols.tick ? "<th>EVERY</th><th>PER SEC</th>" : ""}${cols.len ? "<th>LASTS</th>" : ""}</tr></thead><tbody>${src.map((s, i) => srcRow(e, s, i, cols)).join("")}</tbody></table></div>
           </details>` : ""}
+          ${e.table && (e.table.rows || []).length ? `<details class="effmore" data-effshut="${esc(e.key)}|tb"${shut("tb") ? "" : " open"}><summary>${esc(e.table.title || "TABLE")}</summary>
+            <div class="dtable"><table class="efftab bltab"><thead><tr>${(e.table.head || []).map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${e.table.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+          </details>` : ""}
           ${e.bleedLevels && (e.bleedLevels.length || bl.length) ? `<details class="effmore" data-effshut="${esc(e.key)}|bl"${shut("bl") ? "" : " open"}><summary>BLEED LEVEL ON BULLETS <small>${bl.reduce((t, [, l]) => t + l.length, 0)}</small></summary>
             ${e.bleedLevels.map(n => `<p>${esc(n)}</p>`).join("")}
             ${bl.length ? `<div class="dtable"><table class="efftab bltab"><thead><tr><th>LEVEL</th><th>ROUNDS</th></tr></thead><tbody>${bl.map(([lv, l]) => `<tr><td>${lv ? "LVL " + esc(lv) : ""}</td><td>${l.map(esc).join(", ")}</td></tr>`).join("")}</tbody></table></div>` : ""}
