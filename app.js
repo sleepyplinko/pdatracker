@@ -1316,13 +1316,16 @@
   const LOCCFG = "d|@locs|cfg";
   function locCfg() { const j = parseJSON((overrides[LOCCFG] || {}).desc || "") || {}; const ids = l => (Array.isArray(l) ? l : []).filter(x => typeof x === "string");
     return { cats: Array.isArray(j.cats) ? j.cats.filter(c => c && typeof c.name === "string").map(c => ({ name: c.name.slice(0, 40), ids: ids(c.ids) })) : null, hidden: ids(j.hidden) }; }
+  const LOC_CATS = ["Freiden", "Street Solus", "Outside Freiden", "Swamp", "Sacred Place"];
   function locLayout() {
     const cfg = locCfg(), all = new Map([...pdaLocs(), ...locMap.values()].map(e => [e.id, e])), hid = new Set(cfg.hidden), used = new Set();
     const az = l => l.sort((a, b) => collator.compare(label(a), label(b))), vis = e => e && !hid.has(e.id);
     let cats;
+    const catOf = e => String((WIKI_BASE[e.baseKey != null ? e.baseKey : e.name] || {}).cat || ""), U = "UNSORTED";
     if (cfg.cats) { cats = cfg.cats.map(c => ({ name: c.name, items: c.ids.map(id => all.get(id)).filter(e => vis(e) && !used.has(e.id) && used.add(e.id)) }));
-      const rest = az([...all.values()].filter(e => vis(e) && !used.has(e.id))); if (rest.length) cats.push({ name: "Other", items: rest }); }
-    else cats = [{ name: "In the PDA", items: az(pdaLocs().filter(vis)) }, { name: "More places", items: az([...locMap.values()].filter(vis)) }];
+      az([...all.values()].filter(e => vis(e) && !used.has(e.id))).forEach(e => { const n = catOf(e), c = cats.find(x => n && x.name.toLowerCase() === n.toLowerCase()) || cats.find(x => x.name === U) || (cats.push({ name: U, items: [] }), cats[cats.length - 1]); c.items.push(e); }); }
+    else { const m = new Map(LOC_CATS.map(n => [n, []])); az([...all.values()].filter(vis)).forEach(e => { const n = catOf(e) || U; (m.get(n) || m.set(n, []).get(n)).push(e); });
+      const u = m.get(U); m.delete(U); if (u) m.set(U, u); cats = [...m].filter(([, l]) => l.length).map(([name, items]) => ({ name, items })); }
     return { cats, hidden: az([...all.values()].filter(e => hid.has(e.id))) };
   }
   const allLocs = () => locLayout().cats.flatMap(c => c.items);
@@ -1736,9 +1739,9 @@
     if ((b = t.closest("[data-lcmv]"))) { const [i, d] = b.dataset.lcmv.split("|").map(Number); if (mv(A.cats, i, d)) go(); return; }
     if ((b = t.closest("[data-lcup]"))) { const [c, i, d] = b.dataset.lcup.split("|").map(Number); if (mv(A.cats[c].ids, i, d)) go(); return; }
     if ((b = t.closest("[data-lcaz]"))) { const all = new Map([...pdaLocs(), ...locMap.values()].map(e => [e.id, e])); A.cats[+b.dataset.lcaz].ids.sort((x, y) => collator.compare(all.get(x) ? label(all.get(x)) : x, all.get(y) ? label(all.get(y)) : y)); go(); return; }
-    if ((b = t.closest("[data-lcdel]"))) { const [c] = A.cats.splice(+b.dataset.lcdel, 1); if (c.ids.length) { let o = A.cats.find(x => x.name === "Other"); if (!o) A.cats.push(o = { name: "Other", ids: [] }); o.ids.push(...c.ids); } go(); return; }
+    if ((b = t.closest("[data-lcdel]"))) { const [c] = A.cats.splice(+b.dataset.lcdel, 1); if (c.ids.length) { let o = A.cats.find(x => x.name === "UNSORTED"); if (!o) A.cats.push(o = { name: "UNSORTED", ids: [] }); o.ids.push(...c.ids); } go(); return; }
     if ((b = t.closest("[data-lcrm]"))) { const [c, i] = b.dataset.lcrm.split("|").map(Number); A.hidden.push(...A.cats[c].ids.splice(i, 1)); play("unmarked"); keepScroll(render); return; }
-    if ((b = t.closest("[data-lcback]"))) { const [id] = A.hidden.splice(+b.dataset.lcback, 1); (A.cats[A.cats.length - 1] || (A.cats[0] = { name: "Other", ids: [] })).ids.push(id); go(); return; }
+    if ((b = t.closest("[data-lcback]"))) { const [id] = A.hidden.splice(+b.dataset.lcback, 1); (A.cats[A.cats.length - 1] || (A.cats[0] = { name: "UNSORTED", ids: [] })).ids.push(id); go(); return; }
     if (t.closest("[data-lcadd]")) { A.cats.push({ name: "New category", ids: [] }); go(); const l = screen.querySelectorAll("[data-lcname]"); if (l.length) l[l.length - 1].select(); return; }
     if (t.closest("[data-lccancel]")) { locArr = null; play("back"); render(); return; }
     if (t.closest("[data-lcsave]")) { screen.querySelectorAll("[data-lcname]").forEach(x => { A.cats[+x.dataset.lcname].name = x.value.trim(); });
