@@ -302,9 +302,10 @@ const PDA_EFFECTS = [
   "amountLabel": "",
   "notes": [
    "Time multipliers multiply together. Under ×1 is faster, over ×1 is slower.",
-   "Amethyst Amulet: loading/unloading mags, healing and equipping ×0.6, reloading ×0.4. Lapis Amulet: aiming and equipping ×0.75. Both: equipping ×0.45.",
+   "Amethyst Amulet: loading/unloading mags, healing and equipping ×0.6, reloading ×0.4. Lapis Amulet: aiming and equipping ×0.75.",
    "Other speed-ups that stack: Recovery healing ×0.25, UNSC buff every hand action ×0.2, chest rig reloading ×0.5, convenience bag equipping ×0.5.",
-   "How long it lasts and how many Fracture Points a hit adds is decided by the server, so it isn't known."
+   "How long it lasts and how many Fracture Points a hit adds is decided by the server, so it isn't known.",
+   "You can only wear one amulet at a time."
   ],
   "givers": [],
   "table": {
@@ -315,8 +316,7 @@ const PDA_EFFECTS = [
     "FRACTURED",
     "+ FOCUS",
     "+ AMETHYST",
-    "+ LAPIS",
-    "+ BOTH AMULETS"
+    "+ LAPIS"
    ],
    "rows": [
     [
@@ -325,7 +325,6 @@ const PDA_EFFECTS = [
      "×1.5",
      "×0.9",
      "×1.5",
-     "×1.125",
      "×1.125"
     ],
     [
@@ -334,8 +333,7 @@ const PDA_EFFECTS = [
      "×1.5",
      "×0.9",
      "×0.9",
-     "×1.125",
-     "×0.675"
+     "×1.125"
     ],
     [
      "Loading / unloading mags",
@@ -343,8 +341,7 @@ const PDA_EFFECTS = [
      "×1.5",
      "×0.9",
      "×0.9",
-     "×1.5",
-     "×0.9"
+     "×1.5"
     ],
     [
      "Reloading (and unjamming)",
@@ -352,8 +349,7 @@ const PDA_EFFECTS = [
      "×1.5",
      "×0.9",
      "×0.6",
-     "×1.5",
-     "×0.6"
+     "×1.5"
     ],
     [
      "Healing",
@@ -361,13 +357,11 @@ const PDA_EFFECTS = [
      "×1.5",
      "×1.5",
      "×0.9",
-     "×1.5",
-     "×0.9"
+     "×1.5"
     ],
     [
      "Other progress bars",
      "×1",
-     "×1.5",
      "×1.5",
      "×1.5",
      "×1.5",
