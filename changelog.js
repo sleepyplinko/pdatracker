@@ -1,5 +1,7 @@
 const PDA_CHANGELOG = [
   { date: "2026-12-08", items: [
+    "New LOCATIONS tab (scroll the tab bar to see it)",
+    "5 new location pages from the OANC Wiki",
     "Location pages: fixed gap above the gallery",
     "Location pages: easier editor with picture framing and live preview",
     "Mill page copied from the OANC Wiki",

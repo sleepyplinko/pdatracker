@@ -1484,3 +1484,12 @@ body.light .admin .dform input:not([type=checkbox]):not([type=color]):not([type=
 .wkbox-img img.framed { position: static; width: 100%; object-fit: cover; }
 .wkcredit { color: #7a9a9e; font-size: 12px; margin-top: 18px; overflow: hidden; }
 @media (max-width: 900px) { .wkedgrid { grid-template-columns: 1fr; } .wkedr { border-left: 0; padding-left: 0; border-top: 1px solid #1d4a50; } .wkpc { grid-template-columns: 1fr; } }
+.tab[data-tab="locations"] { background: linear-gradient(hsl(186, 70%, 84%), hsl(186, 50%, 66%)); }
+#tabs .tab { flex: 0 0 calc((100% - 30px) / 6); min-width: 150px; }
+.lochead { grid-column: 1 / -1; margin: 14px 2px 4px; padding-bottom: 4px; border-bottom: 1px solid #2c6f75; color: #5fd8e0; font: 700 14px var(--font); letter-spacing: .1em; }
+.lochead small { color: #7a9a9e; letter-spacing: 0; font-weight: 500; margin-left: 6px; }
+.cards.aslist .lochead { margin-top: 10px; }
+.locadd { grid-column: 1 / -1; display: flex; gap: 6px; margin-top: 8px; }
+.locadd input { flex: 1; max-width: 320px; height: 28px; }
+@media (max-width: 700px) { #tabs .tab { min-width: 118px; } }
+.framewrap[hidden] { display: none !important; }

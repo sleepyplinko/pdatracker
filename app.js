@@ -328,6 +328,7 @@
     share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>',
     tools: '<img class="tabimg" src="images/icons/tools.png" alt="" draggable="false">',
     biography:'<img class="tabimg" src="images/icons/biography.png" alt="" draggable="false">',
+    locations:'<svg viewBox="0 0 24 24" fill="#2b2b2b"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7m0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5"/></svg>',
     documents:'<svg viewBox="0 0 24 24" fill="#2b2b2b"><path d="M13 9h5.5L13 3.5zM6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4c0-1.11.89-2 2-2m9 16v-2H6v2zm3-4v-2H6v2z"/></svg>',
     docTile: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 9h5.5L13 3.5zM6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4c0-1.11.89-2 2-2m9 16v-2H6v2zm3-4v-2H6v2z"/></svg>',
     lock:    '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7a5 5 0 0 1 10 0v3h1.5v12h-13V10zm2.5 0h5V7a2.5 2.5 0 0 0-5 0z"/><circle cx="12" cy="15.5" r="1.6" fill="#000"/><rect x="11.3" y="16" width="1.4" height="3" fill="#000"/></svg>',
@@ -486,14 +487,17 @@
   document.addEventListener("click", e => { if (e.target.closest("#installBtn, [data-install]")) doInstall(); });
 
   const TABS = ["profile", "cloud", "manual", "settings", "tools", "biography", "documents", "missing", "loadout", "damage", "community", "admin"];
-  const TAB_LABEL = { effects: "EFFECTS", map: "MAP", missing: "CHECKLIST", community: "SUBMIT", damage: "CALCULATOR", admin: "ADMIN" };
+  const TAB_LABEL = { locations: "LOCATIONS", effects: "EFFECTS", map: "MAP", missing: "CHECKLIST", community: "SUBMIT", damage: "CALCULATOR", admin: "ADMIN" };
 
-  const TOP_TABS = ["tools", "biography", "documents", ...CUSTOM_TABS.map(t => "x:" + t.key), "missing", "damage"];
+  PDA_DATA.documents.forEach(g => { if (g.kind === "location" && !g.tab) g.tab = "@loc"; });
+  const TOP_TABS = ["tools", "biography", "documents", ...CUSTOM_TABS.map(t => "x:" + t.key), "missing", "damage", "locations"];
   const tabOf = key => CUSTOM_TABS.find(t => t.key === key);
   CUSTOM_TABS.forEach(t => { TAB_LABEL["x:" + t.key] = t.name.toUpperCase(); });
   if (/^x:/.test(ui.tab) && !tabOf(ui.tab.slice(2))) ui.tab = "documents";
   if (ui.tab === "loadout") ui.tab = "damage";
-  const docTab = () => ui.tab === "documents" ? "" : /^x:/.test(ui.tab) ? ui.tab.slice(2) : null;
+  const docTab = () => ui.tab === "documents" ? "" : ui.tab === "locations" ? "@loc" : /^x:/.test(ui.tab) ? ui.tab.slice(2) : null;
+  const docTabName = g => g.tab === "@loc" ? "locations" : g.tab ? "x:" + g.tab : "documents";
+  const entryTab = e => e.section === "docs" ? docTabName(PDA_DATA.documents[e.groupIndex]) : { tools: "tools", bio: "biography" }[e.section];
   const docGroups = tab => PDA_DATA.documents.map((g, i) => [g, i]).filter(([g]) => (g.tab || "") === tab);
   let BOTTOM_TABS = ["profile", "cloud", "manual", "settings", "community"];
   const tabBtn = t => `<button class="tab" role="tab" data-tab="${esc(t)}" aria-selected="${!query && ui.tab === t}"${/^x:/.test(t) ? ` style="--tabc:${tabOf(t.slice(2)).color}"` : ""}>${I[t] || I.documents}<span>${esc(TAB_LABEL[t] || t.toUpperCase())}</span></button>`;
@@ -616,7 +620,7 @@
   function syncURL() {
     if (viewOnly || /^#(get|v|u|dmg)=/.test(location.hash)) return;
     const e = detail && detail.type !== "compare" && byId.get(detail.id);
-    const want = e ? entryURL(e.id) : ROOT;
+    const want = e && !e.nopda ? entryURL(e.id) : ROOT;
     if (location.href !== want) try { history.replaceState(null, "", want); } catch {}
   }
   function renderAndRestore() {
@@ -722,6 +726,7 @@
   });
 
   function renderInner() {
+    syncLocs();
     screen.classList.toggle("show-locked-names", !!settings.lockedNames);
     screen.classList.toggle("compact", !!ui.compact);
     document.body.classList.toggle("crt", !!settings.crt);
@@ -740,7 +745,7 @@
     if (query) return renderSearch();
     if (sinceView) return renderSince();
     (({ profile: renderProfile, cloud: renderCloud, manual: renderManual, settings: renderSettings,
-       tools: renderTools, biography: renderBio, documents: () => renderDocs(""), missing: renderMissing, damage: renderDamage, effects: renderEffects, community: renderCommunity, admin: renderAdmin })[ui.tab] || (() => renderDocs(ui.tab.slice(2))))();
+       tools: renderTools, biography: renderBio, documents: () => renderDocs(""), locations: renderLocations, missing: renderMissing, damage: renderDamage, effects: renderEffects, community: renderCommunity, admin: renderAdmin })[ui.tab] || (() => renderDocs(ui.tab.slice(2))))();
   }
 
   function badges(e) {
@@ -1274,11 +1279,11 @@
   const parseJSON = s => { try { const j = JSON.parse(s); return j && typeof j === "object" ? j : null; } catch { return null; } };
   const WIKI_BASE = typeof PDA_WIKI_BASE === "object" ? PDA_WIKI_BASE : {};
   function wikiOf(e) {
-    const o = overrides[WIKI_PRE + e.id], base = WIKI_BASE[e.name];
+    const o = overrides[WIKI_PRE + e.id], base = WIKI_BASE[e.baseKey != null ? e.baseKey : e.name];
     if (!o && !base) return null;
     const j = o ? parseJSON(o.desc || "") || {} : base, pics = l => (l || []).filter(x => x && okSrc(x.src)).map(x => ({ src: x.src, cap: String(x.cap || ""), frame: String(x.frame || "") }));
     const imgs = pics(j.imgs); if (okSrc(j.pda) && !imgs.some(x => x.src === j.pda)) imgs.unshift({ src: j.pda, cap: "", frame: "" });
-    return { info: String(j.info || ""), imgs, pda: "", gallery: pics(j.gallery), credit: j.creditText != null ? String(j.creditText) : /^https:\/\/[\w.-]+\.fandom\.com\//.test(j.credit || "") ? `Text and pictures from the [Once A Normal City Wiki](${j.credit}).` : "", text: String(o ? o.comment || "" : base.text || ""), base: !o };
+    return { info: String(j.info || ""), imgs, pda: "", gallery: pics(j.gallery), credit: j.creditText != null ? String(j.creditText) : /^https:\/\/[\w.-]+\.fandom\.com\//.test(j.credit || "") ? `Text and pictures from the [Once A Normal City Wiki](${j.credit}).` : "", text: String(o ? o.comment || "" : base.text || ""), name: String(j.name || ""), base: !o };
   }
   function guideOf(e) {
     for (const id of [e.id, e.card && e.card.entry && e.card.entry.id]) {
@@ -1287,7 +1292,18 @@
     }
     return null;
   }
-  const wkFind = n => { const k = String(n).toLowerCase().replace(/[^a-z0-9]/g, ""); const m = x => !x.unknown && x.name.toLowerCase().replace(/[^a-z0-9]/g, "") === k; return entries.find(m) || people.find(m) || null; };
+  const LOC_PRE = "loc|", locMap = new Map(), locTemp = new Map(), locKey = n => String(n).toLowerCase().replace(/[^a-z0-9]/g, "");
+  const pdaLocs = () => docGroups("@loc").flatMap(([g]) => g.items.filter(x => !x.unknown && x.kind === "location"));
+  function syncLocs() {
+    const gi = Math.max(0, PDA_DATA.documents.findIndex(g => g.tab === "@loc")), taken = new Set(pdaLocs().map(x => locKey(x.name))), want = new Map();
+    Object.keys(WIKI_BASE).forEach(n => { if (!taken.has(locKey(n))) want.set(LOC_PRE + slug(n), { name: n, base: n }); });
+    locTemp.forEach((v, id) => want.set(id, { name: v, base: null }));
+    Object.keys(overrides).forEach(k => { if (!k.startsWith(WIKI_PRE + LOC_PRE)) return; const id = k.slice(WIKI_PRE.length), j = parseJSON(overrides[k].desc || "") || {}, w = want.get(id) || { base: null }; want.set(id, { name: String(j.name || w.name || id.slice(LOC_PRE.length)).slice(0, 60), base: w.base }); });
+    locMap.forEach((e, id) => { if (!want.has(id)) { locMap.delete(id); if (byId.get(id) === e) byId.delete(id); } });
+    want.forEach((v, id) => { const e = locMap.get(id) || {}; Object.assign(e, { id, name: v.name, baseKey: v.base, section: "docs", kind: "location", nopda: true, groupIndex: gi, group: (PDA_DATA.documents[gi] || {}).name || "Locations" }); locMap.set(id, e); byId.set(id, e); });
+  }
+  const allLocs = () => pdaLocs().concat([...locMap.values()]).sort((a, b) => collator.compare(label(a), label(b)));
+  const wkFind = n => { const k = String(n).toLowerCase().replace(/[^a-z0-9]/g, ""); const m = x => !x.unknown && x.name.toLowerCase().replace(/[^a-z0-9]/g, "") === k; return entries.find(m) || people.find(m) || [...locMap.values()].find(m) || null; };
   function wkInline(s) {
     let h = esc(s);
     h = h.replace(/\[\[([^\]|]{1,80})(?:\|([^\]]{1,80}))?\]\]/g, (_, n, t) => { const x = wkFind(n.replace(/&#39;/g, "'").replace(/&amp;/g, "&")); return x ? `<button class="linkish wklink" data-wlink="${esc(x.id)}">${t || n}</button>` : `<span class="wkdead" title="No page called that yet">${t || n}</span>`; });
@@ -1359,19 +1375,19 @@
   function wikiArticleHTML(e, w, live) {
     const got = isFound(e.id), l = label(e), g = PDA_DATA.documents[e.groupIndex];
     const body = wkBody(w && w.text);
-    const lead = w && w.text.trim() ? "" : (() => { const look = DOC_LOOK[e.name] || {}; let t = e.desc != null ? e.desc : DOC_DESC[e.name] || ""; const title = look.t || e.name; if (t.startsWith(title + "\n")) t = t.slice(title.length + 1).replace(/^\n+/, "");
+    const lead = w && w.text.trim() ? "" : (() => { const look = DOC_LOOK[e.name] || {}; let t = e.nopda ? "" : e.desc != null ? e.desc : DOC_DESC[e.name] || ""; const title = look.t || e.name; if (t.startsWith(title + "\n")) t = t.slice(title.length + 1).replace(/^\n+/, "");
       return `<p><b>${esc(l)}</b> is a location in Once A Normal City.</p>${t ? `<h2 class="wkh" id="wk-pda-entry">PDA entry</h2><blockquote class="wkpdaquote">${esc(t).replace(/\n/g, "<br>")}</blockquote>${e.desc ? "" : wikiCredit("docs", e.name)}` : ""}${amAdmin() && !live ? '<div class="wktip">No article yet. Press EDIT PAGE to write one.</div>' : ""}`; })();
-    const others = g.items.filter(x => !x.unknown && x.kind === e.kind);
-    const nav = live ? "" : `<div class="wknav"><div class="wknav-h">${esc(g.name.toUpperCase())}</div><div class="wknav-l">${others.map(x => x.id === e.id ? `<b>${esc(x.name)}</b>` : `<button class="linkish${isFound(x.id) ? "" : " wknf"}" data-docnav="${esc(x.id)}"${isFound(x.id) ? "" : ' title="Not found yet"'}>${esc(x.name)}</button>`).join('<span class="wkdot">·</span>')}</div></div>`;
-    const gal = w && w.gallery.length ? `<h2 class="wkh" id="wk-gallery">Gallery</h2><div class="wkgal">${w.gallery.map(x => `<figure><img src="${esc(x.src)}" alt="" loading="lazy" class="wkzoom">${x.cap ? `<figcaption>${wkInline(x.cap)}</figcaption>` : ""}</figure>`).join("")}</div>` : "";
+    const others = allLocs(), nf = x => !x.nopda && !isFound(x.id);
+    const nav = live ? "" : `<div class="wknav"><div class="wknav-h">LOCATIONS</div><div class="wknav-l">${others.map(x => x.id === e.id ? `<b>${esc(label(x))}</b>` : `<button class="linkish${nf(x) ? " wknf" : ""}" data-docnav="${esc(x.id)}"${nf(x) ? ' title="Not found yet"' : ""}>${esc(label(x))}</button>`).join('<span class="wkdot">·</span>')}</div></div>`;
+    const gl = w ? w.gallery.filter(x => okSrc(x.src)) : [], gal = gl.length ? `<h2 class="wkh" id="wk-gallery">Gallery</h2><div class="wkgal">${gl.map(x => `<figure><img src="${esc(x.src)}" alt="" loading="lazy" class="wkzoom">${x.cap ? `<figcaption>${wkInline(x.cap)}</figcaption>` : ""}</figure>`).join("")}</div>` : "";
     const toc = tocHTML(body.toc.concat(gal ? [{ lv: 2, t: "Gallery", id: "wk-gallery" }] : []));
     const cred = w && w.credit.trim() ? `<p class="wkcredit">${wkInline(w.credit.trim())}</p>` : "";
     return `<h1 class="wktitle"${e.ecolor ? ` style="color:${e.ecolor}"` : ""}>${esc(l)}</h1>
-        <aside class="wkbox"><div class="wkbox-t">${esc(l)}</div>${wkImgsHTML(w ? w.imgs : [], l)}${infoRows(w && w.info)}${pdaPanel(e, w, !(w && w.text.trim()))}</aside>
+        <aside class="wkbox"><div class="wkbox-t">${esc(l)}</div>${wkImgsHTML(w ? w.imgs.filter(x => okSrc(x.src)) : [], l)}${infoRows(w && w.info)}${e.nopda ? "" : pdaPanel(e, w, !(w && w.text.trim()))}</aside>
         ${wk.notes && !live ? `<div class="wknotes"><div class="wkbox-h">MY NOTES <small class="dim">only you can see these, saved in this browser</small></div><textarea class="notes" data-note="${esc(e.id)}" placeholder="Where you found it, what it needs...">${esc(notes[e.id] || "")}</textarea></div>` : ""}
         <div class="wkart">${lead}${toc}${body.html}${gal}${cred}</div>
         <div class="wkclear"></div>${nav}
-        ${live ? "" : `<div class="wkcats">Categories: <span>${esc(g.name)}</span>${got ? " · <span>Found</span>" : ""}</div>`}`;
+        ${live ? "" : `<div class="wkcats">Categories: <span>Locations</span>${e.nopda ? " · <span>Not in the PDA</span>" : got ? " · <span>Found</span>" : ""}</div>`}`;
   }
   function renderWiki(e) {
     if (wk.for !== e.id) { wk.for = e.id; wk.pda = false; wk.edit = null; wk.prev = false; wk.notes = false; wk.img = 0; }
@@ -1380,8 +1396,8 @@
     const got = isFound(e.id), l = label(e), g = PDA_DATA.documents[e.groupIndex];
     const hasNotes = !!(notes[e.id] || "").trim();
     screen.innerHTML = `<div class="wk${wk.edit ? " preview" : ""}">
-      <div class="wkbar"><span class="wkcrumb"><button class="linkish" data-wkret="1">${esc(g.name.toUpperCase())}</button> › ${esc(l)}</span>
-        <span class="hright">${wk.edit ? '<span class="chip" style="color:#ffcf4a">PREVIEW</span><button class="hbtn on" data-wkprev="0">BACK TO EDITING</button>' : `${flowBtns(e)}${amAdmin() && !viewOnly ? '<button class="hbtn" data-wkedit="1">EDIT PAGE</button>' : ""}<button class="hbtn${wk.notes ? " on" : ""}" data-wknotes="1">MY NOTES${hasNotes ? " •" : ""}</button>${moreMenu(linkBtn(e.id) + suggestBtn(e.id))}${favBtn(e.id)}<button class="wkstar${got ? " on" : ""}" data-star="${esc(e.id)}" aria-pressed="${got}" title="${got ? "Found: click to unmark" : "Click to mark as found"}">${I.star(got)}</button><button class="return" id="ret">RETURN</button>`}</span></div>
+      <div class="wkbar"><span class="wkcrumb"><button class="linkish" data-wkret="1">LOCATIONS</button> › ${esc(l)}</span>
+        <span class="hright">${wk.edit ? '<span class="chip" style="color:#ffcf4a">PREVIEW</span><button class="hbtn on" data-wkprev="0">BACK TO EDITING</button>' : e.nopda ? `${amAdmin() && !viewOnly ? '<button class="hbtn" data-wkedit="1">EDIT PAGE</button>' : ""}<button class="hbtn${wk.notes ? " on" : ""}" data-wknotes="1">MY NOTES${hasNotes ? " •" : ""}</button><button class="return" id="ret">RETURN</button>` : `${flowBtns(e)}${amAdmin() && !viewOnly ? '<button class="hbtn" data-wkedit="1">EDIT PAGE</button>' : ""}<button class="hbtn${wk.notes ? " on" : ""}" data-wknotes="1">MY NOTES${hasNotes ? " •" : ""}</button>${moreMenu(linkBtn(e.id) + suggestBtn(e.id))}${favBtn(e.id)}<button class="wkstar${got ? " on" : ""}" data-star="${esc(e.id)}" aria-pressed="${got}" title="${got ? "Found: click to unmark" : "Click to mark as found"}">${I.star(got)}</button><button class="return" id="ret">RETURN</button>`}</span></div>
       <div class="wkscroll"><article class="wkpage">${wikiArticleHTML(e, w)}</article></div></div>`;
   }
   const imgListHTML = (key, list) => `<div class="wkimgs" data-wklist="${key}">${(list.length ? list : [{ src: "", cap: "" }]).map((x, k) => `<div class="wkimgrow"><input data-wkf="${key}.src" value="${esc(x.src)}" placeholder="https:// link, or press UPLOAD" id="wk-${key}-${k}"><button type="button" class="mini-btn" data-upload="#wk-${key}-${k}">UPLOAD</button><input data-wkf="${key}.cap" value="${esc(x.cap || "")}" placeholder="Caption (optional)" maxlength="120"><button type="button" class="mini-btn danger" data-wkrm="${key}|${k}" title="Remove">✕</button>${okSrc(x.src) ? `<img src="${esc(x.src)}" alt="">` : "<span></span>"}</div>`).join("")}</div><button type="button" class="mini-btn" data-wkadd="${key}">+ ANOTHER PICTURE</button>`;
@@ -1413,6 +1429,7 @@
     const list = key => (d[key].length ? d[key] : []).map((x, k) => wkPicCard(key, x, k, d[key].length)).join("");
     screen.innerHTML = `<div class="wk wkediting"><div class="wkbar"><span class="wkcrumb">EDITING: ${esc(l)}</span><span class="hright"><span class="dim wksaved">${d.base ? "Starting from the wiki copy" : ""}</span><button class="hbtn go" data-wksave="1">SAVE</button><button class="hbtn" data-wkcancel="1">CANCEL</button></span></div>
       <div class="wkedgrid"><div class="wkscroll wkedl"><div class="dform wkform">
+        ${e.nopda ? sec(0, "NAME", "", `<input data-wkf="name" value="${esc(d.name || l)}" maxlength="60" style="width:100%">`) : ""}
         ${sec(1, "PICTURES", "top of the page box; the first one also shows on the tile", `<div class="wkpcs" data-wklist="imgs">${list("imgs")}</div><button type="button" class="mini-btn go" data-wkadd="imgs">+ ADD PICTURE</button>`)}
         ${sec(2, "INFO BOX", "short facts under the picture", `<div class="wkirs">${rows || '<p class="dim">Nothing yet.</p>'}</div><div class="btnrow"><button type="button" class="mini-btn go" data-wkiadd="row">+ ROW</button><button type="button" class="mini-btn" data-wkiadd="head">+ GROUP HEADING</button></div>`)}
         ${sec(3, "ARTICLE", "", `${TOOLBAR("wk-text")}<textarea data-wkf="text" id="wk-text" rows="16" maxlength="8000" placeholder="Start with a sentence or two about the place, then sections like ## Layout, ## Enemies, ## Loot, ## Tips.">${esc(d.text)}</textarea>${HELP}`)}
@@ -1509,7 +1526,7 @@
     if ((b = t.closest("[data-wkiadd]")) && wk.edit) { wkRead(); wk.edit.draft.rows.push(b.dataset.wkiadd === "head" ? { h: "" } : { k: "", v: "" }); play("click"); keepScroll(render); const last = [...screen.querySelectorAll("[data-wkir] input")].slice(b.dataset.wkiadd === "head" ? -1 : -2)[0]; if (last) last.focus(); return; }
     if ((b = t.closest("[data-wkirm]")) && wk.edit) { wkRead(); wk.edit.draft.rows.splice(+b.dataset.wkirm, 1); wk.edit.draft.info = infoText(wk.edit.draft.rows); play("unmarked"); keepScroll(render); return; }
     if ((b = t.closest("[data-wkprev]"))) { wkRead(); wk.prev = b.dataset.wkprev === "1"; play("click"); render(); return; }
-    if (t.closest("[data-wkcancel]")) { wk.edit = null; wk.prev = false; play("back"); render(); return; }
+    if (t.closest("[data-wkcancel]")) { wk.edit = null; wk.prev = false; if (locTemp.has(e.id) && !overrides[WIKI_PRE + e.id]) { locTemp.delete(e.id); detail = null; } play("back"); render(); return; }
     if ((b = t.closest("[data-wkadd]"))) { wkRead(); (wk.edit.draft[b.dataset.wkadd] = wk.edit.draft[b.dataset.wkadd] || []).push({ src: "", cap: "", frame: "" }); play("click"); keepScroll(render); return; }
     if ((b = t.closest("[data-wkrm]"))) { wkRead(); const [k, i] = b.dataset.wkrm.split("|"); wk.edit.draft[k].splice(+i, 1); play("unmarked"); keepScroll(render); return; }
     if ((b = t.closest("[data-wkins]"))) { const ta = b.closest(".wkform").querySelector("#" + (b.parentNode.dataset.for || "wk-text")); const [a, c] = b.dataset.wkins.split("^"); insertAt(ta, a, c || ""); return; }
@@ -1524,12 +1541,13 @@
       const clean = l => (l || []).filter(x => okSrc(x.src)).map(x => Object.assign({ src: x.src }, x.cap ? { cap: x.cap.slice(0, 120) } : {}, parseFrame(x.frame) ? { frame: x.frame } : {}));
       const bad = [...(d.imgs || []), ...(d.gallery || [])].filter(x => x.src && !okSrc(x.src)).length + (d.pda && !okSrc(d.pda) ? 1 : 0);
       if (bad) { toast("A picture link doesn't look right. It needs to start with https://"); play("warn"); return; }
-      const json = JSON.stringify(Object.assign({ info: d.info || "", imgs: clean(d.imgs), gallery: clean(d.gallery) }, { creditText: String(d.credit || "").trim().slice(0, 300) }));
+      if (e.nopda && !String(d.name || "").trim()) { toast("Give the place a name."); play("warn"); return; }
+      const json = JSON.stringify(Object.assign(e.nopda ? { name: String(d.name).trim().slice(0, 60) } : {}, { info: d.info || "", imgs: clean(d.imgs), gallery: clean(d.gallery) }, { creditText: String(d.credit || "").trim().slice(0, 300) }));
       if (json.length > 7900) { toast("The infobox and picture lists are too long to save. Trim some."); play("warn"); return; }
       if ((d.text || "").length > 8000) { toast("The article is over 8000 characters. Trim it a little."); play("warn"); return; }
-      if (await wkPut(WIKI_PRE + e.id, { desc: json, comment: d.text || "" }, "Page saved.")) { wk.edit = null; wk.prev = false; render(); } return; }
+      if (await wkPut(WIKI_PRE + e.id, { desc: json, comment: d.text || "" }, "Page saved.")) { locTemp.delete(e.id); wk.edit = null; wk.prev = false; render(); } return; }
     if ((b = t.closest("[data-wkreset]"))) { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "SURE? THIS DELETES THE PAGE"; play("warn"); return; }
-      if (await wkDel(WIKI_PRE + e.id, "Page deleted.")) { wk.edit = null; render(); } return; }
+      if (await wkDel(WIKI_PRE + e.id, "Page deleted.")) { wk.edit = null; if (e.nopda && !e.baseKey) detail = null; render(); } return; }
     // character guide
     if (t.closest("[data-gdfull]")) { wk.full = e.id; wk.gedit = null; wk.prev = false; play("open"); render(); return; }
     if (t.closest("[data-gdedit]") && amAdmin()) { startGuideEdit(e); play("click"); render(); return; }
@@ -1573,6 +1591,25 @@
     return `<button class="doc ${e.kind}${ecls(e)}" data-open-doc="${esc(e.id)}" data-entry="${esc(e.id)}"${dc ? ` style="--dc:${dc};--dbg:${mixHex(dc, 0.06)}"` : ""} title="${esc(l)}">
       <span class="pic">${(() => { const w = e.kind === "location" && wikiOf(e); return w && w.imgs.length ? `<img class="wkpic" src="${esc(w.imgs[0].src)}" alt="" loading="lazy"${parseFrame(w.imgs[0].frame) ? ` style="object-position:${parseFrame(w.imgs[0].frame).x}% ${parseFrame(w.imgs[0].frame).y}%"` : ""}>` : icon; })()}</span>${hstar(e.id, l)}${badges(e)}<span class="nm" style="${fit(l, 26)}">${esc(l)}</span></button>`;
   }
+  function locTile(e) {
+    const l = label(e), w = wikiOf(e), im = w && w.imgs[0], fr = im && parseFrame(im.frame);
+    return `<button class="doc location nopda" data-open-doc="${esc(e.id)}" title="${esc(l)}"><span class="pic">${im ? `<img class="wkpic" src="${esc(im.src)}" alt="" loading="lazy"${fr ? ` style="object-position:${fr.x}% ${fr.y}%"` : ""}>` : I.wifi}</span><span class="nm" style="${fit(l, 26)}">${esc(l)}</span></button>`;
+  }
+  function renderLocations() {
+    renderDocs("@loc");
+    const box = screen.querySelector(".cards") || screen, more = [...locMap.values()].sort((a, b) => collator.compare(label(a), label(b)));
+    box.insertAdjacentHTML("beforeend", `<div class="lochead">MORE PLACES <small>not in the PDA</small></div>${more.map(locTile).join("")}${amAdmin() && !viewOnly ? `<form class="locadd" data-locadd="1"><input name="n" maxlength="60" placeholder="Name of a new place" required><button class="mini-btn go">+ NEW PAGE</button></form>` : ""}`);
+  }
+  screen.addEventListener("submit", ev => {
+    const f = ev.target.closest && ev.target.closest("[data-locadd]"); if (!f) return; ev.preventDefault();
+    const n = f.n.value.trim(); if (!n || !amAdmin()) return;
+    const hit = allLocs().find(x => locKey(label(x)) === locKey(n));
+    if (hit) { play("open"); detail = { type: "doc", id: hit.id }; render(); return; }
+    const id = LOC_PRE + slug(n); locTemp.set(id, n); syncLocs();
+    detail = { type: "doc", id }; wk.for = id; wk.pda = false; wk.prev = false; wk.notes = false; wk.img = 0;
+    wk.edit = { draft: { name: n, info: "", imgs: [{ src: "", cap: "", frame: "" }], gallery: [], text: "", credit: "" } };
+    play("open"); render();
+  });
   function renderDocs(tab) {
     const list = docGroups(tab);
     if (!list.length) { screen.innerHTML = `<div class="empty-cat"><b>EMPTY</b>No categories here yet.${amAdmin() ? " Add one in ADMIN → CATEGORIES." : ""}</div>`; return; }
@@ -1596,7 +1633,7 @@
     if (e.section === "tools") return `TOOLS › ${e.group} › TIER ${e.tier}`;
     if (e.section === "bio") return `BIOGRAPHY › ${e.group}${e.card && e.card.kind === "group" ? " › " + e.card.name : ""}`;
     const dg = PDA_DATA.documents[e.groupIndex], tb = dg && dg.tab && tabOf(dg.tab);
-    return `${tb ? tb.name.toUpperCase() : "DOCUMENTS"} › ${e.group}`;
+    return `${dg && dg.tab === "@loc" ? "LOCATIONS" : tb ? tb.name.toUpperCase() : "DOCUMENTS"} › ${e.group}`;
   }
   function score(name, q) {
     const n = slug(name);
@@ -2359,7 +2396,7 @@ const BEST_FIRST = 30;
     const groups = [];
     PDA_DATA.tools.forEach(c => Object.keys(c.tiers).forEach(t => groups.push([`${c.name} · TIER ${t}`, c.items.filter(e => e.tier === +t)])));
     PDA_DATA.biography.forEach(g => groups.push([`BIOGRAPHY · ${g.name}`, g.items]));
-    PDA_DATA.documents.forEach(g => groups.push([`DOCUMENTS · ${g.name}`, g.items]));
+    PDA_DATA.documents.forEach(g => groups.push([`${g.tab === "@loc" ? "LOCATIONS" : "DOCUMENTS"} · ${g.name}`, g.items]));
     const close = groups.map(([n, items]) => { const real = items.filter(e => !e.unknown && !e.hidden); const left = sortEntries(real.filter(e => !isFound(e.id))); return [n, left, real.length]; })
       .filter(([, left, tot]) => left.length && left.length <= 3 && tot > left.length)
       .sort((a, b) => a[1].length - b[1].length || b[2] - a[2]).slice(0, 10);
@@ -2376,7 +2413,7 @@ const BEST_FIRST = 30;
     const groups = [];
     PDA_DATA.tools.forEach(c => groups.push(["TOOLS › " + c.name, inUpd(c.items)]));
     PDA_DATA.biography.forEach(g => groups.push(["BIOGRAPHY › " + g.name, inUpd(g.items)]));
-    PDA_DATA.documents.forEach(g => groups.push(["DOCUMENTS › " + g.name, inUpd(g.items)]));
+    PDA_DATA.documents.forEach(g => groups.push([(g.tab === "@loc" ? "LOCATIONS" : "DOCUMENTS") + " › " + g.name, inUpd(g.items)]));
     const updSel = tags.length ? `<label class="leftupd">SHOW <select data-leftupd><option value="">EVERYTHING</option>${tags.map(x => `<option value="${esc(x)}"${x === ui.leftUpd ? " selected" : ""}>NEW IN ${esc(x.toUpperCase())}</option>`).join("")}</select></label>` : "";
     const body = groups.map(([name, items]) => {
       items = items.filter(e => !e.hidden);
@@ -2397,7 +2434,7 @@ const BEST_FIRST = 30;
     const out = [];
     PDA_DATA.tools.forEach(c => out.push(["TOOLS › " + c.name, c.items]));
     PDA_DATA.biography.forEach(g => out.push(["BIOGRAPHY › " + g.name, g.items]));
-    PDA_DATA.documents.forEach(g => out.push(["DOCUMENTS › " + g.name, g.items]));
+    PDA_DATA.documents.forEach(g => out.push([(g.tab === "@loc" ? "LOCATIONS" : "DOCUMENTS") + " › " + g.name, g.items]));
     return out.map(([n, items]) => [n, sortEntries(items.filter(e => !isFound(e.id) && !e.unknown && !e.hidden))]).filter(([, l]) => l.length);
   }
   function missingText() {
@@ -2407,7 +2444,7 @@ const BEST_FIRST = 30;
   }
   function openEntry(x) {
     const e = byId.get(x.id) || byId.get(trackOf(x.id)); if (!e) return;
-    ui.tab = e.section === "docs" && PDA_DATA.documents[e.groupIndex].tab ? "x:" + PDA_DATA.documents[e.groupIndex].tab : { tools: "tools", bio: "biography", docs: "documents" }[e.section] || ui.tab;
+    ui.tab = entryTab(e) || ui.tab;
     if (e.section === "tools") ui.cat = e.catIndex; else if (e.section === "bio") ui.bio = e.groupIndex; else if (e.section === "docs") ui.docs = e.groupIndex;
     renderTabs(); openDetail(typeOf(e), e.id);
   }
@@ -2427,7 +2464,7 @@ const BEST_FIRST = 30;
     if (!pool.length) { toast("You've found everything!"); return; }
     const e = pool[Math.floor(Math.random() * pool.length)];
     if (query) clearSearch(false);
-    ui.tab = { tools: "tools", bio: "biography", docs: "documents" }[e.section];
+    ui.tab = entryTab(e);
     if (e.section === "tools") ui.cat = e.catIndex; else if (e.section === "bio") ui.bio = e.groupIndex; else ui.docs = e.groupIndex;
     toast(`Go find: ${e.name}`);
     renderTabs(); openDetail({ tools: "tool", bio: "person", docs: "doc" }[e.section], e.id);
@@ -4972,11 +5009,11 @@ Built with AI (Claude).`;
     const e = id && byId.get(id);
     if (e) {
       detail = { type: { tools: "tool", bio: "person", docs: "doc" }[e.section], id };
-      ui.tab = { tools: "tools", bio: "biography", docs: "documents" }[e.section];
+      ui.tab = entryTab(e);
       if (e.section === "tools") ui.cat = e.catIndex; else if (e.section === "bio") ui.bio = e.groupIndex; else ui.docs = e.groupIndex;
     }
     try { history.replaceState(null, "", ROOT_PATH + location.search); } catch {}
-  } else if (ui.detail && (ui.detail.type === "compare" || byId.has(ui.detail.id))) detail = ui.detail;
+  } else if (ui.detail && (ui.detail.type === "compare" || (syncLocs(), byId.has(ui.detail.id)))) detail = ui.detail;
   if (PROF.active !== "Main") setTimeout(() => toast(`Using save profile "${PROF.active}". Switch it on the Profile tab.`), 300);
 
   window.addEventListener("hashchange", () => {
