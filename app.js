@@ -1278,7 +1278,7 @@
     if (!o && !base) return null;
     const j = o ? parseJSON(o.desc || "") || {} : base, pics = l => (l || []).filter(x => x && okSrc(x.src)).map(x => ({ src: x.src, cap: String(x.cap || ""), frame: String(x.frame || "") }));
     const imgs = pics(j.imgs); if (okSrc(j.pda) && !imgs.some(x => x.src === j.pda)) imgs.unshift({ src: j.pda, cap: "", frame: "" });
-    return { info: String(j.info || ""), imgs, pda: "", gallery: pics(j.gallery), credit: /^https:\/\/[\w.-]+\.fandom\.com\//.test(j.credit || "") ? j.credit : "", text: String(o ? o.comment || "" : base.text || ""), base: !o };
+    return { info: String(j.info || ""), imgs, pda: "", gallery: pics(j.gallery), credit: j.creditText != null ? String(j.creditText) : /^https:\/\/[\w.-]+\.fandom\.com\//.test(j.credit || "") ? `Text and pictures from the [Once A Normal City Wiki](${j.credit}).` : "", text: String(o ? o.comment || "" : base.text || ""), base: !o };
   }
   function guideOf(e) {
     for (const id of [e.id, e.card && e.card.entry && e.card.entry.id]) {
@@ -1365,7 +1365,7 @@
     const nav = live ? "" : `<div class="wknav"><div class="wknav-h">${esc(g.name.toUpperCase())}</div><div class="wknav-l">${others.map(x => x.id === e.id ? `<b>${esc(x.name)}</b>` : `<button class="linkish${isFound(x.id) ? "" : " wknf"}" data-docnav="${esc(x.id)}"${isFound(x.id) ? "" : ' title="Not found yet"'}>${esc(x.name)}</button>`).join('<span class="wkdot">·</span>')}</div></div>`;
     const gal = w && w.gallery.length ? `<h2 class="wkh" id="wk-gallery">Gallery</h2><div class="wkgal">${w.gallery.map(x => `<figure><img src="${esc(x.src)}" alt="" loading="lazy" class="wkzoom">${x.cap ? `<figcaption>${wkInline(x.cap)}</figcaption>` : ""}</figure>`).join("")}</div>` : "";
     const toc = tocHTML(body.toc.concat(gal ? [{ lv: 2, t: "Gallery", id: "wk-gallery" }] : []));
-    const cred = w && w.credit ? `<p class="wkcredit">Text and pictures from the <a href="${esc(w.credit)}" target="_blank" rel="noopener">Once A Normal City Wiki</a>.</p>` : "";
+    const cred = w && w.credit.trim() ? `<p class="wkcredit">${wkInline(w.credit.trim())}</p>` : "";
     return `<h1 class="wktitle"${e.ecolor ? ` style="color:${e.ecolor}"` : ""}>${esc(l)}</h1>
         <aside class="wkbox"><div class="wkbox-t">${esc(l)}</div>${wkImgsHTML(w ? w.imgs : [], l)}${infoRows(w && w.info)}${pdaPanel(e, w, !(w && w.text.trim()))}</aside>
         ${wk.notes && !live ? `<div class="wknotes"><div class="wkbox-h">MY NOTES <small class="dim">only you can see these, saved in this browser</small></div><textarea class="notes" data-note="${esc(e.id)}" placeholder="Where you found it, what it needs...">${esc(notes[e.id] || "")}</textarea></div>` : ""}
@@ -1417,6 +1417,7 @@
         ${sec(2, "INFO BOX", "short facts under the picture", `<div class="wkirs">${rows || '<p class="dim">Nothing yet.</p>'}</div><div class="btnrow"><button type="button" class="mini-btn go" data-wkiadd="row">+ ROW</button><button type="button" class="mini-btn" data-wkiadd="head">+ GROUP HEADING</button></div>`)}
         ${sec(3, "ARTICLE", "", `${TOOLBAR("wk-text")}<textarea data-wkf="text" id="wk-text" rows="16" maxlength="8000" placeholder="Start with a sentence or two about the place, then sections like ## Layout, ## Enemies, ## Loot, ## Tips.">${esc(d.text)}</textarea>${HELP}`)}
         ${sec(4, "GALLERY", "pictures at the bottom of the page", `<div class="wkpcs" data-wklist="gallery">${list("gallery")}</div><button type="button" class="mini-btn" data-wkadd="gallery">+ ADD PICTURE</button>`)}
+        ${sec(5, "CREDIT", "small line at the bottom; links work like [text](https://...)", `<input data-wkf="credit" value="${esc(d.credit || "")}" maxlength="300" placeholder="e.g. Text and pictures from the [Once A Normal City Wiki](https://...)." style="width:100%">`)}
         <div class="btnrow"><button class="pbtn" data-wksave="1">SAVE</button><button class="pbtn" data-wkcancel="1">CANCEL</button>${pub ? '<button class="pbtn danger" data-wkreset="1">DELETE PAGE</button>' : ""}</div>
         <p class="dim">Saved pages show for everyone within a minute.</p>
       </div></div>
@@ -1523,7 +1524,7 @@
       const clean = l => (l || []).filter(x => okSrc(x.src)).map(x => Object.assign({ src: x.src }, x.cap ? { cap: x.cap.slice(0, 120) } : {}, parseFrame(x.frame) ? { frame: x.frame } : {}));
       const bad = [...(d.imgs || []), ...(d.gallery || [])].filter(x => x.src && !okSrc(x.src)).length + (d.pda && !okSrc(d.pda) ? 1 : 0);
       if (bad) { toast("A picture link doesn't look right. It needs to start with https://"); play("warn"); return; }
-      const json = JSON.stringify(Object.assign({ info: d.info || "", imgs: clean(d.imgs), gallery: clean(d.gallery) }, d.credit ? { credit: d.credit } : {}));
+      const json = JSON.stringify(Object.assign({ info: d.info || "", imgs: clean(d.imgs), gallery: clean(d.gallery) }, { creditText: String(d.credit || "").trim().slice(0, 300) }));
       if (json.length > 7900) { toast("The infobox and picture lists are too long to save. Trim some."); play("warn"); return; }
       if ((d.text || "").length > 8000) { toast("The article is over 8000 characters. Trim it a little."); play("warn"); return; }
       if (await wkPut(WIKI_PRE + e.id, { desc: json, comment: d.text || "" }, "Page saved.")) { wk.edit = null; wk.prev = false; render(); } return; }

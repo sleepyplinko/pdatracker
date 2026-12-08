@@ -1398,7 +1398,7 @@ body.light .admin .dform input:not([type=checkbox]):not([type=color]):not([type=
 .wkfig.center { width: fit-content; max-width: min(560px, 100%); margin-left: auto; margin-right: auto; clear: both; }
 .wkfig.wide { clear: both; }
 .wkfig.right img, .wkfig.left img { width: 100%; }
-.wkgal { clear: both; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; margin: 0 0 12px; }
+.wkgal { overflow: hidden; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; margin: 0 0 12px; }
 .wkgal figure { margin: 0; background: #071417; border: 1px solid #1d4a4f; padding: 4px; }
 .wkgal img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; cursor: zoom-in; }
 .wkgal figcaption { padding-top: 3px; font-size: 12px; color: #9fb6b9; }
@@ -1482,5 +1482,5 @@ body.light .admin .dform input:not([type=checkbox]):not([type=color]):not([type=
 .wkbox-img { position: relative; overflow: hidden; }
 .wkbox-img img { aspect-ratio: 4 / 3; max-height: none; height: auto; }
 .wkbox-img img.framed { position: static; width: 100%; object-fit: cover; }
-.wkcredit { color: #7a9a9e; font-size: 12px; margin-top: 18px; }
+.wkcredit { color: #7a9a9e; font-size: 12px; margin-top: 18px; overflow: hidden; }
 @media (max-width: 900px) { .wkedgrid { grid-template-columns: 1fr; } .wkedr { border-left: 0; padding-left: 0; border-top: 1px solid #1d4a50; } .wkpc { grid-template-columns: 1fr; } }
