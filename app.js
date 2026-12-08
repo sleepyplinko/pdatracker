@@ -1313,8 +1313,21 @@
     locMap.forEach((e, id) => { if (!want.has(id)) { locMap.delete(id); if (byId.get(id) === e) byId.delete(id); } });
     want.forEach((v, id) => { const e = locMap.get(id) || {}; Object.assign(e, { id, name: v.name, baseKey: v.base, section: "docs", kind: "location", nopda: true, groupIndex: gi, group: (PDA_DATA.documents[gi] || {}).name || "Locations" }); locMap.set(id, e); byId.set(id, e); });
   }
-  const allLocs = () => pdaLocs().concat([...locMap.values()]).sort((a, b) => collator.compare(label(a), label(b)));
-  const wkFind = n => { const k = String(n).toLowerCase().replace(/[^a-z0-9]/g, ""); const m = x => !x.unknown && x.name.toLowerCase().replace(/[^a-z0-9]/g, "") === k; return entries.find(m) || people.find(m) || [...locMap.values()].find(m) || null; };
+  const LOCCFG = "d|@locs|cfg";
+  function locCfg() { const j = parseJSON((overrides[LOCCFG] || {}).desc || "") || {}; const ids = l => (Array.isArray(l) ? l : []).filter(x => typeof x === "string");
+    return { cats: Array.isArray(j.cats) ? j.cats.filter(c => c && typeof c.name === "string").map(c => ({ name: c.name.slice(0, 40), ids: ids(c.ids) })) : null, hidden: ids(j.hidden) }; }
+  function locLayout() {
+    const cfg = locCfg(), all = new Map([...pdaLocs(), ...locMap.values()].map(e => [e.id, e])), hid = new Set(cfg.hidden), used = new Set();
+    const az = l => l.sort((a, b) => collator.compare(label(a), label(b))), vis = e => e && !hid.has(e.id);
+    let cats;
+    if (cfg.cats) { cats = cfg.cats.map(c => ({ name: c.name, items: c.ids.map(id => all.get(id)).filter(e => vis(e) && !used.has(e.id) && used.add(e.id)) }));
+      const rest = az([...all.values()].filter(e => vis(e) && !used.has(e.id))); if (rest.length) cats.push({ name: "Other", items: rest }); }
+    else cats = [{ name: "In the PDA", items: az(pdaLocs().filter(vis)) }, { name: "More places", items: az([...locMap.values()].filter(vis)) }];
+    return { cats, hidden: az([...all.values()].filter(e => hid.has(e.id))) };
+  }
+  const allLocs = () => locLayout().cats.flatMap(c => c.items);
+  async function locSaveCfg(cfg, msg) { return wkPut(LOCCFG, { desc: JSON.stringify(cfg), comment: "" }, msg); }
+  const wkFind = n => { const k = String(n).toLowerCase().replace(/[^a-z0-9]/g, ""); const m = x => !x.unknown && x.name.toLowerCase().replace(/[^a-z0-9]/g, "") === k; return entries.find(m) || people.find(m) || [...locMap.values()].find(x => m(x) && !locCfg().hidden.includes(x.id)) || null; };
   function wkInline(s) {
     let h = esc(s);
     h = h.replace(/\[\[([^\]|]{1,80})(?:\|([^\]]{1,80}))?\]\]/g, (_, n, t) => { const x = wkFind(n.replace(/&#39;/g, "'").replace(/&amp;/g, "&")); return x ? `<button class="linkish wklink" data-wlink="${esc(x.id)}">${t || n}</button>` : `<span class="wkdead" title="No page called that yet">${t || n}</span>`; });
@@ -1452,7 +1465,7 @@
         ${sec(3, "ARTICLE", "", `${TOOLBAR("wk-text")}<textarea data-wkf="text" id="wk-text" rows="16" maxlength="8000" placeholder="Start with a sentence or two about the place, then sections like ## Layout, ## Enemies, ## Loot, ## Tips.">${esc(d.text)}</textarea>${HELP}`)}
         ${sec(4, "GALLERY", "pictures at the bottom of the page", `<div class="wkpcs" data-wklist="gallery">${list("gallery")}</div><button type="button" class="mini-btn" data-wkadd="gallery">+ ADD PICTURE</button>`)}
         ${sec(5, "CREDIT", "small line at the bottom; links work like [text](https://...)", `<input data-wkf="credit" value="${esc(d.credit || "")}" maxlength="300" placeholder="e.g. Text and pictures from the [Once A Normal City Wiki](https://...)." style="width:100%">`)}
-        <div class="btnrow"><button class="pbtn" data-wksave="1">SAVE</button><button class="pbtn" data-wkcancel="1">CANCEL</button>${pub ? '<button class="pbtn danger" data-wkreset="1">DELETE PAGE</button>' : ""}</div>
+        <div class="btnrow"><button class="pbtn" data-wksave="1">SAVE</button><button class="pbtn" data-wkcancel="1">CANCEL</button>${e.nopda ? '<button class="pbtn danger" data-wkreset="1">REMOVE PAGE</button>' : pub ? '<button class="pbtn danger" data-wkreset="1">DELETE PAGE</button>' : ""}</div>
         <p class="dim">Saved pages show for everyone within a minute.</p>
       </div></div>
       <div class="wkscroll wkedr"><div class="wkedr-h">LIVE PREVIEW</div><article class="wkpage" id="wklive">${wikiArticleHTML(e, d, true)}</article></div></div></div>`;
@@ -1563,6 +1576,9 @@
       if (json.length > 7900) { toast("The infobox and picture lists are too long to save. Trim some."); play("warn"); return; }
       if ((d.text || "").length > 8000) { toast("The article is over 8000 characters. Trim it a little."); play("warn"); return; }
       if (await wkPut(WIKI_PRE + e.id, { desc: json, comment: d.text || "" }, "Page saved.")) { locTemp.delete(e.id); wk.edit = null; wk.prev = false; render(); } return; }
+    if ((b = t.closest("[data-wkreset]")) && e.nopda) { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "SURE? (ARRANGE / REMOVE CAN PUT IT BACK)"; play("warn"); return; }
+      const c = locCfg(), L = locLayout(); if (!c.hidden.includes(e.id)) c.hidden.push(e.id); if (!c.cats) c.cats = L.cats.map(x => ({ name: x.name, ids: x.items.map(y => y.id) }));
+      if (await locSaveCfg(c, "Page removed.")) { if (locTemp.has(e.id)) locTemp.delete(e.id); wk.edit = null; detail = null; render(); } return; }
     if ((b = t.closest("[data-wkreset]"))) { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "SURE? THIS DELETES THE PAGE"; play("warn"); return; }
       if (await wkDel(WIKI_PRE + e.id, "Page deleted.")) { wk.edit = null; if (e.nopda && !e.baseKey) detail = null; render(); } return; }
     // character guide
@@ -1612,11 +1628,49 @@
     const l = label(e), w = wikiOf(e), im = w && w.imgs[0], fr = im && parseFrame(im.frame);
     return `<button class="doc location nopda" data-open-doc="${esc(e.id)}" title="${esc(l)}"><span class="pic">${im ? `<img class="wkpic" src="${esc(im.src)}" alt="" loading="lazy"${fr ? ` style="object-position:${fr.x}% ${fr.y}%"` : ""}>` : I.wifi}</span><span class="nm" style="${fit(l, 26)}">${esc(l)}</span></button>`;
   }
+  let locArr = null;
   function renderLocations() {
-    renderDocs("@loc");
-    const box = screen.querySelector(".cards") || screen, more = [...locMap.values()].sort((a, b) => collator.compare(label(a), label(b)));
-    box.insertAdjacentHTML("beforeend", `<div class="lochead">MORE PLACES <small>not in the PDA</small></div>${more.map(locTile).join("")}${amAdmin() && !viewOnly ? `<form class="locadd" data-locadd="1"><input name="n" maxlength="60" placeholder="Name of a new place" required><button class="mini-btn go">+ NEW PAGE</button></form>` : ""}`);
+    if (locArr && amAdmin()) return renderLocArrange();
+    locArr = null;
+    const L = locLayout(), [f, t] = countOf(pdaLocs()), adm = amAdmin() && !viewOnly;
+    const html = L.cats.map(c => { const l = c.items.filter(e => e.nopda || passFilter(isFound(e.id))); return l.length ? `<div class="lochead">${esc(c.name.toUpperCase())}</div>${l.map(e => e.nopda ? locTile(e) : docHTML(e)).join("")}` : ""; }).join("");
+    screen.innerHTML = `<div class="subwrap"><div class="lochbar"><b>LOCATIONS</b><span class="dim">${f}/${t} PDA entries found</span>${adm ? '<button class="mini-btn" data-locarr="1">ARRANGE / REMOVE</button>' : ""}</div><div class="cards">${html || '<p class="cat-note">Nothing here.</p>'}${adm ? `<form class="locadd" data-locadd="1"><input name="n" maxlength="60" placeholder="Name of a new place" required><button class="mini-btn go">+ NEW PAGE</button></form>` : ""}</div></div>`;
   }
+  function renderLocArrange() {
+    const all = new Map([...pdaLocs(), ...locMap.values()].map(e => [e.id, e])), a = locArr, nm = id => { const e = all.get(id); return e ? label(e) : id; };
+    const opts = ci => a.cats.map((c, k) => `<option value="${k}"${k === ci ? " selected" : ""}>${esc(c.name || "(no name)")}</option>`).join("");
+    const cats = a.cats.map((c, ci) => `<section class="wkes locarr"><div class="locarr-h"><input data-lcname="${ci}" value="${esc(c.name)}" placeholder="Category name" maxlength="40"><button class="mini-btn" data-lcmv="${ci}|-1"${ci ? "" : " disabled"}>▲</button><button class="mini-btn" data-lcmv="${ci}|1"${ci < a.cats.length - 1 ? "" : " disabled"}>▼</button><button class="mini-btn" data-lcaz="${ci}">SORT A-Z</button><button class="mini-btn danger" data-lcdel="${ci}" title="Delete the category; its pages go to Other">✕</button></div>
+      ${c.ids.map((id, k) => `<div class="locrow"><span class="locn">${esc(nm(id))}</span><small class="dim">${all.get(id) && all.get(id).nopda ? "page only" : "PDA"}</small><button class="mini-btn" data-lcup="${ci}|${k}|-1"${k ? "" : " disabled"}>▲</button><button class="mini-btn" data-lcup="${ci}|${k}|1"${k < c.ids.length - 1 ? "" : " disabled"}>▼</button><select data-lcto="${ci}|${k}" title="Move to category">${opts(ci)}</select><button class="mini-btn danger" data-lcrm="${ci}|${k}">REMOVE</button></div>`).join("") || '<p class="dim">Empty.</p>'}</section>`).join("");
+    const hid = a.hidden.map((id, k) => `<div class="locrow"><span class="locn">${esc(nm(id))}</span><button class="mini-btn go" data-lcback="${k}">PUT BACK</button></div>`).join("");
+    screen.innerHTML = `<div class="wk"><div class="wkbar"><span class="wkcrumb">ARRANGE LOCATIONS</span><span class="hright"><button class="hbtn go" data-lcsave="1">SAVE</button><button class="hbtn" data-lccancel="1">CANCEL</button></span></div>
+      <div class="wkscroll"><div class="dform wkform locform"><p class="dim">Order, categories and removed pages for the LOCATIONS tab. Removing only hides a page from this tab; PDA entries stay in DOCUMENTS.</p>${cats}
+      <div class="btnrow"><button class="mini-btn go" data-lcadd="1">+ CATEGORY</button></div>
+      <section class="wkes"><div class="wkes-h">REMOVED PAGES</div>${hid || '<p class="dim">None.</p>'}</section>
+      <div class="btnrow"><button class="pbtn" data-lcsave="1">SAVE</button><button class="pbtn" data-lccancel="1">CANCEL</button></div></div></div></div>`;
+  }
+  screen.addEventListener("change", ev => {
+    if (!locArr) return; const t = ev.target; let k;
+    if ((k = t.dataset.lcname) != null) { locArr.cats[+k].name = t.value.trim(); return; }
+    if ((k = t.dataset.lcto) != null) { const [ci, i] = k.split("|").map(Number), to = +t.value; if (to === ci) return; const [id] = locArr.cats[ci].ids.splice(i, 1); locArr.cats[to].ids.push(id); play("click"); keepScroll(render); }
+  });
+  screen.addEventListener("click", async ev => {
+    const t = ev.target; if (!t.closest) return; let b;
+    if (t.closest("[data-locarr]") && amAdmin()) { const L = locLayout(); locArr = { cats: L.cats.map(c => ({ name: c.name, ids: c.items.map(e => e.id) })), hidden: L.hidden.map(e => e.id) }; play("open"); render(); return; }
+    if (!locArr) return;
+    const A = locArr, mv = (l, i, d) => { const j = i + d; if (j < 0 || j >= l.length) return false; [l[i], l[j]] = [l[j], l[i]]; return true; };
+    const go = () => { play("click"); keepScroll(render); };
+    if ((b = t.closest("[data-lcmv]"))) { const [i, d] = b.dataset.lcmv.split("|").map(Number); if (mv(A.cats, i, d)) go(); return; }
+    if ((b = t.closest("[data-lcup]"))) { const [c, i, d] = b.dataset.lcup.split("|").map(Number); if (mv(A.cats[c].ids, i, d)) go(); return; }
+    if ((b = t.closest("[data-lcaz]"))) { const all = new Map([...pdaLocs(), ...locMap.values()].map(e => [e.id, e])); A.cats[+b.dataset.lcaz].ids.sort((x, y) => collator.compare(all.get(x) ? label(all.get(x)) : x, all.get(y) ? label(all.get(y)) : y)); go(); return; }
+    if ((b = t.closest("[data-lcdel]"))) { const [c] = A.cats.splice(+b.dataset.lcdel, 1); if (c.ids.length) { let o = A.cats.find(x => x.name === "Other"); if (!o) A.cats.push(o = { name: "Other", ids: [] }); o.ids.push(...c.ids); } go(); return; }
+    if ((b = t.closest("[data-lcrm]"))) { const [c, i] = b.dataset.lcrm.split("|").map(Number); A.hidden.push(...A.cats[c].ids.splice(i, 1)); play("unmarked"); keepScroll(render); return; }
+    if ((b = t.closest("[data-lcback]"))) { const [id] = A.hidden.splice(+b.dataset.lcback, 1); (A.cats[A.cats.length - 1] || (A.cats[0] = { name: "Other", ids: [] })).ids.push(id); go(); return; }
+    if (t.closest("[data-lcadd]")) { A.cats.push({ name: "New category", ids: [] }); go(); const l = screen.querySelectorAll("[data-lcname]"); if (l.length) l[l.length - 1].select(); return; }
+    if (t.closest("[data-lccancel]")) { locArr = null; play("back"); render(); return; }
+    if (t.closest("[data-lcsave]")) { screen.querySelectorAll("[data-lcname]").forEach(x => { A.cats[+x.dataset.lcname].name = x.value.trim(); });
+      if (A.cats.some(c => !c.name)) { toast("Every category needs a name."); play("warn"); return; }
+      if (await locSaveCfg({ cats: A.cats, hidden: A.hidden }, "Locations saved.")) { locArr = null; render(); } return; }
+  });
   screen.addEventListener("submit", ev => {
     const f = ev.target.closest && ev.target.closest("[data-locadd]"); if (!f) return; ev.preventDefault();
     const n = f.n.value.trim(); if (!n || !amAdmin()) return;

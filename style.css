@@ -1508,3 +1508,12 @@ body.light .admin .dform input:not([type=checkbox]):not([type=color]):not([type=
 .tabarr:hover { color: var(--cyan, #5fd8e0); }
 @keyframes tabnudge { 50% { transform: translateX(3px); } }
 .tabarr.l { animation-direction: reverse; }
+.lochbar { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-bottom: 1px solid #1d4a50; color: #5fd8e0; letter-spacing: .08em; }
+.lochbar .mini-btn { margin-left: auto; }
+.locform { max-width: 760px; }
+.locarr-h { display: flex; gap: 6px; margin-bottom: 8px; }
+.locarr-h input { flex: 1; font-weight: bold; }
+.locrow { display: flex; align-items: center; gap: 6px; padding: 3px 0; border-bottom: 1px solid #0f2a2e; }
+.locrow .locn { flex: 1; color: #cfeff2; }
+.locrow small { width: 70px; }
+.locrow select { height: 24px; max-width: 160px; }
