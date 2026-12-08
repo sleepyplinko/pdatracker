@@ -1493,3 +1493,18 @@ body.light .admin .dform input:not([type=checkbox]):not([type=color]):not([type=
 .locadd input { flex: 1; max-width: 320px; height: 28px; }
 @media (max-width: 700px) { #tabs .tab { min-width: 118px; } }
 .framewrap[hidden] { display: none !important; }
+.wktop { display: flex; gap: 12px; align-items: flex-start; overflow: hidden; margin-bottom: 12px; }
+.wktop .wktoc { flex: 0 0 auto; margin: 0; }
+.wkpdacard { flex: 1; min-width: 240px; background: #071417; border: 1px solid #2c6f75; display: flex; flex-direction: column; }
+.wkpdafull { padding: 6px; background: #02080a; }
+.wkpdafull .gtitle { font-size: 15px; } .wkpdafull .gtext { font-size: 13px; }
+.wkpdaopen { align-self: flex-end; margin: 6px; }
+@media (max-width: 700px) { .wktop { flex-direction: column; } .wktop .wktoc, .wkpdacard { width: 100%; } }
+.tabwrap { position: relative; }
+.tabarr { position: absolute; top: 5px; bottom: 6px; width: 34px; z-index: 5; display: none; align-items: center; justify-content: center; border: 0; color: #fff; font-size: 16px; cursor: pointer; }
+.tabarr.l { left: 0; background: linear-gradient(90deg, rgba(0,0,0,.92) 40%, transparent); justify-content: flex-start; padding-left: 6px; }
+.tabarr.r { right: 0; background: linear-gradient(270deg, rgba(0,0,0,.92) 40%, transparent); justify-content: flex-end; padding-right: 6px; }
+.tabwrap.can-l .tabarr.l, .tabwrap.can-r .tabarr.r { display: flex; animation: tabnudge 1.4s ease-in-out 2; }
+.tabarr:hover { color: var(--cyan, #5fd8e0); }
+@keyframes tabnudge { 50% { transform: translateX(3px); } }
+.tabarr.l { animation-direction: reverse; }

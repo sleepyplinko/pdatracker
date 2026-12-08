@@ -489,27 +489,37 @@
   const TABS = ["profile", "cloud", "manual", "settings", "tools", "biography", "documents", "missing", "loadout", "damage", "community", "admin"];
   const TAB_LABEL = { locations: "LOCATIONS", effects: "EFFECTS", map: "MAP", missing: "CHECKLIST", community: "SUBMIT", damage: "CALCULATOR", admin: "ADMIN" };
 
-  PDA_DATA.documents.forEach(g => { if (g.kind === "location" && !g.tab) g.tab = "@loc"; });
-  const TOP_TABS = ["tools", "biography", "documents", ...CUSTOM_TABS.map(t => "x:" + t.key), "missing", "damage", "locations"];
+  const TOP_TABS = ["tools", "biography", "documents", ...CUSTOM_TABS.map(t => "x:" + t.key), "damage", "locations"];
   const tabOf = key => CUSTOM_TABS.find(t => t.key === key);
   CUSTOM_TABS.forEach(t => { TAB_LABEL["x:" + t.key] = t.name.toUpperCase(); });
   if (/^x:/.test(ui.tab) && !tabOf(ui.tab.slice(2))) ui.tab = "documents";
   if (ui.tab === "loadout") ui.tab = "damage";
   const docTab = () => ui.tab === "documents" ? "" : ui.tab === "locations" ? "@loc" : /^x:/.test(ui.tab) ? ui.tab.slice(2) : null;
-  const docTabName = g => g.tab === "@loc" ? "locations" : g.tab ? "x:" + g.tab : "documents";
-  const entryTab = e => e.section === "docs" ? docTabName(PDA_DATA.documents[e.groupIndex]) : { tools: "tools", bio: "biography" }[e.section];
-  const docGroups = tab => PDA_DATA.documents.map((g, i) => [g, i]).filter(([g]) => (g.tab || "") === tab);
+  const docTabName = g => g.tab ? "x:" + g.tab : "documents";
+  const entryTab = e => e.section === "docs" ? (e.kind === "location" && (e.nopda || ui.tab === "locations") ? "locations" : docTabName(PDA_DATA.documents[e.groupIndex])) : { tools: "tools", bio: "biography" }[e.section];
+  const docGroups = tab => PDA_DATA.documents.map((g, i) => [g, i]).filter(([g]) => tab === "@loc" ? g.kind === "location" && !g.tab : (g.tab || "") === tab);
   let BOTTOM_TABS = ["profile", "cloud", "manual", "settings", "community"];
   const tabBtn = t => `<button class="tab" role="tab" data-tab="${esc(t)}" aria-selected="${!query && ui.tab === t}"${/^x:/.test(t) ? ` style="--tabc:${tabOf(t.slice(2)).color}"` : ""}>${I[t] || I.documents}<span>${esc(TAB_LABEL[t] || t.toUpperCase())}</span></button>`;
   function renderTabs() {
-    [["#tabs", [...TOP_TABS, ...(effectsVisible() ? ["effects"] : [])]], ["#tabs2", BOTTOM_TABS]].forEach(([sel, list]) => {
+    [["#tabs", [...TOP_TABS, ...(effectsVisible() ? ["effects"] : []), "missing"]], ["#tabs2", BOTTOM_TABS]].forEach(([sel, list]) => {
       const el = $(sel), x = el.scrollLeft;
       el.innerHTML = list.map(tabBtn).join("");
       el.scrollLeft = x;
       const a = el.querySelector('[aria-selected="true"]'); if (a) revealInStrip(a);
     });
+    tabArrows();
   }
 
+  function tabArrows() {
+    const el = $("#tabs"); if (!el) return;
+    let w = el.parentElement;
+    if (!w.classList.contains("tabwrap")) { w = document.createElement("div"); w.className = "tabwrap"; el.before(w); w.appendChild(el);
+      w.insertAdjacentHTML("beforeend", '<button class="tabarr l" data-tabarr="-1" aria-label="Scroll tabs left">&#9664;&#xFE0E;</button><button class="tabarr r" data-tabarr="1" aria-label="Scroll tabs right">&#9654;&#xFE0E;</button>');
+      w.addEventListener("click", ev => { const b = ev.target.closest("[data-tabarr]"); if (!b) return; play("click"); const t = el.querySelector(".tab"); el.scrollBy({ left: +b.dataset.tabarr * (t ? t.offsetWidth + 6 : 200), behavior: "smooth" }); });
+      el.addEventListener("scroll", tabArrows, { passive: true }); window.addEventListener("resize", tabArrows); }
+    w.classList.toggle("can-l", el.scrollLeft > 4);
+    w.classList.toggle("can-r", el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  }
   function revealInStrip(el) {
     const s = el.parentElement; if (!s || s.scrollWidth <= s.clientWidth) return;
     const l = el.offsetLeft - s.offsetLeft, r = l + el.offsetWidth;
@@ -1252,7 +1262,8 @@
     return t ? `<div class="gtext"${look.bc ? ` style="color:${look.bc}"` : ""}>${esc(t)}</div>` : '<div class="gtext none">No text on file.</div>';
   }
   function renderDocDetail(e) {
-    if (e.kind === "location" && !wk.pda) return renderWiki(e);
+    const inWiki = e.kind === "location" && (e.nopda || ui.tab === "locations");
+    if (inWiki && !wk.pda) return renderWiki(e);
     const got = isFound(e.id);
     const l = label(e);
     const imgs = imagesOf(e);
@@ -1267,8 +1278,8 @@
     if (nt) body = `<div class="gscroll"><div class="gtitle"><span>MY NOTES: ${esc(l)}</span></div><textarea class="notes gnotes" data-note="${esc(e.id)}" placeholder="Your own notes, saved in this browser (where you found it, what it needs...)">${esc(notes[e.id] || "")}</textarea></div>`;
     const has = !!(notes[e.id] || "").trim();
     screen.innerHTML = `<div class="gdoc">${body}
-      <div class="gfoot">${e.kind === "location" ? `<button class="gexit" data-wkback="1" title="Back to the page">${EXIT_ICON}</button>` : `<button class="gexit" id="ret" title="Return">${EXIT_ICON}</button>`}
-        <span class="gmid">${e.kind === "location" ? '<button class="hbtn" data-wkback="1">BACK TO PAGE</button>' : ""}${flowBtns(e)}<button class="hbtn${nt ? " on" : ""}" data-btab="${nt ? "desc" : "notes"}">${nt ? "BACK TO PAGE" : "MY NOTES" + (has ? " •" : "")}</button>${moreMenu(linkBtn(e.id) + suggestBtn(e.id))}${favBtn(e.id)}</span>
+      <div class="gfoot">${inWiki ? `<button class="gexit" data-wkback="1" title="Back to the page">${EXIT_ICON}</button>` : `<button class="gexit" id="ret" title="Return">${EXIT_ICON}</button>`}
+        <span class="gmid">${inWiki ? '<button class="hbtn" data-wkback="1">BACK TO PAGE</button>' : ""}${flowBtns(e)}<button class="hbtn${nt ? " on" : ""}" data-btab="${nt ? "desc" : "notes"}">${nt ? "BACK TO PAGE" : "MY NOTES" + (has ? " •" : "")}</button>${moreMenu(linkBtn(e.id) + suggestBtn(e.id))}${favBtn(e.id)}</span>
         <button class="gstar${got ? " on" : ""}" data-star="${esc(e.id)}" aria-pressed="${got}" title="${got ? "Found: click to unmark" : "Click to mark as found"}">${I.star(got)}</button></div></div>`;
   }
 
@@ -1295,7 +1306,7 @@
   const LOC_PRE = "loc|", locMap = new Map(), locTemp = new Map(), locKey = n => String(n).toLowerCase().replace(/[^a-z0-9]/g, "");
   const pdaLocs = () => docGroups("@loc").flatMap(([g]) => g.items.filter(x => !x.unknown && x.kind === "location"));
   function syncLocs() {
-    const gi = Math.max(0, PDA_DATA.documents.findIndex(g => g.tab === "@loc")), taken = new Set(pdaLocs().map(x => locKey(x.name))), want = new Map();
+    const gi = Math.max(0, PDA_DATA.documents.findIndex(g => g.kind === "location" && !g.tab)), taken = new Set(pdaLocs().map(x => locKey(x.name))), want = new Map();
     Object.keys(WIKI_BASE).forEach(n => { if (!taken.has(locKey(n))) want.set(LOC_PRE + slug(n), { name: n, base: n }); });
     locTemp.forEach((v, id) => want.set(id, { name: v, base: null }));
     Object.keys(overrides).forEach(k => { if (!k.startsWith(WIKI_PRE + LOC_PRE)) return; const id = k.slice(WIKI_PRE.length), j = parseJSON(overrides[k].desc || "") || {}, w = want.get(id) || { base: null }; want.set(id, { name: String(j.name || w.name || id.slice(LOC_PRE.length)).slice(0, 60), base: w.base }); });
@@ -1358,6 +1369,12 @@
       out.push(`<div class="wkrow wide"><span>${wkInline(t)}</span></div>`); any = true; });
     return any || out.length ? out.join("") : "";
   }
+  function pdaCard(e) {
+    const got = isFound(e.id), look = DOC_LOOK[e.name] || {};
+    return `<div class="wkpdacard"><div class="wkbox-h">PDA ENTRY <span class="chip ${got ? "status-found" : "status-missing"}">${got ? "FOUND" : "MISSING"}</span></div>
+      <div class="wkpdafull"><div class="gtitle"${look.bar ? ` style="background:${look.bar}"` : ""}><span${look.tc ? ` style="color:${look.tc}"` : ""}>${esc(look.t || e.name)}</span></div>${gameDocText(e, look)}${e.desc ? "" : wikiCredit("docs", e.name)}</div>
+      <button class="hbtn wkpdaopen" data-wkpda="1">OPEN IN PDA ›</button></div>`;
+  }
   function pdaPanel(e, w, slim) {
     const got = isFound(e.id), look = DOC_LOOK[e.name] || {};
     const inner = slim ? `<span class="wkpdaslim">${I.wifi}<span>${esc(look.t || e.name)}</span></span>`
@@ -1376,16 +1393,16 @@
     const got = isFound(e.id), l = label(e), g = PDA_DATA.documents[e.groupIndex];
     const body = wkBody(w && w.text);
     const lead = w && w.text.trim() ? "" : (() => { const look = DOC_LOOK[e.name] || {}; let t = e.nopda ? "" : e.desc != null ? e.desc : DOC_DESC[e.name] || ""; const title = look.t || e.name; if (t.startsWith(title + "\n")) t = t.slice(title.length + 1).replace(/^\n+/, "");
-      return `<p><b>${esc(l)}</b> is a location in Once A Normal City.</p>${t ? `<h2 class="wkh" id="wk-pda-entry">PDA entry</h2><blockquote class="wkpdaquote">${esc(t).replace(/\n/g, "<br>")}</blockquote>${e.desc ? "" : wikiCredit("docs", e.name)}` : ""}${amAdmin() && !live ? '<div class="wktip">No article yet. Press EDIT PAGE to write one.</div>' : ""}`; })();
+      return `<p><b>${esc(l)}</b> is a location in Once A Normal City.</p>${amAdmin() && !live ? '<div class="wktip">No article yet. Press EDIT PAGE to write one.</div>' : ""}`; })();
     const others = allLocs(), nf = x => !x.nopda && !isFound(x.id);
     const nav = live ? "" : `<div class="wknav"><div class="wknav-h">LOCATIONS</div><div class="wknav-l">${others.map(x => x.id === e.id ? `<b>${esc(label(x))}</b>` : `<button class="linkish${nf(x) ? " wknf" : ""}" data-docnav="${esc(x.id)}"${nf(x) ? ' title="Not found yet"' : ""}>${esc(label(x))}</button>`).join('<span class="wkdot">·</span>')}</div></div>`;
     const gl = w ? w.gallery.filter(x => okSrc(x.src)) : [], gal = gl.length ? `<h2 class="wkh" id="wk-gallery">Gallery</h2><div class="wkgal">${gl.map(x => `<figure><img src="${esc(x.src)}" alt="" loading="lazy" class="wkzoom">${x.cap ? `<figcaption>${wkInline(x.cap)}</figcaption>` : ""}</figure>`).join("")}</div>` : "";
     const toc = tocHTML(body.toc.concat(gal ? [{ lv: 2, t: "Gallery", id: "wk-gallery" }] : []));
     const cred = w && w.credit.trim() ? `<p class="wkcredit">${wkInline(w.credit.trim())}</p>` : "";
     return `<h1 class="wktitle"${e.ecolor ? ` style="color:${e.ecolor}"` : ""}>${esc(l)}</h1>
-        <aside class="wkbox"><div class="wkbox-t">${esc(l)}</div>${wkImgsHTML(w ? w.imgs.filter(x => okSrc(x.src)) : [], l)}${infoRows(w && w.info)}${e.nopda ? "" : pdaPanel(e, w, !(w && w.text.trim()))}</aside>
+        <aside class="wkbox"><div class="wkbox-t">${esc(l)}</div>${wkImgsHTML(w ? w.imgs.filter(x => okSrc(x.src)) : [], l)}${infoRows(w && w.info)}</aside>
         ${wk.notes && !live ? `<div class="wknotes"><div class="wkbox-h">MY NOTES <small class="dim">only you can see these, saved in this browser</small></div><textarea class="notes" data-note="${esc(e.id)}" placeholder="Where you found it, what it needs...">${esc(notes[e.id] || "")}</textarea></div>` : ""}
-        <div class="wkart">${lead}${toc}${body.html}${gal}${cred}</div>
+        <div class="wkart">${lead}${toc || !e.nopda ? `<div class="wktop">${toc}${e.nopda ? "" : pdaCard(e)}</div>` : ""}${body.html}${gal}${cred}</div>
         <div class="wkclear"></div>${nav}
         ${live ? "" : `<div class="wkcats">Categories: <span>Locations</span>${e.nopda ? " · <span>Not in the PDA</span>" : got ? " · <span>Found</span>" : ""}</div>`}`;
   }
@@ -3570,6 +3587,7 @@ const BEST_FIRST = 30;
     { h: "On a page", detail: true, el: near("[data-marknext]", ".hright, span"), p: "<b>FOUND + NEXT</b> marks this and opens the next one you're missing." },
     { h: "Checklist", tab: "missing", el: near("[data-unlockall]", "div"), p: "Everything you still need, in one list. Already found it all in game? Press <b>UNLOCK ALL</b>." },
     { h: "Calculator", tab: "damage", el: near("[data-pk='dmggun']", ".dbox"), p: "Pick a weapon, ammo and target to see hits to kill." },
+    { h: "Locations", tab: "locations", el: () => $('#tabs [data-tab="locations"]'), p: "Scroll the tab bar to find more tabs. <b>LOCATIONS</b> has a page for each place, with what's there and its PDA entry." },
     { h: "Save your progress", tab: "cloud", el: near("#exp", "div"), p: "Progress is stored in this browser only. Download a backup, or use a transfer link to move it to another device." },
     { h: "Done", p: "<b>Ctrl+Z</b> undoes a mistake. Replay this tour in <b>SETTINGS</b>." }
   ];
