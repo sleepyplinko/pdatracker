@@ -13,13 +13,14 @@
  "b|miscellaneous|mill men|masked mill man": {
   "desc": "",
   "stats": {
-   "_PICFRAME": "64.02 73.49 1",
+   "_PICFRAME": "73.75 76.21 1",
    "_PICCREDIT": "Unofficial, made by sleepyplinko."
   },
   "imgs": [
+   "https://pda-tracker.gabewantsthewant.workers.dev/img/f90fbfe5dfd19dc3.webp",
    "https://pda-tracker.gabewantsthewant.workers.dev/img/d5c54b27a7df7d3b.webp"
   ],
-  "updated": 1796638323
+  "updated": 1796709933
  },
  "b|miscellaneous|monolithic guardian": {
   "desc": "[INFORMATION MISSING]",
@@ -289,6 +290,16 @@
    "_COLOR": "#ffd23f"
   },
   "updated": 1795118282
+ },
+ "d|locations|mill": {
+  "desc": "A dilapidated, broken down mill. Unsure what purpose it was supposed to serve before the rebellion or after. Now it's ransacked by some rather rude people who shoot anyone on sight approaching their precious... mess of a house. It's surrounded by trees so I guess it's not too hard to sneak by, get close. I took a peek once and saw a Ruger there, pretty good gun they have... would be a shame if someone stole it. Not me though, I don't steal. Though the place feels sketchy, unsafe, if I WERE gonna steal, I would be careful with my step. People have all sorts of devices nowadays...",
+  "stats": {
+   "_PICFRAME": "61.88 5.24 1"
+  },
+  "imgs": [
+   "https://pda-tracker.gabewantsthewant.workers.dev/img/127d5acea49e7249.webp"
+  ],
+  "updated": 1796713701
  },
  "site|notice": {
   "notice": {
