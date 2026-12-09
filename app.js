@@ -1390,8 +1390,24 @@
     const got = isFound(e.id), look = DOC_LOOK[e.name] || {};
     return `<div class="wkpdacard"><div class="wkbox-h">PDA ENTRY <span class="chip ${got ? "status-found" : "status-missing"}">${got ? "FOUND" : "MISSING"}</span></div>
       <div class="wkpdafull"><div class="gtitle"${look.bar ? ` style="background:${look.bar}"` : ""}><span${look.tc ? ` style="color:${look.tc}"` : ""}>${esc(look.t || e.name)}</span></div>${gameDocText(e, look)}${e.desc ? "" : wikiCredit("docs", e.name)}</div>
-      <button class="hbtn wkpdaopen" data-wkpda="1">OPEN IN PDA ›</button></div>`;
+      <div class="wkpdagrip" title="Drag to resize. Double-click to reset."></div>
+      <div class="wkpdafoot"><button class="hbtn" data-wkpdamore="1" hidden>SHOW ALL ▾</button><button class="hbtn wkpdaopen" data-wkpda="1">OPEN IN PDA ›</button></div></div>`;
   }
+  let wkPdaH = load("pda-wk-pdah", {}) || {}, pdaDrag = null;
+  function fitPda(id) {
+    const top = screen.querySelector(".wk:not(.wkediting) .wktop"), card = top && top.querySelector(".wkpdacard"); if (!card) return;
+    const box = card.querySelector(".wkpdafull"), btn = card.querySelector("[data-wkpdamore]"), toc = top.querySelector(".wktoc");
+    box.style.maxHeight = ""; const full = box.scrollHeight, extra = card.offsetHeight - box.offsetHeight;
+    const auto = Math.max((toc ? toc.offsetHeight : 0) - extra, 160), lim = +wkPdaH[id] || auto, h = wk.pdaAll ? 0 : lim;
+    box.classList.toggle("clip", !!h && full > h + 8); if (h && full > h + 8) box.style.maxHeight = h + "px";
+    btn.hidden = full <= lim + 8; btn.textContent = wk.pdaAll ? "SHOW LESS ▴" : "SHOW ALL ▾";
+  }
+  screen.addEventListener("pointerdown", ev => { const g = ev.target.closest && ev.target.closest(".wkpdagrip"); if (!g || !detail) return; ev.preventDefault();
+    const box = g.parentElement.querySelector(".wkpdafull"); pdaDrag = { id: detail.id, box, y0: ev.clientY, h0: box.offsetHeight, full: box.scrollHeight, sc: box.getBoundingClientRect().height / (box.offsetHeight || 1) || 1 }; document.body.classList.add("wknosel"); });
+  document.addEventListener("pointermove", ev => { const D = pdaDrag; if (!D) return; const h = Math.max(80, Math.min(D.full, Math.round(D.h0 + (ev.clientY - D.y0) / D.sc))); D.h = h; D.box.style.maxHeight = h + "px"; D.box.classList.add("clip"); });
+  document.addEventListener("pointerup", () => { const D = pdaDrag; if (!D) return; pdaDrag = null; document.body.classList.remove("wknosel"); if (D.h) { wkPdaH[D.id] = D.h; save("pda-wk-pdah", wkPdaH); wk.pdaAll = false; fitPda(D.id); } });
+  screen.addEventListener("dblclick", ev => { if (!(ev.target.closest && ev.target.closest(".wkpdagrip")) || !detail) return; delete wkPdaH[detail.id]; save("pda-wk-pdah", wkPdaH); wk.pdaAll = false; fitPda(detail.id); });
+  screen.addEventListener("click", ev => { const b = ev.target.closest && ev.target.closest("[data-wkpdamore]"); if (!b || !detail) return; wk.pdaAll = !wk.pdaAll; play("click"); fitPda(detail.id); });
   function pdaPanel(e, w, slim) {
     const got = isFound(e.id), look = DOC_LOOK[e.name] || {};
     const inner = slim ? `<span class="wkpdaslim">${I.wifi}<span>${esc(look.t || e.name)}</span></span>`
@@ -1454,7 +1470,7 @@
   const wkViewBtns = () => `<span class="wkview"><button class="hbtn" data-wkz="-1" title="Smaller text">A−</button><button class="hbtn" data-wkz="1" title="Bigger text">A+</button><button class="hbtn${wk.fs ? " on" : ""}" data-wkfs="1" title="Full screen (Esc to leave)">${wk.fs ? "EXIT FULL SCREEN" : "FULL SCREEN"}</button></span>`;
   document.addEventListener("keydown", ev => { if (ev.key === "Escape" && wk.fs) { wk.fs = false; ev.stopPropagation(); keepScroll(render); } }, true);
   function renderWiki(e) {
-    if (wk.for !== e.id) { wk.for = e.id; wk.fs = false; wk.pda = false; wk.edit = null; wk.prev = false; wk.notes = false; wk.img = 0; }
+    if (wk.for !== e.id) { wk.for = e.id; wk.fs = false; wk.pdaAll = false; wk.pda = false; wk.edit = null; wk.prev = false; wk.notes = false; wk.img = 0; }
     if (wk.edit && !wk.prev) return renderWikiEdit(e);
     const w = wk.edit ? wk.edit.draft : wikiOf(e);
     const got = isFound(e.id), l = label(e), g = PDA_DATA.documents[e.groupIndex];
@@ -1463,6 +1479,7 @@
       <div class="wkbar"><span class="wkcrumb"><button class="linkish" data-wkret="1">LOCATIONS</button> › ${esc(l)}</span>
         <span class="hright">${wk.edit ? '<span class="chip" style="color:#ffcf4a">PREVIEW</span><button class="hbtn on" data-wkprev="0">BACK TO EDITING</button>' : e.nopda ? `${amAdmin() && !viewOnly ? '<button class="hbtn" data-wkedit="1">EDIT PAGE</button>' : ""}<button class="hbtn${wk.notes ? " on" : ""}" data-wknotes="1">MY NOTES${hasNotes ? " •" : ""}</button>${wkViewBtns()}<button class="return" id="ret">RETURN</button>` : `${wkViewBtns()}${flowBtns(e)}${amAdmin() && !viewOnly ? '<button class="hbtn" data-wkedit="1">EDIT PAGE</button>' : ""}<button class="hbtn${wk.notes ? " on" : ""}" data-wknotes="1">MY NOTES${hasNotes ? " •" : ""}</button>${moreMenu(linkBtn(e.id) + suggestBtn(e.id))}${favBtn(e.id)}<button class="wkstar${got ? " on" : ""}" data-star="${esc(e.id)}" aria-pressed="${got}" title="${got ? "Found: click to unmark" : "Click to mark as found"}">${I.star(got)}</button><button class="return" id="ret">RETURN</button>`}</span></div>
       <div class="wkscroll"><article class="wkpage">${wikiArticleHTML(e, w)}</article></div></div>`;
+    fitPda(e.id);
   }
   const imgListHTML = (key, list) => `<div class="wkimgs" data-wklist="${key}">${(list.length ? list : [{ src: "", cap: "" }]).map((x, k) => `<div class="wkimgrow"><input data-wkf="${key}.src" value="${esc(x.src)}" placeholder="https:// link, or press UPLOAD" id="wk-${key}-${k}"><button type="button" class="mini-btn" data-upload="#wk-${key}-${k}">UPLOAD</button><input data-wkf="${key}.cap" value="${esc(x.cap || "")}" placeholder="Caption (optional)" maxlength="120"><button type="button" class="mini-btn danger" data-wkrm="${key}|${k}" title="Remove">✕</button>${okSrc(x.src) ? `<img src="${esc(x.src)}" alt="">` : "<span></span>"}</div>`).join("")}</div><button type="button" class="mini-btn" data-wkadd="${key}">+ ANOTHER PICTURE</button>`;
   const TOOLBAR = id => `<div class="wktools" data-for="${id}">
