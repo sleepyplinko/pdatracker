@@ -63,6 +63,13 @@
   ],
   "updated": 1795673465
  },
+ "b|miscellaneous|pretentious scavengers|ballistic vest": {
+  "desc": "",
+  "imgs": [
+   "images/people/scavengers.webp"
+  ],
+  "updated": 1796818604
+ },
  "b|miscellaneous|pretentious scavengers|fashionista": {
   "desc": "Armour is random each spawn:\nNo vest: Defense 15, Shield 10, walk speed 16 (1.000).\nSWAT Vest: Defense 20, Shield 25, walk speed 13.6 (0.850).\nBallistic Vest (the stats shown): Defense 25, Shield 45, walk speed 13.6 (0.850).",
   "imgs": [
