@@ -1,6 +1,6 @@
 const PDA_CHANGELOG = [
   { date: "2026-12-09", items: [
-    "Every Scavenger in one card under Miscellaneous, with all three armour tiers (hidden)"
+    "Pretentious Scavengers under Miscellaneous: every regular Scavenger, with all three armour tiers (hidden)"
   ]},
   { date: "2026-12-08", items: [
     "LOCATIONS tab hidden for now",
