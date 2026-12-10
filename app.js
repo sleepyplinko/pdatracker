@@ -4431,7 +4431,7 @@ Built with AI (Claude).`;
       <div class="srow"><div class="onoff">
         <button class="on" data-set="${key}" data-val="1" aria-pressed="${!!settings[key]}">ON</button>
         <button class="off" data-set="${key}" data-val="0" aria-pressed="${!settings[key]}">OFF</button>
-      </div><span class="slbl">${text}</span></div>`;
+      </div><span class="slbox"><span class="slbl">${text}</span></span></div>`;
     const note = t => `<div class="snote">${t}</div>`;
     screen.innerHTML = `
       <div class="settings">
@@ -4439,7 +4439,7 @@ Built with AI (Claude).`;
         ${note("Clicks and beeps copied from the game's PDA.")}
         ${sw("sound", "Sound effects?")}
         ${sw("hoverSound", "Play a sound when hovering over things?")}
-        <div class="srow"><input type="range" id="vol" min="0" max="100" step="5" value="${settings.volume}" aria-label="Volume"><span class="slbl">Volume: <b id="volv">${settings.volume}</b>%</span></div>
+        <div class="srow"><input type="range" id="vol" min="0" max="100" step="5" value="${settings.volume}" aria-label="Volume"><span class="slbox"><span class="slbl">Volume: <b id="volv">${settings.volume}</b>%</span></span></div>
         <h3>Display</h3>
         ${note("How locked entries and pages look.")}
         ${sw("lockedNames", "Show names on locked entries?")}
@@ -4448,7 +4448,7 @@ Built with AI (Claude).`;
         ${sw("light", "Light theme?")}
         ${sw("bootAnim", "Boot-up screen when the site opens?")}
         ${sw("pageAnim", "Slide between pages, like the in-game PDA?")}
-        <div class="srow"><input type="range" id="tscale" min="80" max="140" step="10" value="${settings.textScale || 100}" aria-label="Text size"><span class="slbl">Text size: <b id="tscalev">${settings.textScale || 100}</b>%</span></div>
+        <div class="srow"><input type="range" id="tscale" min="80" max="140" step="10" value="${settings.textScale || 100}" aria-label="Text size"><span class="slbox"><span class="slbl">Text size: <b id="tscalev">${settings.textScale || 100}</b>%</span></span></div>
         ${sw("cbMode", "Colour-blind friendly marks?")}
         <div class="srow dim"></div>
         <h3>Checking off</h3>
