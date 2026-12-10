@@ -5322,6 +5322,11 @@ const PDA_DATA = {
         P("Pretentious Swat Vest", { Health: 90, Speed: 0.85, Defense: 20, Shield: 25 }, STD, WR("H&K MP5K", "MP-412 REX", "SKORPION", "SERBU SUPER SHORTY", "Hammer", "COLT 1883 SAWN OFF", "UZI", "Machete", "SIG SAUER P250", "AK74U", "H&K VP70", "M16A1", "Kitchen Knife", "M45A1", "DAEWOO K1", "Z-M LR-300", "OTS-33 PERNACH", "COLT 9MM SMG", "BENELLI NOVA")),
         P("Pretentious No Armour", { Health: 90, Speed: 1, Defense: 15, Shield: 10 }, STD, WR("H&K MP5K", "MP-412 REX", "SKORPION", "SERBU SUPER SHORTY", "Hammer", "COLT 1883 SAWN OFF", "UZI", "Machete", "SIG SAUER P250", "AK74U", "H&K VP70", "M16A1", "Kitchen Knife", "M45A1", "DAEWOO K1", "Z-M LR-300", "OTS-33 PERNACH", "COLT 9MM SMG", "BENELLI NOVA"))
       ]), { hidden: true, img: "images/people/scavengers.webp" }),
+      Object.assign(G("Factory Workers", [
+        P("Factory Cool", { Health: 125, Speed: 1.25, Defense: 5 }, STD, WR("Hammer", "COLT 1883 SAWN OFF", "H&K VP70")),
+        P("Factory Nerd", { Health: 90, Speed: 1.375 }, STD, [W("COLT 1883 SAWN OFF")]),
+        P("Factory Sigmund", { Health: 145, Speed: 1.063 }, STD, WR("M45A1", "COLT M4A1", "GLOCK 18"))
+      ]), { hidden: true }),
       Object.assign(G("Mill Men", [
         P("Masked Mill Man", { Health: 120, Speed: 0.875, Defense: 30 },
           { Strength: "0.3x", "Aim Time Multiplier": "2x", "Reload Speed Multiplier": "1.4x" },
