@@ -112,7 +112,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--cyan);
 
 @media (hover: hover) {
   .tab:hover { box-shadow: inset 0 16px 14px -8px rgba(0,0,0,.75), inset 0 -16px 14px -8px rgba(0,0,0,.75); border-color: #000; }
-  .tab:hover:not([style]):not([data-tab="profile"]):not([data-tab="cloud"]):not([data-tab="manual"]):not([data-tab="missing"]):not([data-tab="loadout"]):not([data-tab="damage"]):not([data-tab="community"]):not([data-tab="players"]):not([data-tab="admin"]):not([data-tab="locations"]) { background: linear-gradient(#2b2b2b, #7e7e7e 28%, #b1b1b1 52%, #9f9f9f 78%, #303030); box-shadow: none; }
+  .tab:hover:not([style]):not([data-tab="profile"]):not([data-tab="cloud"]):not([data-tab="manual"]):not([data-tab="missing"]):not([data-tab="loadout"]):not([data-tab="damage"]):not([data-tab="community"]):not([data-tab="players"]):not([data-tab="admin"]):not([data-tab="locations"]):not([data-tab="effects"]) { background: linear-gradient(#2b2b2b, #7e7e7e 28%, #b1b1b1 52%, #9f9f9f 78%, #303030); box-shadow: none; }
 }
 
 .searchbar { display: flex; align-items: center; gap: 6px; padding: 6px 14px 0; }
@@ -1513,6 +1513,7 @@ body.light .admin .dform input:not([type=checkbox]):not([type=color]):not([type=
 .wkcredit { color: #7a9a9e; font-size: 12px; margin-top: 18px; overflow: hidden; }
 @media (max-width: 900px) { .wkedgrid { grid-template-columns: 1fr; } .wkedr { border-left: 0; padding-left: 0; border-top: 1px solid #1d4a50; } .wkpc { grid-template-columns: 1fr; } }
 .tab[data-tab="locations"] { background: linear-gradient(hsl(186, 70%, 84%), hsl(186, 50%, 66%)); }
+.tab[data-tab="effects"] { background: linear-gradient(hsl(148, 62%, 84%), hsl(148, 44%, 63%)); }
 #tabs .tab { flex: 0 0 calc((100% - 30px) / 6); min-width: 150px; }
 .lochead { grid-column: 1 / -1; margin: 14px 0 4px; padding: 6px 12px; background: linear-gradient(90deg, rgba(4,40,44,.95), rgba(4,40,44,.75) 60%, rgba(4,40,44,.35)); border: 1px solid #2c6f75; border-left: 4px solid #4ff0ff; border-radius: 4px; color: #6fe8f0; font: 800 24px/1.1 var(--font); letter-spacing: .08em; text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000; }
 .lochead:first-child { margin-top: 2px; }
