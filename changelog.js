@@ -1,4 +1,7 @@
 const PDA_CHANGELOG = [
+  { date: "2026-12-10", items: [
+    "Look closer to the in-game PDA"
+  ]},
   { date: "2026-12-09", items: [
     "Pretentious Scavengers under Miscellaneous: every regular Scavenger, with no vest, SWAT Vest and Ballistic Vest stats (hidden)"
   ]},
