@@ -345,12 +345,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--cyan);
 .doc.location { --dc: var(--cyan); --dbg: #03090a; }
 .doc.note     { --dc: var(--doc-yellow); --dbg: #0a0a04; }
 .doc.misc     { --dc: #f2f2f2; --dbg: #000; }
-.doc:not(.missing) {
-  background:
-    repeating-linear-gradient(135deg, rgba(255,255,255,.05) 0 6px, transparent 6px 12px),
-    linear-gradient(135deg, rgba(0,0,0,.9) 20%, rgba(70,70,70,.9) 50%, rgba(0,0,0,.9) 80%);
-  border: 1px solid; border-image: linear-gradient(135deg, #8a8a8a, #fff 50%, #8a8a8a) 1;
-}
+.doc:not(.missing) .nm { background: none; }
 .doc.missing { background: repeating-linear-gradient(180deg, rgba(0,0,0,.55) 0 3px, transparent 3px 6px), #161616; }
 .doc.missing .pic svg { width: 44%; }
 .doc.missing .tag { font-size: 18px; letter-spacing: .08em; color: #fff; font-weight: 400; }
