@@ -109,9 +109,11 @@ button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--cyan);
 .tab[data-tab="community"] { background: linear-gradient(hsl(213, 85%, 85%), hsl(213, 60%, 70%)); }
 .tab[data-tab="players"]   { background: linear-gradient(hsl(300, 70%, 86%), hsl(300, 46%, 71%)); }
 .tab[data-tab="admin"]     { background: linear-gradient(hsl(0, 80%, 76%), hsl(0, 62%, 56%)); }
-.tab:hover { filter: brightness(1.06); }
-.tab[aria-selected="true"] { box-shadow: inset 0 16px 14px -8px rgba(0,0,0,.75), inset 0 -16px 14px -8px rgba(0,0,0,.75); border-color: #000; }
-.tab[aria-selected="true"]:not([style]):not([data-tab="profile"]):not([data-tab="cloud"]):not([data-tab="manual"]):not([data-tab="missing"]):not([data-tab="loadout"]):not([data-tab="damage"]):not([data-tab="community"]):not([data-tab="players"]):not([data-tab="admin"]):not([data-tab="locations"]) { background: linear-gradient(#2b2b2b, #7e7e7e 28%, #b1b1b1 52%, #9f9f9f 78%, #303030); box-shadow: none; }
+
+@media (hover: hover) {
+  .tab:hover { box-shadow: inset 0 16px 14px -8px rgba(0,0,0,.75), inset 0 -16px 14px -8px rgba(0,0,0,.75); border-color: #000; }
+  .tab:hover:not([style]):not([data-tab="profile"]):not([data-tab="cloud"]):not([data-tab="manual"]):not([data-tab="missing"]):not([data-tab="loadout"]):not([data-tab="damage"]):not([data-tab="community"]):not([data-tab="players"]):not([data-tab="admin"]):not([data-tab="locations"]) { background: linear-gradient(#2b2b2b, #7e7e7e 28%, #b1b1b1 52%, #9f9f9f 78%, #303030); box-shadow: none; }
+}
 
 .searchbar { display: flex; align-items: center; gap: 6px; padding: 6px 14px 0; }
 .sicon { width: 16px; height: 16px; color: #8a8a8a; flex: 0 0 auto; display: flex; }
@@ -1087,7 +1089,6 @@ body.cb .tierjump .tj.done::after { content: "✓"; }
   .tile:hover, .card:hover, .doc:hover { filter: none; transform: scale(1.035); z-index: 3; }
   .tile:hover .tname { text-shadow: var(--outline), 0 0 1px rgba(0,0,0,.3); }
   .card, .doc { transition: transform .08s; }
-  .tab:hover { filter: none; transform: scale(1.025); z-index: 2; }
   .tab { transition: transform .08s; }
   .subtab:hover { filter: brightness(1.12); }
 }
