@@ -20,6 +20,30 @@
   ],
   "updated": 1796803131
  },
+ "b|miscellaneous|factory workers": {
+  "desc": "",
+  "stats": {
+   "_PICFRAME": "52.5 0 1",
+   "_PICCREDIT": "Unofficial, made by sleepyplinko.",
+   "_PICTIP": "\"God damn it, Sigmund. I'm trying to fucking aura farm here!\""
+  },
+  "imgs": [
+   "https://pda-tracker.gabewantsthewant.workers.dev/img/845a629001c2947a.webp"
+  ],
+  "updated": 1796887533
+ },
+ "b|miscellaneous|factory workers|factory cool": {
+  "desc": "",
+  "stats": {
+   "_PICFRAME": "64.38 9.9 1",
+   "_PICCREDIT": "Unofficial, made by sleepyplinko.",
+   "_PICTIP": "\"God damn it, Sigmund. I'm trying to fucking aura farm here!\""
+  },
+  "imgs": [
+   "https://pda-tracker.gabewantsthewant.workers.dev/img/a7328f7e7f13431b.webp"
+  ],
+  "updated": 1796888744
+ },
  "b|miscellaneous|mill men|masked mill man": {
   "desc": "",
   "stats": {
