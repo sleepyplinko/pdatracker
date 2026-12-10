@@ -207,7 +207,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--cyan);
 .tier-head:first-child { margin-top: 0; }
 .tier-head small { font-weight: 700; color: #777; font-size: 13px; }
 .tier-btn { border: 0; padding: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; display: inline-flex; align-items: baseline; gap: 12px; }
-.tier-hint { font-size: 11px; font-weight: 700; color: #888; opacity: 0; transition: opacity .12s; }
+.tier-hint { font-size: 11px; font-weight: 700; color: #666; opacity: .8; transition: opacity .12s; }
 .tier-btn:hover .tier-hint, .tier-btn:focus-visible .tier-hint { opacity: 1; }
 @media (hover: none) { .tier-hint { opacity: 1; } }
 .tier-head.confirm {
@@ -981,7 +981,9 @@ details.more[open] > summary { background: #fff; }
 .tier-head.clickable:hover .tier-hint, .tier-head.clickable:focus-visible .tier-hint { opacity: 1; }
 .tier-head.clickable:focus-visible { outline: 2px solid #f3ee30; outline-offset: 1px; }
 
-.tiptip { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 6px; padding: 6px 10px; border: 1px dashed #b8a64a; border-radius: 6px; background: rgba(243,238,48,.07); color: #eee; font-size: 13px; }
+.howto { margin: 0 0 6px; padding: 5px 10px; border: 1px solid #fff; border-radius: 6px; background: linear-gradient(90deg, rgba(0,0,0,.6), rgba(0,0,0,.2) 50%, rgba(0,0,0,.6)); color: #eee; font-size: 14px; font-weight: 700; text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000; }
+.howto b { color: #f6f17a; }
+.subwrap > .howto { margin: 6px 8px 0; }
 
 .cat { container-type: inline-size; font-weight: 500; font-stretch: 100%; letter-spacing: 0;
   color: #fff; text-shadow: -1.5px -1.5px 0 #6e6e6e, 1.5px -1.5px 0 #6e6e6e, -1.5px 1.5px 0 #6e6e6e, 1.5px 1.5px 0 #6e6e6e, 0 2px 1px rgba(0,0,0,.25); }

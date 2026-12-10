@@ -1,5 +1,6 @@
 const PDA_CHANGELOG = [
   { date: "2026-12-10", items: [
+    "Tour removed; tips now show how to unlock whole tiers and sections",
     "Fixed hovered tiles covering the tier bar",
     "PROFILE removed; saves now on CHECKLIST",
     "CHECKLIST moved to the bottom bar",

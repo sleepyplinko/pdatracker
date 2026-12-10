@@ -890,7 +890,7 @@
       if (cat.note) body += `<p class="cat-note">${esc(cat.note)}</p>`;
       const shownTiers = tiers.filter(t => !ui.tierMin || +t >= +ui.tierMin);
       if (shownTiers.length > 2) body += `<div class="tierjump" role="navigation" aria-label="Jump to tier"><span>JUMP TO</span>${shownTiers.map(t => { const all = cat.items.filter(e => e.tier === +t), [f, n] = countOf(all); return `<button class="tj${f === n ? " done" : ""}" data-tierjump="${t}" title="Tier ${t}: ${f}/${n} found">T${t}</button>`; }).join("")}</div>`;
-      if (!settings.tierTip && !viewOnly) body += `<div class="tiptip">&#9432; Tip: click anywhere on a <b>TIER</b> bar to mark that whole tier found. <button class="mini-btn" data-tiptip>GOT IT</button></div>`;
+      if (!viewOnly) body += `<div class="howto">&#9656;&#xFE0E; Click a <b>TIER</b> bar to unlock the whole tier. Double-click <b>${esc(cat.name.toUpperCase())}</b> to unlock the whole category.</div>`;
       tiers.filter(t => !ui.tierMin || +t >= +ui.tierMin).forEach(tier => {
         const all = cat.items.filter(e => e.tier === +tier);
         if (ui.hideDone && all.length && all.every(e => isFound(e.id))) { hiddenDone++; return; }
@@ -930,7 +930,7 @@
       return `<div class="tabbar confirm"><span><b>// ARE YOU SURE?</b> ${all ? `LOCK ALL ${t}` : `UNLOCK ALL ${t - f} REMAINING`} IN ${esc(String(name).toUpperCase())}</span>
         <span class="tier-actions"><button class="tier-yes" data-tier-yes="${key}">YES</button><button class="tier-no" data-tier-no>NO</button></span></div>`;
     }
-    return "";
+    return viewOnly || !t || kind === "tools" ? "" : `<div class="howto">&#9656;&#xFE0E; Click <b>${esc(String(name).toUpperCase())}</b> again to ${all ? "lock" : "unlock"} the whole section.</div>`;
   }
 
   let lastCatClick = 0;
@@ -2982,7 +2982,7 @@ const BEST_FIRST = 30;
         toast("New entries were added to the site. Reload the page to see them.");
       }
       applyOverrides(r);
-      if (effWas !== effectsVisible()) { if (!effectsVisible() && ui.tab === "effects") ui.tab = "tools"; renderTabs(); if (tourOpen()) requestAnimationFrame(() => tourPlace(TOUR[tourAt] && TOUR[tourAt].el ? (() => { try { return TOUR[tourAt].el(); } catch { return null; } })() : null)); }
+      if (effWas !== effectsVisible()) { if (!effectsVisible() && ui.tab === "effects") ui.tab = "tools"; renderTabs(); }
       keepScroll(render);
     } catch {}
   }
@@ -3659,27 +3659,6 @@ const BEST_FIRST = 30;
     });
   }
 
-  const tourDemo = () => {
-    const g = byId.get("t|pistols|glock 18");
-    if (g) return g.id;
-    const e = PDA_DATA.tools[0].items.find(x => x.stats && !x.unknown);
-    return e ? e.id : PDA_DATA.tools[0].items[0].id;
-  };
-  const near = (sel, up) => () => { const el = screen.querySelector(sel) || document.querySelector(sel); return el && up ? el.closest(up) : el; };
-  const TOUR = [
-    { h: "Welcome to Once A Normal Tracker", p: "A checklist for the Once A Normal City PDA. Quick tour: <b>NEXT</b> to continue, <b>Esc</b> to leave." },
-    { h: "Sections", tab: "tools", el: () => $("#tabs"), p: "Weapons in <b>TOOLS</b>, people in <b>BIOGRAPHY</b>, locations and notes in <b>DOCUMENTS</b>." },
-    { h: "Mark it found", tab: "tools", el: near(".tile"), force: true, p: "Press the <b>&#9733;&#xFE0E;</b> on a tile. On a phone you can also swipe right across it. Click the tile to see its stats." },
-    { h: "Whole tier", tab: "tools", el: near(".tier-head.clickable"), p: "Click a <b>TIER</b> bar to mark everything in it." },
-    { h: "Search", tab: "tools", el: () => $("#search"), p: "Type a name and press <b>ENTER</b> to mark it found." },
-    { h: "On a page", detail: true, el: near("[data-marknext]", ".hright, span"), p: "<b>FOUND + NEXT</b> marks this and opens the next one you're missing." },
-    { h: "Checklist", tab: "missing", el: near("[data-unlockall]", "div"), p: "Everything you still need, in one list. Already found it all in game? Press <b>UNLOCK ALL</b>. <b>SAVES</b> at the top keep separate checklists, like for an alt." },
-    { h: "Calculator", tab: "damage", el: near("[data-pk='dmggun']", ".dbox"), p: "Pick a weapon, ammo and target to see hits to kill." },
-    { h: "Save your progress", tab: "cloud", el: near("#exp", "div"), p: "Progress is stored in this browser only. Download a backup, or use a transfer link to move it to another device." },
-    { h: "Done", p: "<b>Ctrl+Z</b> undoes a mistake. Replay this tour in <b>SETTINGS</b>." }
-  ];
-  let tourAt = -1, tourSnap = null, tourSeq = 0;
-  const tourOpen = () => tourAt >= 0;
   const BOOT_HTML = ($("#bootscr") || {}).outerHTML || "";
   function runBoot(o = {}) {
     if (o.force && !$("#bootscr") && BOOT_HTML) $(".window").insertAdjacentHTML("afterbegin", BOOT_HTML);
@@ -3716,93 +3695,10 @@ const BEST_FIRST = 30;
       if (o.hold) { const t0 = Date.now(), fake = () => { if (ended) return; const f = Math.min(1, (Date.now() - t0) / o.hold); if (window.bootLoad) bootLoad(100 * (1 - Math.pow(1 - f, 2)), ["DATA", "TEXT", "AMMO", "SYSTEM"][Math.min(3, Math.floor(f * 4))]); if (f < 1) timer = setTimeout(fake, 60); else start(); }; fake(); } else start();
     });
   }
-  function startTour(i = 0) {
-    if (!tourOpen()) {
-      tourSnap = { tab: ui.tab, detail, cat: ui.cat, bio: ui.bio };
-      if (query) clearSearch(false);
-      cancelTier();
-    }
-    tourGo(i);
-  }
-  function tourGo(i) {
-    const s = TOUR[i]; if (!s) return endTour();
-    tourAt = i; const seq = ++tourSeq;
-    let el = $("#tour"); if (!el) { el = document.createElement("div"); el.id = "tour"; el.innerHTML = '<div class="tour-spot"></div><div class="tourbox" role="dialog"></div>'; document.body.appendChild(el); }
-    el.hidden = false;
-    document.querySelectorAll(".tour-force").forEach(x => x.classList.remove("tour-force"));
-    const want = s.detail ? { type: "tool", id: tourDemo() } : null;
-    const tab = s.tab || (s.detail ? "tools" : ui.tab);
-    let moved = false;
-    if (s.tab || s.detail) {
-      if (ui.tab !== tab) { ui.tab = tab; moved = true; }
-      if (tab === "tools" && !s.detail && ui.cat !== 0 && i <= 8) { ui.cat = 0; moved = true; }
-      if (tab === "biography" && ui.bio == null) ui.bio = 0;
-      const same = (!detail && !want) || (detail && want && detail.id === want.id);
-      if (!same) { detail = want; moved = true; }
-      if (moved) { renderTabs(); render(); }
-    }
-    setTimeout(() => { if (seq === tourSeq) tourShow(s, i); }, moved && settings.pageAnim !== false ? 380 : 30);
-  }
-  function tourShow(s, i) {
-    const root = $("#tour"), spot = root.querySelector(".tour-spot"), box = root.querySelector(".tourbox");
-    const last = i === TOUR.length - 1;
-    box.setAttribute("aria-label", s.h);
-    box.innerHTML = `<div class="dhead">${s.sec ? `<span class="tsec">${esc(s.sec)}</span>` : ""}${esc(s.h)}<span>${i + 1} / ${TOUR.length}</span></div>
-      <div class="tourbar"><i style="width:${((i + 1) / TOUR.length * 100).toFixed(1)}%"></i></div>
-      <div class="tourbody"><p>${s.p}</p></div>
-      <div class="tourbtns"><button class="mini-btn" data-tourskip>${last ? "CLOSE" : "SKIP TOUR"}</button>${i ? `<button class="mini-btn" data-tourgo="${i - 1}">BACK</button>` : ""}${last ? `<button class="mini-btn go" data-tourskip>GOT IT</button>` : `<button class="mini-btn go" data-tourgo="${i + 1}">NEXT</button>`}</div>`;
-    let t = null; try { t = s.el ? s.el() : null; } catch { t = null; }
-    if (t && !(t.getClientRects().length)) t = null;
-    if (t && s.force) { const f = t.closest(".tile, .card") || t; f.classList.add("tour-force"); }
-    if (t) t.scrollIntoView({ block: t.getBoundingClientRect().height > innerHeight * 0.3 ? "start" : "center", inline: "nearest" });
-    root.classList.toggle("free", !t);
-    requestAnimationFrame(() => tourPlace(t));
-    const go = box.querySelector(".go"); if (go) go.focus({ preventScroll: true });
-  }
-  function tourPlace(t) {
-    const root = $("#tour"); if (!root || root.hidden) return;
-    const spot = root.querySelector(".tour-spot"), box = root.querySelector(".tourbox");
-    const W = innerWidth, H = innerHeight, m = 8, bw = box.offsetWidth, bh = box.offsetHeight;
-    if (!t) { spot.style.display = "none"; Object.assign(box.style, { left: Math.max(m, (W - bw) / 2) + "px", top: Math.max(m, (H - bh) / 2) + "px" }); return; }
-    const r = t.getBoundingClientRect(), pad = 6;
-    const sx = Math.max(2, r.left - pad), sy = Math.max(2, r.top - pad), sw = Math.min(W - 4, r.right + pad) - sx, sh = Math.min(H - 4, r.bottom + pad) - sy;
-    Object.assign(spot.style, { display: "block", left: sx + "px", top: sy + "px", width: sw + "px", height: sh + "px" });
-    let top = sy + sh + 12 + bh <= H - m ? sy + sh + 12 : sy - 12 - bh >= m ? sy - 12 - bh : null;
-    let left;
-    if (top == null) {
-      if (sx + sw + 12 + bw <= W - m) { left = sx + sw + 12; top = Math.min(Math.max(m, sy), H - bh - m); }
-      else if (sx - 12 - bw >= m) { left = sx - 12 - bw; top = Math.min(Math.max(m, sy), H - bh - m); }
-      else { top = H - bh - m; left = (W - bw) / 2; }
-    } else left = Math.min(Math.max(m, sx + sw / 2 - bw / 2), W - bw - m);
-    Object.assign(box.style, { left: left + "px", top: top + "px" });
-  }
-  function endTour() {
-    const root = $("#tour"); if (root) root.hidden = true;
-    document.querySelectorAll(".tour-force").forEach(x => x.classList.remove("tour-force"));
-    if (tourOpen() && tourSnap) {
-      const d = screen.querySelector("details[open] > summary"); if (d) d.parentNode.open = false;
-      ui.tab = tourSnap.tab; ui.cat = tourSnap.cat; ui.bio = tourSnap.bio; detail = tourSnap.detail;
-      persistUI(); renderTabs(); render();
-    }
-    tourAt = -1; tourSnap = null; tourSeq++;
-    settings.tourDone = true; save(KEY_SET, settings);
-  }
-  addEventListener("resize", () => { if (tourOpen()) { const s = TOUR[tourAt]; let t = null; try { t = s.el ? s.el() : null; } catch {} tourPlace(t && t.getClientRects().length ? t : null); } });
   document.addEventListener("click", e => {
     const aq = e.target.closest("[data-admquick]");
     if (aq && amAdmin()) { play("click"); adm.edit = { entry: aq.dataset.admquick }; ui.tab = "admin"; detail = null; cancelTier(); persistUI(); if (query) clearSearch(false); renderTabs(); render(); const sc = screen.querySelector(".results"); if (sc) sc.scrollTop = 0; return; }
-    const g = e.target.closest("[data-tourgo]"); if (g) { play("click"); tourGo(+g.dataset.tourgo); return; }
-    if (e.target.closest("[data-tourskip]")) { play("back"); endTour(); }
   });
-  document.addEventListener("keydown", e => {
-    if (!tourOpen()) return;
-    const k = e.key;
-    if (k === "Escape") { endTour(); play("back"); }
-    else if (k === "ArrowRight" || (k === "Enter" && !e.target.closest("[data-tourskip],[data-tourgo]"))) { if (tourAt < TOUR.length - 1) { play("click"); tourGo(tourAt + 1); } else { play("back"); endTour(); } }
-    else if (k === "ArrowLeft") { if (tourAt > 0) { play("click"); tourGo(tourAt - 1); } }
-    else if (k === "Tab" || k === "Enter" || k === " ") return;
-    e.preventDefault(); e.stopPropagation();
-  }, true);
 
   const KEY_SNOOZE = pk("pda-backup-snooze-v1");
   function backupNag() {
@@ -4559,7 +4455,6 @@ Built with AI (Claude).`;
         ${note("Safety nets for marking things.")}
         ${sw("confirmUnmark", "Ask before unmarking something?")}
         ${sw("kbMode", "Keyboard mode? (press ? for keys)")}
-        <div class="srow"><button class="pbtn" id="tourAgain">SHOW THE TOUR AGAIN</button><span class="dim">A quick walkthrough of the basics.</span></div>
         <h3>App</h3>
         ${note("Works offline in its own window.")}
         <div class="srow">${isStandalone() ? '<span class="dim">You\'re using the installed app.</span>' : `<button class="pbtn" data-install>INSTALL AS AN APP</button><span class="dim">${installEvt ? "Your browser supports one-click install." : isIOS ? "On iPhone/iPad: Safari → Share → Add to Home Screen." : "Or use your browser's menu: Add to Home screen."}</span>`}</div>
@@ -4574,7 +4469,6 @@ Built with AI (Claude).`;
         <div class="srow"><button class="pbtn" id="bkNow">DOWNLOAD BACKUP</button><span class="dim">${sinceBackup ? `${sinceBackup} change${sinceBackup === 1 ? "" : "s"} since your last backup.` : "Backed up."} Upload it again in CLOUD.</span></div>
         <div class="srow"><button class="pbtn danger" id="reset">RESET ALL PROGRESS</button><span id="rmsg" style="font-size:13px;color:#aaa"></span></div>
       </div>`;
-    $("#tourAgain").onclick = () => { play("click"); startTour(); };
     const ao2 = $("#admOpen"); if (ao2) ao2.onclick = () => { admForm = true; play("click"); keepScroll(render); const n = $("#admName"); if (n) n.focus(); };
     const ax = $("#admFormX"); if (ax) ax.onclick = () => { admForm = false; play("back"); keepScroll(render); };
     const al = $("#admLogin");
@@ -4813,9 +4707,8 @@ Built with AI (Claude).`;
     const yes = t.closest("[data-tier-yes]");
     if (yes) { applyTier(yes.dataset.tierYes); keepScroll(render); return; }
     if (t.closest("[data-tier-no]")) { play("back"); cancelTier(); keepScroll(render); return; }
-    if (t.closest("[data-tiptip]")) { settings.tierTip = true; save(KEY_SET, settings); play("back"); keepScroll(render); return; }
     const tierBtn = t.closest("[data-tier]");
-    if (tierBtn) { if (!settings.tierTip) { settings.tierTip = true; save(KEY_SET, settings); } askTier(tierBtn.dataset.tier); keepScroll(render); return; }
+    if (tierBtn) { askTier(tierBtn.dataset.tier); keepScroll(render); return; }
 
     const tool = t.closest("[data-open-tool]") || t.closest("[data-tool]");
     if (tool) { openDetail("tool", tool.dataset.openTool || tool.dataset.tool); return; }
@@ -5138,10 +5031,8 @@ Built with AI (Claude).`;
     if (adminSess) checkAdmin();
     scheduleSync(3000);
     window.addEventListener("online", () => scheduleSync(500));
-    if (checkTransferHash()) settings.tourDone = settings.tourDone || "later";
+    checkTransferHash();
     window.addEventListener("hashchange", () => { if (checkTransferHash()) return; const m = location.hash.match(/^#u=(.+)$/); if (m) { detail = null; viewOnly = { name: decodeURIComponent(m[1]), set: {}, live: true }; openProfileLink(viewOnly.name); } });
   }
 
-  if (!settings.tourDone && !viewOnly && !Object.keys(found).length) bootDone.then(() => setTimeout(() => startTour(), 250));
-  if (settings.tourDone === "later") settings.tourDone = false;
 })();
