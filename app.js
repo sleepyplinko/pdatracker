@@ -486,7 +486,7 @@
   }
   document.addEventListener("click", e => { if (e.target.closest("#installBtn, [data-install]")) doInstall(); });
 
-  const TABS = ["profile", "cloud", "manual", "settings", "tools", "biography", "documents", "missing", "loadout", "damage", "community", "admin"];
+  const TABS = ["cloud", "manual", "settings", "tools", "biography", "documents", "missing", "loadout", "damage", "community", "admin"];
   const TAB_LABEL = { locations: "LOCATIONS", effects: "EFFECTS", map: "MAP", missing: "CHECKLIST", community: "SUBMIT", damage: "CALCULATOR", admin: "ADMIN" };
 
   const TOP_TABS = ["tools", "biography", "documents", ...CUSTOM_TABS.map(t => "x:" + t.key), "damage", "locations"];
@@ -494,14 +494,15 @@
   CUSTOM_TABS.forEach(t => { TAB_LABEL["x:" + t.key] = t.name.toUpperCase(); });
   if (/^x:/.test(ui.tab) && !tabOf(ui.tab.slice(2))) ui.tab = "documents";
   if (ui.tab === "loadout") ui.tab = "damage";
+  if (ui.tab === "profile") ui.tab = "missing";
   const docTab = () => ui.tab === "documents" ? "" : ui.tab === "locations" ? "@loc" : /^x:/.test(ui.tab) ? ui.tab.slice(2) : null;
   const docTabName = g => g.tab ? "x:" + g.tab : "documents";
   const entryTab = e => e.section === "docs" ? (e.kind === "location" && amAdmin() && (e.nopda || ui.tab === "locations") ? "locations" : docTabName(PDA_DATA.documents[e.groupIndex])) : { tools: "tools", bio: "biography" }[e.section];
   const docGroups = tab => PDA_DATA.documents.map((g, i) => [g, i]).filter(([g]) => tab === "@loc" ? g.kind === "location" && !g.tab : (g.tab || "") === tab);
-  let BOTTOM_TABS = ["profile", "cloud", "manual", "settings", "community"];
+  let BOTTOM_TABS = ["missing", "cloud", "manual", "settings", "community"];
   const tabBtn = t => `<button class="tab" role="tab" data-tab="${esc(t)}" aria-selected="${!query && ui.tab === t}"${/^x:/.test(t) ? ` style="--tabc:${tabOf(t.slice(2)).color}"` : ""}>${I[t] || I.documents}<span>${esc(TAB_LABEL[t] || t.toUpperCase())}</span></button>`;
   function renderTabs() {
-    [["#tabs", [...TOP_TABS.filter(t => t !== "locations" || amAdmin()), ...(effectsVisible() ? ["effects"] : []), "missing"]], ["#tabs2", BOTTOM_TABS]].forEach(([sel, list]) => {
+    [["#tabs", [...TOP_TABS.filter(t => t !== "locations" || amAdmin()), ...(effectsVisible() ? ["effects"] : [])]], ["#tabs2", BOTTOM_TABS]].forEach(([sel, list]) => {
       const el = $(sel), x = el.scrollLeft;
       el.innerHTML = list.map(tabBtn).join("");
       el.scrollLeft = x;
@@ -755,7 +756,7 @@
     detail = null; stopTape();
     if (query) return renderSearch();
     if (sinceView) return renderSince();
-    (({ profile: renderProfile, cloud: renderCloud, manual: renderManual, settings: renderSettings,
+    (({ cloud: renderCloud, manual: renderManual, settings: renderSettings,
        tools: renderTools, biography: renderBio, documents: () => renderDocs(""), locations: renderLocations, missing: renderMissing, damage: renderDamage, effects: renderEffects, community: renderCommunity, admin: renderAdmin })[ui.tab] || (() => renderDocs(ui.tab.slice(2))))();
   }
 
@@ -1004,7 +1005,7 @@
   document.addEventListener("click", e => { document.querySelectorAll("details.more[open]").forEach(d => { if (!d.contains(e.target)) d.open = false; }); });
   const linkBtn = id => `<button class="hbtn" data-link="${esc(id)}" title="Copy a link straight to this page">LINK</button>`;
   const suggestBtn = id => `<button class="hbtn" data-suggest="${esc(id)}" title="Send a fix or missing info for this entry (no account needed)">FIX?</button>`;
-  const favBtn = id => `<button class="favbtn${favs[id] ? " on" : ""}" data-fav="${esc(id)}" title="${favs[id] ? "Remove from favourites" : "Add to favourites (shows on your Profile)"}">${I.heart(!!favs[id])}</button>`;
+  const favBtn = id => `<button class="favbtn${favs[id] ? " on" : ""}" data-fav="${esc(id)}" title="${favs[id] ? "Remove from favourites" : "Add to favourites"}">${I.heart(!!favs[id])}</button>`;
 
   function bottomBox(first, textHTML, noteId, extra) {
     const nt = ui.btab === "notes", gt = !!(extra && extra.tab) && ui.btab === "guide";
@@ -2571,15 +2572,41 @@ const BEST_FIRST = 30;
     return `<div class="sgroup closest"><div class="tier-head">ALMOST DONE<small>${close.length}</small></div>${close.map(([n, left, tot]) =>
       `<div class="closerow"><b>${esc(n)}</b><span class="dim">${tot - left.length}/${tot}</span><span>${left.length} left: ${left.map(e => `<button class="linkish" data-${open(e)}="${esc(e.id)}">${esc(e.name)}</button>`).join(", ")}</span></div>`).join("")}</div>`;
   }
+  const profKeys = n => { try { return Object.keys(localStorage).filter(k => k.startsWith("pda-") && k.endsWith("@" + n)); } catch { return []; } };
+  const profKey = (k, n) => n === "Main" ? k : `${k}@${n}`;
+  const profCount = n => { if (n === PROF.active) return countOf(entries)[0]; const set = load(profKey("pda-found-v1", n), {}) || {}; return entries.filter(e => !e.hidden && set[trackOf(e.id)]).length; };
+  let saveUI = "";
+  function saveName(v) {
+    const n = String(v || "").trim().replace(/[@|]/g, "").slice(0, 24);
+    if (!n) { toast("Type a name for the save."); play("warn"); return null; }
+    if (PROF.list.some(x => x.toLowerCase() === n.toLowerCase())) { toast("There's already a save with that name."); play("warn"); return null; }
+    return n;
+  }
+  function switchSave(n) { if (n === PROF.active) return; PROF.active = n; save(KEY_PROF, PROF); ui.detail = null; persistUI(); location.reload(); }
+  function renameSave(to) {
+    const from = PROF.active; if (from === "Main") return;
+    profKeys(from).forEach(k => { try { const v = localStorage.getItem(k); localStorage.setItem(k.slice(0, -from.length) + to, v); localStorage.removeItem(k); } catch {} });
+    PROF.list = PROF.list.map(x => x === from ? to : x); PROF.active = to; save(KEY_PROF, PROF); location.reload();
+  }
+  function deleteSave() {
+    const n = PROF.active; if (n === "Main") return;
+    profKeys(n).forEach(k => { try { localStorage.removeItem(k); } catch {} });
+    PROF.list = PROF.list.filter(x => x !== n); PROF.active = "Main"; save(KEY_PROF, PROF); location.reload();
+  }
   function renderMissing() {
     const tags = updateTags();
     if (ui.leftUpd && !tags.includes(ui.leftUpd)) ui.leftUpd = "";
     const inUpd = list => ui.leftUpd ? list.filter(e => e.update === ui.leftUpd) : list;
-    const [f, t] = countOf(inUpd(entries));
+    const secs = [["", "ALL", entries], ["tools", "TOOLS", entries.filter(e => e.section === "tools")], ["bio", "PEOPLE", entries.filter(e => e.section === "bio")],
+      ...PDA_DATA.documents.map((g, i) => ["doc:" + i, g.name.toUpperCase(), g.items])].filter(([k, , l]) => !k || l.some(e => !e.hidden));
+    if (!secs.some(([k]) => k === (ui.leftSec || ""))) ui.leftSec = "";
+    const inSec = (sec, list) => !ui.leftSec || ui.leftSec === sec ? list : [];
     const groups = [];
-    PDA_DATA.tools.forEach(c => groups.push(["TOOLS › " + c.name, inUpd(c.items)]));
-    PDA_DATA.biography.forEach(g => groups.push(["BIOGRAPHY › " + g.name, inUpd(g.items)]));
-    PDA_DATA.documents.forEach(g => groups.push([(g.tab === "@loc" ? "LOCATIONS" : "DOCUMENTS") + " › " + g.name, inUpd(g.items)]));
+    PDA_DATA.tools.forEach(c => groups.push(["TOOLS › " + c.name, inSec("tools", inUpd(c.items))]));
+    PDA_DATA.biography.forEach(g => groups.push(["BIOGRAPHY › " + g.name, inSec("bio", inUpd(g.items))]));
+    PDA_DATA.documents.forEach((g, i) => groups.push([(g.tab === "@loc" ? "LOCATIONS" : "DOCUMENTS") + " › " + g.name, inSec("doc:" + i, inUpd(g.items))]));
+    const [f, t] = countOf(inUpd(entries));
+    const pct = t ? Math.round(f / t * 100) : 0;
     const updSel = tags.length ? `<label class="leftupd">SHOW <select data-leftupd><option value="">EVERYTHING</option>${tags.map(x => `<option value="${esc(x)}"${x === ui.leftUpd ? " selected" : ""}>NEW IN ${esc(x.toUpperCase())}</option>`).join("")}</select></label>` : "";
     const body = groups.map(([name, items]) => {
       items = items.filter(e => !e.hidden);
@@ -2589,11 +2616,43 @@ const BEST_FIRST = 30;
     }).join("");
     const [fa, ta] = countOf(entries);
     const allBar = pendingTier === "all" ? `<div class="tabbar confirm"><span><b>// ARE YOU SURE?</b> UNLOCK ALL ${ta - fa} REMAINING (EVERYTHING)</span><span class="tier-actions"><button class="tier-yes" data-tier-yes="all">YES</button><button class="tier-no" data-tier-no>NO</button></span></div>` : "";
-    screen.innerHTML = `<div class="results">${allBar}
-      <div class="leftsum"><b>${t - f}</b> left to find · ${f} / ${t} found (${t ? Math.round(f / t * 100) : 0}%)${pbar(f, t)}
-        ${updSel}<span class="leftbtns">${fa < ta ? '<button class="mini-btn" data-unlockall title="Already found everything in game? Mark it all found">UNLOCK ALL</button>' : ""}<button class="mini-btn" data-random title="Open a random entry you haven't found (R)">&#9860;&#xFE0E; RANDOM</button><button class="mini-btn" data-copylist>COPY AS TEXT</button><button class="mini-btn" data-printlist>PRINT</button></span></div>
-      ${ui.leftUpd ? "" : closestHTML()}
+    const isMain = PROF.active === "Main";
+    const saveForm = saveUI === "new" || saveUI === "rename" ? `<div class="cksaveform"><input id="ckSaveName" maxlength="24" placeholder="${saveUI === "new" ? "NAME OF THE NEW SAVE" : "NEW NAME"}" value="${saveUI === "rename" ? esc(PROF.active) : ""}"><button class="mini-btn go" data-saveok>${saveUI === "new" ? "CREATE" : "RENAME"}</button><button class="mini-btn" data-savecancel>CANCEL</button></div>`
+      : saveUI === "del" ? `<div class="tabbar confirm"><span><b>// ARE YOU SURE?</b> DELETE THE SAVE "${esc(PROF.active)}" AND EVERYTHING IN IT</span><span class="tier-actions"><button class="tier-yes" data-savedelyes>YES</button><button class="tier-no" data-savecancel>NO</button></span></div>` : "";
+    const sk = (title, n) => `<div class="tier-head ckhead">${title}${n ? `<small>${n}</small>` : ""}</div>`;
+    const act = (attr, name, sub, cls = "") => `<button class="cktile ckact${cls}" ${attr}><span class="ckname">${name}</span><span class="cksub">${sub}</span></button>`;
+    screen.innerHTML = `<div class="results ckpage">${allBar}
+      <section class="ckbox">${sk("SAVES", "EACH SAVE IS ITS OWN CHECKLIST, LIKE FOR AN ALT")}
+        <div class="cksaves">${PROF.list.map(n => `<button class="cksave" data-save="${esc(n)}" aria-pressed="${n === PROF.active}" title="${n === PROF.active ? "The save you're using" : "Switch to this save"}">${esc(n)}<span class="mini">${profCount(n)} / ${ta}</span></button>`).join("")}<button class="cksave add" data-savenew title="Start a new, empty checklist">+ NEW</button>
+          ${isMain ? "" : `<span class="ckside"><button class="mini-btn" data-saverename>&#9998;&#xFE0E; RENAME</button><button class="mini-btn ckdel" data-savedel>&#10005; DELETE</button></span>`}</div>
+        ${saveForm}
+      </section>
+      <section class="ckbox">${sk("PROGRESS", `${f} / ${t} FOUND · ${pct}%`)}
+        <div class="ckprog"><span class="cknum">${t - f}</span><span class="cklbl">LEFT TO FIND</span><span class="cktrack"><i style="width:${pct}%"></i></span>${updSel}</div>
+        <div class="cksecs" role="group" aria-label="Show only">${secs.map(([k, n, l]) => { const [a, b] = countOf(inUpd(l)); return `<button class="cktile cksec" data-leftsec="${k}" aria-pressed="${(ui.leftSec || "") === k}"><span class="ckname">${esc(n)}</span><span class="cksub">${a} / ${b}</span>${pbar(a, b)}</button>`; }).join("")}</div>
+      </section>
+      <section class="ckbox">${sk("ACTIONS")}
+        <div class="ckacts">${fa < ta ? act("data-unlockall", "&#9733;&#xFE0E; UNLOCK ALL", "MARK EVERYTHING FOUND", " gold") : ""}${act("data-random", "&#9860;&#xFE0E; RANDOM", "OPEN A MISSING ENTRY")}${act("data-copylist", "&#9636;&#xFE0E; COPY LIST", "WHAT'S LEFT, AS TEXT")}${act("data-printlist", "&#9113;&#xFE0E; PRINT", "A PAPER CHECKLIST")}</div>
+      </section>
+      ${ui.leftUpd || ui.leftSec ? "" : closestHTML()}
       ${body || `<div class="empty-cat"><b>${ui.leftUpd ? "ALL OF " + esc(ui.leftUpd.toUpperCase()) + " FOUND" : "EVERYTHING FOUND"}</b>Nice work.</div>`}</div>`;
+    const inp = $("#ckSaveName");
+    if (inp) { inp.focus(); inp.select(); inp.addEventListener("keydown", ev => { if (ev.key === "Enter") { ev.preventDefault(); $("[data-saveok]").click(); } else if (ev.key === "Escape") { ev.stopPropagation(); saveUI = ""; keepScroll(render); } }); }
+    screen.querySelectorAll("[data-save]").forEach(b => b.onclick = () => { play("click"); switchSave(b.dataset.save); });
+    screen.querySelectorAll("[data-leftsec]").forEach(b => b.onclick = () => { ui.leftSec = b.dataset.leftsec; persistUI(); play("click"); keepScroll(render); });
+    const on = (sel, fn) => { const b = $(sel); if (b) b.onclick = fn; };
+    on("[data-savenew]", () => { saveUI = "new"; play("click"); keepScroll(render); });
+    on("[data-saverename]", () => { saveUI = "rename"; play("click"); keepScroll(render); });
+    on("[data-savedel]", () => { saveUI = "del"; play("warn"); keepScroll(render); });
+    screen.querySelectorAll("[data-savecancel]").forEach(b => b.onclick = () => { saveUI = ""; play("back"); keepScroll(render); });
+    on("[data-savedelyes]", () => deleteSave());
+    on("[data-saveok]", () => {
+      const v = inp ? inp.value : "";
+      if (saveUI === "rename" && v.trim() === PROF.active) { saveUI = ""; keepScroll(render); return; }
+      const n = saveName(v); if (!n) return;
+      if (saveUI === "rename") return renameSave(n);
+      PROF.list.push(n); PROF.active = n; save(KEY_PROF, PROF); location.reload();
+    });
   }
 
   function missingGroups() {
@@ -2650,89 +2709,6 @@ const BEST_FIRST = 30;
     const ks = Object.keys(progress).sort(); while (ks.length > 120) delete progress[ks.shift()];
     save(KEY_PROG, progress);
   }
-  function progressChart() {
-    const [, total] = countOf(entries);
-    const days = Object.keys(progress).sort();
-    if (days.length < 2) return '<div class="row dim">A progress graph shows up after two days of marking.</div>';
-    const W = 640, H = 150, L = 34, R = 10, T = 10, B = 22;
-    const t0 = Date.parse(days[0]), t1 = Date.parse(days[days.length - 1]) || t0 + 1;
-    const x = d => L + (W - L - R) * ((Date.parse(d) - t0) / Math.max(1, t1 - t0));
-    const y = v => T + (H - T - B) * (1 - v / Math.max(1, total));
-    let path = "";
-    days.forEach((d, i) => { path += i ? ` H${x(d).toFixed(1)} V${y(progress[d]).toFixed(1)}` : `M${x(d).toFixed(1)} ${y(progress[d]).toFixed(1)}`; });
-    const grid = [0, .5, 1].map(r => `<line x1="${L}" x2="${W - R}" y1="${y(total * r)}" y2="${y(total * r)}" class="pg-grid"/><text x="${L - 6}" y="${y(total * r) + 4}" class="pg-ax" text-anchor="end">${Math.round(total * r)}</text>`).join("");
-    const pts = days.map(d => `<circle cx="${x(d)}" cy="${y(progress[d])}" r="4" class="pg-pt"/><circle cx="${x(d)}" cy="${y(progress[d])}" r="12" class="pg-hit" data-tip="${d}: ${progress[d]} / ${total} found"/>`).join("");
-    return `<div class="row pgwrap"><svg viewBox="0 0 ${W} ${H}" class="pgchart" role="img" aria-label="Databanks found over time">${grid}
-      <path d="${path}" class="pg-line"/>${pts}
-      <text x="${L}" y="${H - 5}" class="pg-ax">${days[0]}</text><text x="${W - R}" y="${H - 5}" class="pg-ax" text-anchor="end">${days[days.length - 1]}</text></svg></div>`;
-  }
-
-  function renderProfile() {
-    const [f, t] = countOf(entries);
-    const pct = t ? Math.round(f / t * 100) : 0;
-    const rows = [
-      ["TOOLS", "#9cff6b", entries.filter(e => e.section === "tools")],
-      ["PERSON ENTRIES", "#8a8aff", entries.filter(e => e.section === "bio")],
-      ...PDA_DATA.documents.map((g, i) => [g.name.toUpperCase(), ["#45e3f0", "#f4ee3c", "#ff79e0"][i % 3], g.items])
-    ].map(([n, c, list]) => { const [a, b] = countOf(list); return `<div class="row"><b style="color:${c}">${n}:</b> ${a} / ${b}</div>`; }).join("");
-    const initial = (user || "?").trim().charAt(0).toUpperCase() || "?";
-    screen.innerHTML = `
-      <div class="profile">
-        <div class="avatar"><div class="uname">${esc(user || "player")}</div><div class="face">${esc(initial)}</div></div>
-        <div class="rows">
-          <h3>USER PROFILE //</h3>
-          <div class="row"><b style="color:#4fd8ff">USER:</b><input id="uname" maxlength="40" placeholder="type your name" value="${esc(user)}"></div>
-          <div class="row"><b style="color:#ffb347">COMPLETION:</b> ${pct}%</div>
-          <div class="row bar"><span class="fill" style="width:${pct}%"></span><span><b style="color:#c8d0ff">DATABANKS FOUND:</b> ${f} / ${t}</span></div>
-        </div>
-        <div class="rows wide">
-          <h3>SAVE PROFILES //</h3>
-          <div class="row profrow">
-            <select id="profSel">${PROF.list.map(n => `<option${n === PROF.active ? " selected" : ""}>${esc(n)}</option>`).join("")}</select>
-            <input id="profNew" maxlength="24" placeholder="new profile name">
-            <button class="mini-btn" id="profAdd">CREATE</button>
-            ${PROF.active !== "Main" ? '<button class="mini-btn danger" id="profDel">DELETE THIS PROFILE</button>' : ""}
-            <span class="dim">Separate checklists, like for an alt.</span>
-          </div>
-        </div>
-        <div class="rows wide">
-          <h3>DATABANK PROGRESS //</h3>
-          ${rows}
-        </div>
-        <div class="rows wide">
-          <h3>USER FAVOURITES //</h3>
-          ${favRows()}
-        </div>
-        <div class="rows wide">
-          <h3>THIS SESSION //</h3>
-          ${sessionRow()}
-          ${progressChart()}
-        </div>
-        <div class="rows wide">
-          <h3>RECENTLY FOUND //</h3>
-          ${recentRows()}
-        </div>
-      </div>`;
-    $("#profSel").onchange = ev => { PROF.active = ev.target.value; save(KEY_PROF, PROF); ui.detail = null; persistUI(); location.reload(); };
-    $("#profAdd").onclick = () => {
-      const n = $("#profNew").value.trim().replace(/[@|]/g, "");
-      if (!n) { toast("Type a name for the new profile."); return; }
-      if (PROF.list.includes(n)) { toast("A profile with that name already exists."); return; }
-      PROF.list.push(n); PROF.active = n; save(KEY_PROF, PROF); location.reload();
-    };
-    const del = $("#profDel");
-    if (del) del.onclick = () => {
-      if (!del.dataset.armed) { del.dataset.armed = 1; del.textContent = "CLICK AGAIN TO DELETE"; play("warn"); return; }
-      ["pda-found-v1", "pda-user-v1", "pda-fav-v1", "pda-notes-v1", "pda-log-v1", "pda-friend-v1", "pda-since-backup-v1"].forEach(k => { try { localStorage.removeItem(`${k}@${PROF.active}`); } catch {} });
-      PROF.list = PROF.list.filter(x => x !== PROF.active); PROF.active = "Main"; save(KEY_PROF, PROF); location.reload();
-    };
-    $("#uname").addEventListener("input", ev => {
-      user = ev.target.value; save(KEY_USER, user);
-      $(".uname").textContent = user || "player";
-      $(".face").textContent = (user.trim().charAt(0) || "?").toUpperCase();
-    });
-  }
-
   const bulkKey = n => String(n).toLowerCase().replace(/[^a-z0-9$+]/g, "");
   function bulkMark(text) {
     const lines = String(text).split(/\r?\n/).map(l => l
@@ -2750,34 +2726,6 @@ const BEST_FIRST = 30;
     return { marked: uniq.length, already, miss };
   }
 
-  function sessionFinds() {
-    const before = new Set((sessionStart && sessionStart.ids) || []);
-    return Object.keys(found).filter(id => !before.has(id) && byId.has(id)).map(id => byId.get(id));
-  }
-  function sessionText() {
-    const got = sessionFinds();
-    const groups = new Map();
-    got.forEach(e => { const g = { tools: "TOOLS", bio: "BIOGRAPHY", docs: "DOCUMENTS" }[e.section] + " › " + e.group; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(e.isCard ? e.name : e.name); });
-    return `PDA — found this run${user ? " by " + user : ""}: ${got.length}\n` + [...groups].map(([g, l]) => `\n${g}\n` + l.sort(collator.compare).map(n => "- " + n).join("\n")).join("\n");
-  }
-  function sessionRow() {
-    const got = sessionFinds();
-    const mins = sessionStart ? Math.max(1, Math.round((Date.now() - sessionStart.t) / 60000)) : 0;
-    return `<div class="row"><b style="color:#6cff6c">FOUND THIS RUN:</b> ${got.length} <span class="dim">· since you opened the site ${mins} min ago</span>
-      ${got.length ? '<button class="mini-btn" data-copyrun title="Copy everything you found this run as a list">COPY LIST</button> <button class="mini-btn" data-newrun title="Start counting a new run from now">NEW RUN</button>' : ""}</div>
-      ${got.length ? `<div class="runlist">${sortEntries(got).map(e => `<button class="linkish" data-${{ tools: "open-tool", bio: "open", docs: "open-doc" }[e.section]}="${esc(e.id)}">${esc(e.name)}</button>`).join(", ")}</div>` : ""}`;
-  }
-  function favRows() {
-    const ids = Object.keys(favs).filter(id => byId.has(id));
-    if (!ids.length) return '<div class="row dim">Press ♥︎ on any page to add it here.</div>';
-    const groupsOf = [["FAVOURITE GUNS", "#9cff6b", "tools"], ["FAVOURITE PERSON ENTRIES", "#4fd8ff", "bio"], ["FAVOURITE DOCUMENTS", "#ff79e0", "docs"]];
-    return groupsOf.map(([title, c, sec]) => {
-      const list = ids.map(id => byId.get(id)).filter(e => e.section === sec);
-      if (!list.length) return "";
-      const open = { tools: "data-tool", bio: "data-person", docs: "data-open-doc" }[sec];
-      return `<div class="row"><b style="color:${c}">${title}:</b> ${list.map(e => `<button class="linkish" ${open}="${esc(e.id)}">${esc(e.name)}</button>`).join(", ")}</div>`;
-    }).join("");
-  }
   function ago(t) {
     const s = Math.max(1, Math.round((Date.now() - t) / 1000));
     if (s < 60) return "just now";
@@ -2785,18 +2733,6 @@ const BEST_FIRST = 30;
     const h = Math.round(m / 60); if (h < 24) return `${h} hr ago`;
     const d = Math.round(h / 24); return `${d} day${d > 1 ? "s" : ""} ago`;
   }
-  function recentRows() {
-    const list = history_.slice(0, 15);
-    if (!list.length) return '<div class="row dim">Nothing yet. Things you mark show up here.</div>';
-    return list.map(h => {
-      const when = `<span class="when">${ago(h.t)}</span>`;
-      if (h.undo) return `<div class="row dim">${when}Undid a change</div>`;
-      if (h.bulk) return `<div class="row">${when}<b style="color:${h.on ? "#6cff6c" : "#ff6a6a"}">${h.on ? "FOUND" : "UNMARKED"}</b> ${h.n} entries <span class="dim">(${esc(h.bulk)})</span></div>`;
-      const e = byId.get(h.id); if (!e) return "";
-      return `<div class="row">${when}<b style="color:${h.on ? "#6cff6c" : "#ff6a6a"}">${h.on ? "FOUND" : "UNMARKED"}</b> <button class="linkish" ${{ tools: "data-tool", bio: "data-person", docs: "data-open-doc" }[e.section]}="${esc(e.id)}">${esc(e.name)}</button></div>`;
-    }).join("");
-  }
-
   const h5 = id => { let h = 0x811c9dc5; for (const ch of id) { h ^= ch.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(36).padStart(7, "0").slice(-5); };
   const byHash = new Map(entries.map(e => [h5(e.id), e.id]));
   Object.entries(MOVED).forEach(([o, n]) => { if (!byHash.has(h5(o))) byHash.set(h5(o), n); });
@@ -3082,7 +3018,7 @@ const BEST_FIRST = 30;
     } catch {}
   }
   function setAdmin(on) {
-    const want = ["profile", "cloud", "manual", "settings", "community", ...(on ? ["admin"] : [])];
+    const want = ["missing", "cloud", "manual", "settings", "community", ...(on ? ["admin"] : [])];
     const was = effectsVisible();
     if (want.join() !== BOTTOM_TABS.join()) { BOTTOM_TABS = want; if (!on && ui.tab === "admin") ui.tab = "community"; renderTabs(); }
     if (was !== effectsVisible()) { if (!effectsVisible() && ui.tab === "effects") { ui.tab = "tools"; render(); } renderTabs(); }
@@ -3737,7 +3673,7 @@ const BEST_FIRST = 30;
     { h: "Whole tier", tab: "tools", el: near(".tier-head.clickable"), p: "Click a <b>TIER</b> bar to mark everything in it." },
     { h: "Search", tab: "tools", el: () => $("#search"), p: "Type a name and press <b>ENTER</b> to mark it found." },
     { h: "On a page", detail: true, el: near("[data-marknext]", ".hright, span"), p: "<b>FOUND + NEXT</b> marks this and opens the next one you're missing." },
-    { h: "Checklist", tab: "missing", el: near("[data-unlockall]", "div"), p: "Everything you still need, in one list. Already found it all in game? Press <b>UNLOCK ALL</b>." },
+    { h: "Checklist", tab: "missing", el: near("[data-unlockall]", "div"), p: "Everything you still need, in one list. Already found it all in game? Press <b>UNLOCK ALL</b>. <b>SAVES</b> at the top keep separate checklists, like for an alt." },
     { h: "Calculator", tab: "damage", el: near("[data-pk='dmggun']", ".dbox"), p: "Pick a weapon, ammo and target to see hits to kill." },
     { h: "Save your progress", tab: "cloud", el: near("#exp", "div"), p: "Progress is stored in this browser only. Download a backup, or use a transfer link to move it to another device." },
     { h: "Done", p: "<b>Ctrl+Z</b> undoes a mistake. Replay this tour in <b>SETTINGS</b>." }
@@ -4675,7 +4611,7 @@ Built with AI (Claude).`;
     };
   }
 
-  const SCROLLERS = "#grid, .cards, .results, .erows, .manual, .settings, .profile, .cloud-body";
+  const SCROLLERS = "#grid, .cards, .results, .erows, .manual, .settings, .cloud-body";
   function keepScroll(fn) {
     const sc = screen.querySelector(SCROLLERS);
     const y = sc ? sc.scrollTop : 0;
@@ -4819,8 +4755,6 @@ Built with AI (Claude).`;
         api("POST", "/api/admin/blocks", { sub: +b.dataset.admblock, purge: true }).then(([st, r]) => { if (st !== 201) { toast(r.error || "Couldn't block."); play("warn"); return; } play("unmarked"); toast("Blocked. They can't send anything else."); loadAdmin(); }); return; } }
     { const b = t.closest("[data-admunblock]"); if (b) { api("DELETE", "/api/admin/blocks/" + b.dataset.admunblock).then(() => { play("click"); toast("Unblocked."); loadAdmin(); }); return; } }
     { const b = t.closest("[data-admdel]"); if (b) { if (!b.dataset.armed) { b.dataset.armed = 1; b.textContent = "SURE?"; play("warn"); return; } api("DELETE", "/api/admin/submissions/" + b.dataset.admdel).then(() => { play("unmarked"); loadAdmin(); }); return; } }
-    if (t.closest("[data-copyrun]")) { play("click"); const txt = sessionText(); (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast("This run's finds copied.")).catch(() => toast(txt, { ms: 12000 })); return; }
-    if (t.closest("[data-newrun]")) { sessionStart = { f: countOf(entries)[0], t: Date.now(), ids: Object.keys(found) }; try { sessionStorage.setItem("pda-session-" + PROF.active, JSON.stringify(sessionStart)); } catch {} play("confirm"); toast("New run started."); keepScroll(render); return; }
     if (t.closest("[data-lclear]")) { if (loadout.items.length) { loadout.items = []; saveLoad(); play("unmarked"); render(); toast("Cleared."); } return; }
     if (t.closest("[data-lcopy]")) { play("click"); const txt = loadoutText(); (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast("Copied.")).catch(() => toast(txt, { ms: 12000 })); return; }
     if (t.closest("[data-copylist]")) { play("click"); const txt = missingText(); (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast("Missing list copied.")).catch(() => toast("Couldn't copy. Try PRINT instead.")); return; }
@@ -4864,7 +4798,7 @@ Built with AI (Claude).`;
       const id = fav.dataset.fav;
       if (favs[id]) delete favs[id]; else favs[id] = 1;
       save(KEY_FAV, favs); play("click");
-      toast(favs[id] ? "Added to favourites. It shows on your Profile." : "Removed from favourites.");
+      toast(favs[id] ? "Added to favourites." : "Removed from favourites.");
       render(); return;
     }
     const bt = t.closest("[data-btab]");

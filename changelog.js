@@ -1,5 +1,7 @@
 const PDA_CHANGELOG = [
   { date: "2026-12-10", items: [
+    "PROFILE removed; saves now on CHECKLIST",
+    "CHECKLIST moved to the bottom bar",
     "Look closer to the in-game PDA"
   ]},
   { date: "2026-12-09", items: [
