@@ -1684,3 +1684,9 @@ body.wknosel, body.wknosel * { user-select: none !important; }
 .manual2 .mancred p { margin: 0 0 6px; font-size: 17px; font-weight: 700; color: #fff; }
 .manual2 .mancred p:last-child { margin: 0; }
 .manual2 .mancred a { color: #ffe139; font-weight: 800; }
+.manual2 .mannav .manedbtn { margin-left: auto; }
+.manedpage { padding: 8px; }
+.manedpage .manprev { max-height: none; }
+.manual2 .mannav { flex-wrap: wrap; }
+.manual2 .mannav .mini-btn { white-space: nowrap; }
+.manedpage #manText { min-height: 360px; }

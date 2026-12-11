@@ -3594,19 +3594,7 @@ const BEST_FIRST = 30;
       const id = adm.edit.ammo; const [st] = await api("DELETE", "/api/admin/overrides/" + encodeURIComponent(id)).catch(() => [0]);
       if (st === 200) { delete overrides[id]; save("pda-overrides-v1", overrides); applyOverrides(overrides); play("deselect"); toast("Back to the chart's numbers."); adm.edit = null; keepScroll(render); } else toast("Couldn't remove it.");
     });
-    { const mt = $("#manText"); if (mt) mt.oninput = () => { adm.edit.text = mt.value; const pv = screen.querySelector(".manprev"); if (pv) pv.innerHTML = manualHTML(mt.value); }; }
-    on("manGo", async () => {
-      const text = $("#manText").value.trim(); if (!text) { toast("Write something first."); play("warn"); return; }
-      const [st, r] = await api("PUT", "/api/admin/overrides/" + encodeURIComponent(MANUAL_ID), { data: { desc: text }, what: "manual" }).catch(() => [0, {}]);
-      if (st !== 200) { toast(r.error || "Couldn't save."); play("warn"); return; }
-      overrides[MANUAL_ID] = { ...r.data, updated: Math.floor(Date.now() / 1000) }; save("pda-overrides-v1", overrides);
-      adm.edit = null; play("confirm"); toast("Manual updated."); keepScroll(render);
-    });
-    on("manReset", async () => {
-      const [st] = await api("DELETE", "/api/admin/overrides/" + encodeURIComponent(MANUAL_ID)).catch(() => [0]);
-      if (st !== 200) { toast("Couldn't reset it."); play("warn"); return; }
-      delete overrides[MANUAL_ID]; save("pda-overrides-v1", overrides); adm.edit = null; play("deselect"); toast("Manual is back to the default."); keepScroll(render);
-    });
+    bindManualEditor();
     on("noticeGo", async () => {
       const text = $("#noticeText").value.trim(); if (!text) { toast("Write the notice first."); play("warn"); return; }
       await pubAmmo("site|notice", { text, level: $("#noticeLevel").value }, "Notice is up. Everyone sees it within a minute.");
@@ -4425,7 +4413,7 @@ Built with AI (Claude).`;
     }
     return out + esc(s.slice(i));
   };
-  const manualHTML = t => {
+  const manualHTML = (t, extra = "") => {
     const secs = []; let sec = null, card = null;
     t.split("\n").map(l => l.trim()).filter(Boolean).forEach(l => {
       let m;
@@ -4436,19 +4424,42 @@ Built with AI (Claude).`;
       (card ? card.ps : sec.intro).push(l);
     });
     for (const x of [...secs]) { const k = x.cards.findIndex(c => /credit/i.test(c.h)); if (k < 0) continue; const [c] = x.cards.splice(k, 1); secs.unshift({ t: c.h, cred: true, intro: c.ps, cards: [], keys: [] }); break; }
-    const nav = secs.filter(x => x.t).length > 1 ? `<div class="mannav">${secs.map((x, i) => x.t ? `<button class="mini-btn" data-manjump="${i}">${manLinks(x.t)}</button>` : "").join("")}</div>` : "";
+    const nav = secs.filter(x => x.t).length > 1 || extra ? `<div class="mannav">${secs.map((x, i) => x.t ? `<button class="mini-btn" data-manjump="${i}">${manLinks(x.t)}</button>` : "").join("")}${extra}</div>` : "";
     return nav + secs.map((x, i) => `${x.t ? `<h3 id="man-${i}">${manLinks(x.t)}</h3>` : ""}
       ${x.intro.length ? `<div class="${x.cred ? "mancred" : "manintro"}">${x.intro.map(p => `<p>${manLinks(p)}</p>`).join("")}</div>` : ""}
       ${x.cards.length ? `<div class="ccards">${x.cards.map(c => `<div class="ccard"><div class="cct">${manLinks(c.h)}</div>${c.ps.map(p => `<p>${manLinks(p)}</p>`).join("")}</div>`).join("")}</div>` : ""}
       ${x.keys.length ? `<div class="mankeys">${x.keys.map(([k, v]) => `<div class="mkey"><kbd>${manLinks(k)}</kbd><span>${manLinks(v)}</span></div>`).join("")}</div>` : ""}`).join("");
   };
   function renderManual() {
-    screen.innerHTML = `<div class="settings cloud2 manual2">${manualHTML(manualText())}${amAdmin() ? '<div class="btnrow manedit"><button class="mini-btn" data-admmanual>EDIT MANUAL</button></div>' : ""}</div>`;
+    if (adm.edit && adm.edit.manual && amAdmin()) {
+      screen.innerHTML = `<div class="results manedpage">${manualEditorHTML()}</div>`;
+      bindManualEditor();
+      const c = $("#admCancel"); if (c) c.onclick = () => { adm.edit = null; play("back"); render(); };
+      return;
+    }
+    const edit = amAdmin() ? '<button class="mini-btn go manedbtn" data-admmanual>&#9998;&#xFE0E; EDIT THIS PAGE</button>' : "";
+    screen.innerHTML = `<div class="settings cloud2 manual2">${manualHTML(manualText(), edit)}</div>`;
     screen.querySelectorAll("[data-manjump]").forEach(b => b.onclick = () => { const h = $("#man-" + b.dataset.manjump); if (h) { play("click"); h.scrollIntoView({ behavior: "smooth", block: "start" }); } });
+  }
+  function bindManualEditor() {
+    const on = (id, fn) => { const el = $("#" + id); if (el) el.onclick = fn; };
+    { const mt = $("#manText"); if (mt) mt.oninput = () => { adm.edit.text = mt.value; const pv = screen.querySelector(".manprev"); if (pv) pv.innerHTML = manualHTML(mt.value); }; }
+    on("manGo", async () => {
+      const text = $("#manText").value.trim(); if (!text) { toast("Write something first."); play("warn"); return; }
+      const [st, r] = await api("PUT", "/api/admin/overrides/" + encodeURIComponent(MANUAL_ID), { data: { desc: text }, what: "manual" }).catch(() => [0, {}]);
+      if (st !== 200) { toast(r.error || "Couldn't save."); play("warn"); return; }
+      overrides[MANUAL_ID] = { ...r.data, updated: Math.floor(Date.now() / 1000) }; save("pda-overrides-v1", overrides);
+      adm.edit = null; play("confirm"); toast("Information page updated."); keepScroll(render);
+    });
+    on("manReset", async () => {
+      const [st] = await api("DELETE", "/api/admin/overrides/" + encodeURIComponent(MANUAL_ID)).catch(() => [0]);
+      if (st !== 200) { toast("Couldn't reset it."); play("warn"); return; }
+      delete overrides[MANUAL_ID]; save("pda-overrides-v1", overrides); adm.edit = null; play("deselect"); toast("Information page is back to the default."); keepScroll(render);
+    });
   }
   function manualEditorHTML() {
     const t = adm.edit.text != null ? adm.edit.text : manualText();
-    return `<div class="dbox admedit"><div class="dhead">Manual</div><div class="dform">
+    return `<div class="dbox admedit"><div class="dhead">Information page</div><div class="dform">
       <p class="dim">== TITLE == makes a section. # Heading makes a heading. - TEXT makes a key line. Anything else is a paragraph. [words](https://link) makes a link.</p>
       <label>TEXT<textarea id="manText" rows="18" maxlength="8000">${esc(t)}</textarea></label>
       <div class="btnrow"><button class="pbtn" id="manGo">PUBLISH</button>${overrides[MANUAL_ID] ? '<button class="pbtn danger" id="manReset">BACK TO DEFAULT</button>' : ""}<button class="pbtn" id="admCancel">CANCEL</button></div>
@@ -4668,7 +4679,7 @@ Built with AI (Claude).`;
     { const b = t.closest("[data-admammo]"); if (b) { adm.edit = { ammo: b.dataset.admammo || null }; play("click"); render(); const sc = screen.querySelector(".results"); if (sc) sc.scrollTop = 0; return; } }
     if (t.closest("[data-admsheetgo]")) { sheetApply(); return; }
     if (t.closest("[data-admammoadd]")) { adm.edit = { ammo: "" }; play("click"); render(); const sc = screen.querySelector(".results"); if (sc) sc.scrollTop = 0; return; }
-    if (t.closest("[data-admmanual]") && amAdmin()) { adm.edit = { manual: true }; ui.tab = "admin"; detail = null; persistUI(); play("click"); renderTabs(); render(); const sc = screen.querySelector(".results"); if (sc) sc.scrollTop = 0; return; }
+    if (t.closest("[data-admmanual]") && amAdmin()) { adm.edit = { manual: true }; if (ui.tab !== "manual") ui.tab = "admin"; detail = null; persistUI(); play("click"); renderTabs(); render(); const sc = screen.querySelector(".results"); if (sc) sc.scrollTop = 0; return; }
     if (t.closest("[data-admcats]")) { adm.edit = { cats: {} }; play("click"); render(); const sc = screen.querySelector(".results"); if (sc) sc.scrollTop = 0; return; }
     { const b = t.closest("[data-admcatdel]"); if (b) { if (!+b.dataset.admcatn && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = "SURE?"; play("warn"); return; } catDelete(b.dataset.admcatdel, +b.dataset.admcatn); return; } }
     if (t.closest("[data-admnotice]")) { adm.edit = { notice: true }; play("click"); render(); const sc = screen.querySelector(".results"); if (sc) sc.scrollTop = 0; return; }
