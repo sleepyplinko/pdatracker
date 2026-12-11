@@ -910,7 +910,8 @@
     const grid = $("#grid"), h = grid && grid.querySelector(`.tier-head[data-tier$="|${b.dataset.tierjump}"], .tier-head[data-tierkey$="|${b.dataset.tierjump}"]`); if (!h) return;
     play("click");
     const jump = grid.querySelector(".tierjump");
-    const y = grid.scrollTop + h.getBoundingClientRect().top - grid.getBoundingClientRect().top - (jump ? jump.offsetHeight + 4 : 0);
+    const nx = h.nextElementSibling, ref = nx ? nx.getBoundingClientRect().top - h.offsetHeight - (parseFloat(getComputedStyle(h).marginBottom) || 0) : h.getBoundingClientRect().top;
+    const y = Math.max(0, grid.scrollTop + ref - grid.getBoundingClientRect().top - (jump ? jump.offsetHeight + 4 : 0));
     grid.scrollTo({ top: y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   });
 
