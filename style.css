@@ -1664,3 +1664,23 @@ body.wknosel, body.wknosel * { user-select: none !important; }
 #phoneprev .ppstage { flex: 1; min-height: 0; display: grid; place-items: center; overflow: hidden; }
 #phoneprev .ppphone { box-sizing: content-box; padding: 12px; background: #111; border: 2px solid #555; border-radius: 28px; box-shadow: 0 10px 40px rgba(0,0,0,.7); transform-origin: center; flex: 0 0 auto; }
 #phoneprev iframe { width: 100%; height: 100%; border: 0; border-radius: 16px; background: #000; display: block; }
+
+.manual2 .mannav { position: sticky; top: 0; z-index: 2; display: flex; gap: 6px; padding: 8px 10px; background: rgba(10,10,10,.85); border-bottom: 1px solid rgba(160,160,160,.4); }
+.manual2 .mannav .mini-btn { text-transform: uppercase; font-size: 13px; padding: 0 14px; height: 28px; }
+.manual2 h3 { scroll-margin-top: 46px; }
+.manual2 .manintro { padding: 10px 14px 0; }
+.manual2 .manintro p { margin: 0 0 4px; font-size: 16px; font-weight: 700; color: #eee; }
+.manual2 .ccard p { font-size: 15px; }
+.manual2 a { color: #9ad0ff; text-decoration: underline; word-break: break-word; }
+.manual2 a:hover { color: #fff; }
+.manual2 .cct a { -webkit-text-fill-color: #9ad0ff; }
+.manual2 .mankeys { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px; padding: 8px 10px 12px; }
+.manual2 .mkey { display: flex; align-items: center; gap: 10px; padding: 6px 10px; background: linear-gradient(90deg, rgba(70,70,70,.55), rgba(50,50,50,.4)); border: 1px solid rgba(160,160,160,.4); border-radius: 4px; }
+.manual2 kbd { min-width: 64px; padding: 3px 8px; text-align: center; font: 800 14px var(--font); color: #2c2c2c; background: linear-gradient(#fff, #c8c8c8); border: 1px solid #000; border-radius: 4px; box-shadow: 0 2px 0 #555; }
+.manual2 .mkey span { font-size: 16px; font-weight: 700; color: #eee; }
+.manual2 .manedit { padding: 0 10px 12px; }
+.manprev { max-height: 420px; }
+.manual2 .mancred { margin: 10px 10px 12px; padding: 12px 16px; background: linear-gradient(90deg, rgba(90,80,20,.6), rgba(50,45,10,.45)); border: 2px solid #ffe139; border-radius: 6px; box-shadow: 0 0 12px rgba(255,225,57,.25); }
+.manual2 .mancred p { margin: 0 0 6px; font-size: 17px; font-weight: 700; color: #fff; }
+.manual2 .mancred p:last-child { margin: 0; }
+.manual2 .mancred a { color: #ffe139; font-weight: 800; }

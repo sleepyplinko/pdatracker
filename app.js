@@ -487,7 +487,7 @@
   document.addEventListener("click", e => { if (e.target.closest("#installBtn, [data-install]")) doInstall(); });
 
   const TABS = ["cloud", "manual", "settings", "tools", "biography", "documents", "missing", "loadout", "damage", "community", "admin"];
-  const TAB_LABEL = { locations: "LOCATIONS", effects: "EFFECTS", map: "MAP", missing: "CHECKLIST", community: "SUBMIT", damage: "CALCULATOR", admin: "ADMIN" };
+  const TAB_LABEL = { manual: "INFORMATION", locations: "LOCATIONS", effects: "EFFECTS", map: "MAP", missing: "CHECKLIST", community: "SUBMIT", damage: "CALCULATOR", admin: "ADMIN" };
 
   const TOP_TABS = ["tools", "biography", "documents", ...CUSTOM_TABS.map(t => "x:" + t.key), "damage", "locations"];
   const tabOf = key => CUSTOM_TABS.find(t => t.key === key);
@@ -745,7 +745,7 @@
     document.body.classList.toggle("kbmode", !!settings.kbMode);
     document.body.classList.toggle("cb", !!settings.cbMode);
     document.body.classList.toggle("admintab", ui.tab === "admin");
-    document.body.classList.toggle("loctab", ui.tab === "locations");
+    document.body.classList.toggle("loctab", ui.tab === "locations" || ui.tab === "manual");
     syncToolbar(); renderBanner();
     if (detail && detail.type === "compare") return renderCompare();
     if (detail && byId.has(detail.id)) {
@@ -4425,15 +4425,26 @@ Built with AI (Claude).`;
     }
     return out + esc(s.slice(i));
   };
-  const manualHTML = t => t.split("\n").map(l => l.trim()).filter(Boolean).map(l => {
-    let m;
-    if ((m = l.match(/^==\s*(.+?)\s*==$/))) return `<h3>-=-=- ${manLinks(m[1])} -=-=-</h3>`;
-    if ((m = l.match(/^#\s*(.+)$/))) return `<h4>${manLinks(m[1])}</h4>`;
-    if ((m = l.match(/^-\s+(.+)$/))) return `<div class="k">${manLinks(m[1])}</div>`;
-    return `<p>${manLinks(l)}</p>`;
-  }).join("");
+  const manualHTML = t => {
+    const secs = []; let sec = null, card = null;
+    t.split("\n").map(l => l.trim()).filter(Boolean).forEach(l => {
+      let m;
+      if ((m = l.match(/^==\s*(.+?)\s*==$/))) { sec = { t: m[1], intro: [], cards: [], keys: [] }; secs.push(sec); card = null; return; }
+      if (!sec) { sec = { t: "", intro: [], cards: [], keys: [] }; secs.push(sec); }
+      if ((m = l.match(/^#\s*(.+)$/))) { card = { h: m[1], ps: [] }; sec.cards.push(card); return; }
+      if ((m = l.match(/^-\s+(.+)$/))) { const k = m[1].match(/^(.+?)\s+-\s+(.+)$/); sec.keys.push(k ? [k[1], k[2]] : [m[1], ""]); return; }
+      (card ? card.ps : sec.intro).push(l);
+    });
+    for (const x of [...secs]) { const k = x.cards.findIndex(c => /credit/i.test(c.h)); if (k < 0) continue; const [c] = x.cards.splice(k, 1); secs.unshift({ t: c.h, cred: true, intro: c.ps, cards: [], keys: [] }); break; }
+    const nav = secs.filter(x => x.t).length > 1 ? `<div class="mannav">${secs.map((x, i) => x.t ? `<button class="mini-btn" data-manjump="${i}">${manLinks(x.t)}</button>` : "").join("")}</div>` : "";
+    return nav + secs.map((x, i) => `${x.t ? `<h3 id="man-${i}">${manLinks(x.t)}</h3>` : ""}
+      ${x.intro.length ? `<div class="${x.cred ? "mancred" : "manintro"}">${x.intro.map(p => `<p>${manLinks(p)}</p>`).join("")}</div>` : ""}
+      ${x.cards.length ? `<div class="ccards">${x.cards.map(c => `<div class="ccard"><div class="cct">${manLinks(c.h)}</div>${c.ps.map(p => `<p>${manLinks(p)}</p>`).join("")}</div>`).join("")}</div>` : ""}
+      ${x.keys.length ? `<div class="mankeys">${x.keys.map(([k, v]) => `<div class="mkey"><kbd>${manLinks(k)}</kbd><span>${manLinks(v)}</span></div>`).join("")}</div>` : ""}`).join("");
+  };
   function renderManual() {
-    screen.innerHTML = `<div class="manual">${manualHTML(manualText())}${amAdmin() ? '<div class="btnrow"><button class="mini-btn" data-admmanual>EDIT MANUAL</button></div>' : ""}</div>`;
+    screen.innerHTML = `<div class="settings cloud2 manual2">${manualHTML(manualText())}${amAdmin() ? '<div class="btnrow manedit"><button class="mini-btn" data-admmanual>EDIT MANUAL</button></div>' : ""}</div>`;
+    screen.querySelectorAll("[data-manjump]").forEach(b => b.onclick = () => { const h = $("#man-" + b.dataset.manjump); if (h) { play("click"); h.scrollIntoView({ behavior: "smooth", block: "start" }); } });
   }
   function manualEditorHTML() {
     const t = adm.edit.text != null ? adm.edit.text : manualText();
@@ -4441,7 +4452,7 @@ Built with AI (Claude).`;
       <p class="dim">== TITLE == makes a section. # Heading makes a heading. - TEXT makes a key line. Anything else is a paragraph. [words](https://link) makes a link.</p>
       <label>TEXT<textarea id="manText" rows="18" maxlength="8000">${esc(t)}</textarea></label>
       <div class="btnrow"><button class="pbtn" id="manGo">PUBLISH</button>${overrides[MANUAL_ID] ? '<button class="pbtn danger" id="manReset">BACK TO DEFAULT</button>' : ""}<button class="pbtn" id="admCancel">CANCEL</button></div>
-      <h4 class="admh4">PREVIEW</h4><div class="manual manprev">${manualHTML(t)}</div>
+      <h4 class="admh4">PREVIEW</h4><div class="settings cloud2 manual2 manprev">${manualHTML(t)}</div>
     </div></div>`;
   }
 
