@@ -15,7 +15,6 @@
   const KEY_SET   = "pda-settings-v1";
   const KEY_UI    = "pda-ui-v1";
   const KEY_USER  = pk("pda-user-v1");
-  const KEY_FAV   = pk("pda-fav-v1");
   const KEY_NOTES = pk("pda-notes-v1");
   const KEY_LOG   = pk("pda-log-v1");
   const KEY_SEEN  = "pda-seen-v1";
@@ -34,7 +33,7 @@
   if (!Array.isArray(ui.cmp)) ui.cmp = [];
   if (!ui.scroll || typeof ui.scroll !== "object") ui.scroll = {};
   if (!("filter" in savedUI) && settings.hideFound) ui.filter = "missing";
-  let favs     = load(KEY_FAV, {});
+  try { localStorage.removeItem(pk("pda-fav-v1")); } catch {}
   let notes    = load(KEY_NOTES, {});
 
   const MOVED = { "d|notes|???4": "d|notes|evacuation day", "d|locations|???22": "d|locations|restaurant", "b|miscellaneous|wc emissary": "b|wc|wc emissary", "b|miscellaneous|wc speedster": "b|wc|wc speedster" };
@@ -44,7 +43,7 @@
     if (ch) save(key, obj);
     return obj;
   };
-  migrateIds(found, KEY_FOUND); migrateIds(favs, KEY_FAV); migrateIds(notes, KEY_NOTES);
+  migrateIds(found, KEY_FOUND); migrateIds(notes, KEY_NOTES);
   let history_ = load(KEY_LOG, []);
   let friend   = load(KEY_FRIEND, null);
   let sinceBackup = load(KEY_SINCE, 0);
@@ -115,7 +114,7 @@
   const preloadSfx = () => { ["pointerdown", "keydown", "mousemove", "touchstart"].forEach(t => removeEventListener(t, preloadSfx, true)); Object.keys(SFX).forEach(k => { if (SFX[k].file) { const x = new Audio(); x.preload = "auto"; x.src = SFX[k].file; } }); };
   ["pointerdown", "keydown", "mousemove", "touchstart"].forEach(t => addEventListener(t, preloadSfx, { capture: true, passive: true }));
 
-  const HOVERABLE = "[data-hidedone], .pg-hit, .hbtn, .mini-btn, .xbtn, .lbnav, .cmpbar button, .zoomable, .favbtn, .btab, .chip-btn, .viewtools button, .sres-ic, .tabbtn, .tab, .cat, .tile, .card, .doc, .subtab, .pbtn, .return, .star, .estar, .hstar, .arrow, .linkish, .tier-btn, .tier-yes, .tier-no, .onoff button, .sres-main, .sres-star, .mtab, .clear-search";
+  const HOVERABLE = "[data-hidedone], .pg-hit, .hbtn, .mini-btn, .xbtn, .lbnav, .cmpbar button, .zoomable, .btab, .chip-btn, .viewtools button, .sres-ic, .tabbtn, .tab, .cat, .tile, .card, .doc, .subtab, .pbtn, .return, .star, .estar, .hstar, .arrow, .linkish, .tier-btn, .tier-yes, .tier-no, .onoff button, .sres-main, .sres-star, .mtab, .clear-search";
   let lastHover = null, lastHoverAt = 0;
   let overX = -1, overY = -1;
   document.addEventListener("pointerover", e => {
@@ -765,7 +764,6 @@
     const t = trackOf(e.id);
     const out = [];
     if (friend && !viewOnly && friend.set[t] && !found[t]) out.push(`<b class="bfr" title="${esc(friend.name || "Your friend")} has this and you don't">${esc((friend.name || "F").charAt(0).toUpperCase())}✓</b>`);
-    if (favs[e.id] || favs[t]) out.push('<b class="bfav" title="Favourite">♥︎</b>');
     if (e.hidden) out.push('<b class="bhid" title="Doesn\'t count toward your PDA">HIDDEN</b>');
     if (e.update && e.update === latestUpdate) out.push(`<b class="bnew" title="New in ${esc(e.update)}">NEW</b>`);
     return out.length ? `<span class="badges">${out.join("")}</span>` : "";
@@ -1007,7 +1005,6 @@
   document.addEventListener("click", e => { document.querySelectorAll("details.more[open]").forEach(d => { if (!d.contains(e.target)) d.open = false; }); });
   const linkBtn = id => `<button class="hbtn" data-link="${esc(id)}" title="Copy a link straight to this page">LINK</button>`;
   const suggestBtn = id => `<button class="hbtn" data-suggest="${esc(id)}" title="Send a fix or missing info for this entry (no account needed)">FIX?</button>`;
-  const favBtn = id => `<button class="favbtn${favs[id] ? " on" : ""}" data-fav="${esc(id)}" title="${favs[id] ? "Remove from favourites" : "Add to favourites"}">${I.heart(!!favs[id])}</button>`;
 
   function bottomBox(first, textHTML, noteId, extra) {
     const nt = ui.btab === "notes", gt = !!(extra && extra.tab) && ui.btab === "guide";
@@ -1068,7 +1065,7 @@
           <div class="preview gunprev">${previewHTML(imgs, `<span class="ph">${I.gun}</span>`)}
             <button class="star" id="star" data-star="${esc(e.id)}" aria-pressed="${got}" title="${got ? "Found: click to unmark" : "Not found: click to mark"}">${I.star(got)}</button>
           </div></div>
-        <div class="dbox"><div class="dhead">Statistics<span class="hright">${flowBtns(e)}${moreMenu((fireModes(e).some(m => m.melee || m.cals.length) ? `<button class="hbtn" data-dmgcalc="${esc(e.id)}" title="Work out its damage against anyone">DAMAGE CALC</button>` : "") + `<button class="hbtn${ui.cmp.includes(e.id) ? " on" : ""}" data-cmp="${esc(e.id)}" title="Add to the weapon comparison">${ui.cmp.includes(e.id) ? "COMPARING ✓" : "COMPARE +"}</button>` + linkBtn(e.id) + suggestBtn(e.id))}${favBtn(e.id)}<span class="chip ${got ? "status-found" : "status-missing"}">${got ? "FOUND" : "MISSING"}</span><button class="return" id="ret">RETURN</button></span></div>
+        <div class="dbox"><div class="dhead">Statistics<span class="hright">${flowBtns(e)}${moreMenu((fireModes(e).some(m => m.melee || m.cals.length) ? `<button class="hbtn" data-dmgcalc="${esc(e.id)}" title="Work out its damage against anyone">DAMAGE CALC</button>` : "") + `<button class="hbtn${ui.cmp.includes(e.id) ? " on" : ""}" data-cmp="${esc(e.id)}" title="Add to the weapon comparison">${ui.cmp.includes(e.id) ? "COMPARING ✓" : "COMPARE +"}</button>` + linkBtn(e.id) + suggestBtn(e.id))}<span class="chip ${got ? "status-found" : "status-missing"}">${got ? "FOUND" : "MISSING"}</span><button class="return" id="ret">RETURN</button></span></div>
           <div class="stats"><h2 style="color:${titleCol(e, "#fff")}">// ${esc(l.toUpperCase())}</h2>
             ${statHTML}
             ${countHTML(e)}
@@ -1235,7 +1232,7 @@
           <div class="preview">${got || settings.missingPics ? previewHTML(imgs, `<span class="ph big">${got ? I.person : I.question}</span>`) : `<span class="ph big">${I.question}</span>`}</div>
         </div>
         <div class="dbox edata"><div class="dhead">Enemy Data
-            <span class="hright">${flowBtns(e)}${moreMenu(linkBtn(card.entry.id) + suggestBtn(card.entry.id))}${favBtn(e.id)}<span class="chip ${got ? "status-found" : "status-missing"}">${got ? "FOUND" : "MISSING"}</span><button class="return" id="ret">RETURN</button></span></div>
+            <span class="hright">${flowBtns(e)}${moreMenu(linkBtn(card.entry.id) + suggestBtn(card.entry.id))}<span class="chip ${got ? "status-found" : "status-missing"}">${got ? "FOUND" : "MISSING"}</span><button class="return" id="ret">RETURN</button></span></div>
           <div class="ename"><span${e.ecolor ? ` style="color:${e.ecolor}"` : ` class="egrad"`}>${esc(l)}</span></div>
           <div class="ebody">
             <div class="erows">${empty ? '<div class="esec" style="color:#888">NO DATA ON FILE</div>' : rows}</div>
@@ -1283,7 +1280,7 @@
     const has = !!(notes[e.id] || "").trim();
     screen.innerHTML = `<div class="gdoc">${body}
       <div class="gfoot">${inWiki ? `<button class="gexit" data-wkback="1" title="Back to the page">${EXIT_ICON}</button>` : `<button class="gexit" id="ret" title="Return">${EXIT_ICON}</button>`}
-        <span class="gmid">${inWiki ? '<button class="hbtn" data-wkback="1">BACK TO PAGE</button>' : ""}${flowBtns(e)}<button class="hbtn${nt ? " on" : ""}" data-btab="${nt ? "desc" : "notes"}">${nt ? "BACK TO PAGE" : "MY NOTES" + (has ? " •" : "")}</button>${moreMenu(linkBtn(e.id) + suggestBtn(e.id))}${favBtn(e.id)}</span>
+        <span class="gmid">${inWiki ? '<button class="hbtn" data-wkback="1">BACK TO PAGE</button>' : ""}${flowBtns(e)}<button class="hbtn${nt ? " on" : ""}" data-btab="${nt ? "desc" : "notes"}">${nt ? "BACK TO PAGE" : "MY NOTES" + (has ? " •" : "")}</button>${moreMenu(linkBtn(e.id) + suggestBtn(e.id))}</span>
         <button class="gstar${got ? " on" : ""}" data-star="${esc(e.id)}" aria-pressed="${got}" title="${got ? "Found: click to unmark" : "Click to mark as found"}">${I.star(got)}</button></div></div>`;
   }
 
@@ -1390,11 +1387,11 @@
     return any || out.length ? out.join("") : "";
   }
   function pdaCard(e) {
-    const got = isFound(e.id), look = DOC_LOOK[e.name] || {};
-    return `<div class="wkpdacard"><div class="wkbox-h">PDA ENTRY <span class="chip ${got ? "status-found" : "status-missing"}">${got ? "FOUND" : "MISSING"}</span></div>
+    const look = DOC_LOOK[e.name] || {};
+    return `<div class="wkpdacard"><div class="wkbox-h">PDA ENTRY</div>
       <div class="wkpdafull"><div class="gtitle"${look.bar ? ` style="background:${look.bar}"` : ""}><span${look.tc ? ` style="color:${look.tc}"` : ""}>${esc(look.t || e.name)}</span></div>${gameDocText(e, look)}${e.desc ? "" : wikiCredit("docs", e.name)}</div>
       <div class="wkpdagrip" title="Drag to resize. Double-click to reset."></div>
-      <div class="wkpdafoot"><button class="hbtn" data-wkpdamore="1" hidden>SHOW ALL ▾</button><button class="hbtn wkpdaopen" data-wkpda="1">OPEN IN PDA ›</button></div></div>`;
+      <div class="wkpdafoot"><button class="hbtn" data-wkpdamore="1" hidden>SHOW ALL ▾</button></div></div>`;
   }
   let wkPdaH = load("pda-wk-pdah", {}) || {}, pdaDrag = null;
   function fitPda(id) {
@@ -1465,7 +1462,7 @@
     return `<h1 class="wktitle"${e.ecolor ? ` style="color:${e.ecolor}"` : ""}>${esc(l)}</h1>
         <aside class="wkbox"><div class="wkbox-t">${esc(l)}</div>${wkImgsHTML(w ? w.imgs.filter(x => okSrc(x.src)) : [], l)}${infoRows(w && w.info)}</aside>
         ${wk.notes && !live ? `<div class="wknotes"><div class="wkbox-h">MY NOTES <small class="dim">only you can see these, saved in this browser</small></div><textarea class="notes" data-note="${esc(e.id)}" placeholder="Where you found it, what it needs...">${esc(notes[e.id] || "")}</textarea></div>` : ""}
-        <div class="wkart">${lead}${toc ? `<div class="wktop">${toc}</div>` : ""}${body.html}${gal}${cred}</div>
+        <div class="wkart">${lead}${toc || !e.nopda ? `<div class="wktop">${toc}${e.nopda ? "" : pdaCard(e)}</div>` : ""}${body.html}${gal}${cred}</div>
         <div class="wkclear"></div>${nav}
         ${live ? "" : `<div class="wkcats">Categories: <span>Locations</span></div>`}`;
   }
@@ -2754,7 +2751,7 @@ const BEST_FIRST = 30;
     return { name, set };
   }
   function doExport() {
-    const blob = new Blob([JSON.stringify({ app: "onc-pda-tracker", v: 3, user, found, favs, notes, log: history_, counts, loadout }, null, 1)], { type: "application/json" });
+    const blob = new Blob([JSON.stringify({ app: "onc-pda-tracker", v: 3, user, found, notes, log: history_, counts, loadout }, null, 1)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = `pda-backup-${new Date().toISOString().slice(0, 10)}.json`;
@@ -3848,14 +3845,13 @@ const BEST_FIRST = 30;
     };
     const stop = $("#stopCompare"); if (stop) stop.onclick = () => { friend = null; save(KEY_FRIEND, null); play("back"); render(); };
   }
-  const backupData = () => ({ app: "onc-pda-tracker", v: 3, user, found, favs, notes, log: history_, counts, loadout });
+  const backupData = () => ({ app: "onc-pda-tracker", v: 3, user, found, notes, log: history_, counts, loadout });
 
   function applyBackup(data, mode) {
     if (!data || typeof data.found !== "object") throw new Error("not a backup");
     const inFound = {}; Object.keys(data.found).forEach(k => { if (data.found[k]) inFound[MOVED[k] || k] = 1; });
     if (mode === "merge") {
       found = Object.assign({}, found, inFound);
-      if (data.favs && typeof data.favs === "object") { favs = Object.assign({}, data.favs, favs); save(KEY_FAV, favs); }
       if (data.notes && typeof data.notes === "object") { Object.entries(data.notes).forEach(([k, v]) => { if (v && !notes[k]) notes[k] = v; }); save(KEY_NOTES, notes); }
       if (data.counts && typeof data.counts === "object") { Object.entries(data.counts).forEach(([k, v]) => { counts[k] = Math.max(counts[k] || 0, +v || 0); }); save(KEY_COUNTS, counts); }
       if (data.loadout && Array.isArray(data.loadout.items) && !loadout.items.length) { loadout = data.loadout; save(KEY_LOAD, loadout); }
@@ -3863,7 +3859,6 @@ const BEST_FIRST = 30;
     } else {
       found = inFound;
       if (typeof data.user === "string") { user = data.user; save(KEY_USER, user); }
-      favs = data.favs && typeof data.favs === "object" ? data.favs : {}; save(KEY_FAV, favs);
       notes = data.notes && typeof data.notes === "object" ? data.notes : {}; save(KEY_NOTES, notes);
       counts = data.counts && typeof data.counts === "object" ? data.counts : {}; save(KEY_COUNTS, counts);
       if (data.loadout && Array.isArray(data.loadout.items)) { loadout = data.loadout; save(KEY_LOAD, loadout); }
@@ -4724,14 +4719,6 @@ Built with AI (Claude).`;
     const ct = t.closest("[data-contrib]");
     if (ct) { ev.preventDefault(); submitForm(ct.closest("form")); return; }
 
-    const fav = t.closest("[data-fav]");
-    if (fav) {
-      const id = fav.dataset.fav;
-      if (favs[id]) delete favs[id]; else favs[id] = 1;
-      save(KEY_FAV, favs); play("click");
-      toast(favs[id] ? "Added to favourites." : "Removed from favourites.");
-      render(); return;
-    }
     const bt = t.closest("[data-btab]");
     if (bt) { play("click"); ui.btab = bt.dataset.btab; persistUI(); render(); if (ui.btab === "notes") { const ta = screen.querySelector(".notes"); if (ta) ta.focus(); } return; }
     const st = t.closest("[data-stype]");

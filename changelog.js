@@ -1,5 +1,6 @@
 const PDA_CHANGELOG = [
   { date: "2026-12-11", items: [
+    "Favourites removed",
     "Fixed JUMP TO not going back up",
     "CLOUD tidied up",
     "Light theme removed",

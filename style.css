@@ -612,7 +612,6 @@ button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--cyan);
 .badges b { font: 800 10px/14px var(--font); padding: 0 4px; border-radius: 3px; text-shadow: none; letter-spacing: .04em; }
 .bnew { background: #ff2a8a; color: #fff; }
 .bfr { background: #2a6aff; color: #fff; }
-.bfav { background: #000; color: #ff5a7a; }
 .bhid { background: #555; color: #fff; }
 .card .badges { bottom: 46px; }
 .doc .badges { bottom: 46px; }
@@ -631,10 +630,6 @@ button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--cyan);
 .chip-btn[aria-pressed="true"] { background: var(--bar); color: #111; }
 .chips-note { font-size: 11px; color: #888; margin-left: 6px; }
 
-.favbtn { width: 20px; height: 18px; padding: 0; border: 0; background: none; color: #a33; }
-.favbtn svg { width: 100%; height: 100%; }
-.favbtn.on { color: #ff2a55; }
-.favbtn:hover { transform: scale(1.15); }
 .btabs { justify-content: flex-start; gap: 2px; padding: 0 2px; }
 .btab { height: 20px; padding: 0 10px; border: 0; background: none; color: #555; font: 600 15px var(--font); }
 .btab.on { color: #111; background: rgba(0,0,0,.08); box-shadow: inset 0 -2px 0 #111; }
@@ -685,7 +680,6 @@ button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--cyan);
   .searchbar { flex-wrap: wrap; }
   .viewtools { width: 100%; justify-content: flex-end; }
   .viewtools button { height: 34px; }
-  .favbtn { width: 26px; height: 24px; }
   .toast { bottom: 10px; font-size: 13px; }
 }
 
