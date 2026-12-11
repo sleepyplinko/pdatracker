@@ -2806,12 +2806,11 @@ const BEST_FIRST = 30;
   }
   function accountHTML() {
     if (!API) return "";
-    return `<h4>"FOUND BY %" NUMBERS</h4>
-      <label class="chk"><input type="checkbox" id="anonShare"${settings.anonShare !== false ? " checked" : ""}> Count my finds in the anonymous "found by %" numbers</label>`;
+    const on = settings.anonShare !== false;
+    return `<div class="srow"><div class="onoff"><button class="on" data-anon="1" aria-pressed="${on}">ON</button><button class="off" data-anon="0" aria-pressed="${!on}">OFF</button></div><span class="slbox"><span class="slbl">Count my finds in the anonymous "found by %" numbers?</span></span></div>`;
   }
   function wireAccount() {
-    const el = $("#anonShare");
-    if (el) el.onchange = () => { settings.anonShare = el.checked; save(KEY_SET, settings); play("click"); scheduleSync(100); toast(el.checked ? "Your finds count toward the numbers again." : "Your finds are no longer counted."); };
+    screen.querySelectorAll("[data-anon]").forEach(b => b.onclick = () => { const on = b.dataset.anon === "1"; if (on === (settings.anonShare !== false)) return; settings.anonShare = on; save(KEY_SET, settings); play("click"); scheduleSync(100); screen.querySelectorAll("[data-anon]").forEach(x => x.setAttribute("aria-pressed", String((x.dataset.anon === "1") === on))); toast(on ? "Your finds count toward the numbers again." : "Your finds are no longer counted."); });
   }
   async function openProfileLink() {
     toast("Profile links were retired along with accounts. Ask for a share link from their CLOUD tab instead.", { ms: 7000 });
@@ -2879,9 +2878,7 @@ const BEST_FIRST = 30;
   }
   function importHTML() {
     const res = ocr.found;
-    return `<h4>IMPORT FROM SCREENSHOTS</h4>
-      <p>Drop or paste screenshots of your in-game PDA. You check the list before anything is marked.</p>
-      <label class="dropzone" id="ocrDrop"><input type="file" id="ocrFile" accept="image/*" multiple hidden>${ocr.busy ? `<span id="ocrMsg">${esc(ocr.msg)}</span>` : "<b>DROP SCREENSHOTS HERE</b> or click to choose"}</label>
+    return `<label class="dropzone" id="ocrDrop"><input type="file" id="ocrFile" accept="image/*" multiple hidden>${ocr.busy ? `<span id="ocrMsg">${esc(ocr.msg)}</span>` : "<b>DROP SCREENSHOTS HERE</b> or click to choose"}</label>
       ${!ocr.busy && ocr.msg ? `<div class="msg" style="color:#ff8a7a">${esc(ocr.msg)}</div>` : ""}
       ${res ? (res.length ? `<div class="ocrres"><div class="ocrhead">Found <b>${res.length}</b> new${ocr.already ? ` · ${ocr.already} you already had` : ""}. Untick anything that's wrong:</div>
           <div class="ocrlist">${sortEntries(res.map(x => byId.get(x.id)).filter(Boolean)).map(e => { const x = res.find(r => r.id === e.id);
@@ -3718,16 +3715,11 @@ const BEST_FIRST = 30;
 
   let xfer = null;
   const xferLink = code => `${ROOT}#get=${code}`;
-  function transferHTML() {
-    if (!API) return "";
-    return `<h4>MOVE TO ANOTHER DEVICE</h4>
-      <p>Open the link (or type the code) on your other device. Lasts 24 hours.</p>
-      ${xfer ? `<div class="xfer"><div class="xcode">${esc(xfer.code.slice(0, 4))}-${esc(xfer.code.slice(4))}</div><div id="xqr" class="xqr"></div>
+  function transferSendHTML() {
+    return xfer ? `<div class="xfer"><div class="xcode">${esc(xfer.code.slice(0, 4))}-${esc(xfer.code.slice(4))}</div><div id="xqr" class="xqr"></div>
           <div class="btnrow"><input id="xferOut" readonly value="${esc(xfer.link)}"><button class="pbtn" id="copyXfer">${I.share} COPY LINK</button></div>
           <p class="dim">Scan the QR code with your phone's camera, or send yourself the link. It's a snapshot: make a new one if you mark more here.</p></div>`
-        : `<div class="btnrow"><button class="pbtn" id="makeXfer">MAKE TRANSFER LINK</button></div>`}
-      <h4>GET FROM ANOTHER DEVICE</h4>
-      <div class="btnrow"><input id="xferIn" placeholder="transfer code (like K7Q3-M2PX) or link" maxlength="300"><button class="pbtn" id="getXfer">GET</button></div>`;
+        : `<div class="btnrow"><button class="pbtn" id="makeXfer">MAKE TRANSFER LINK</button></div>`;
   }
   function wireTransfer() {
     const mk = $("#makeXfer");
@@ -3780,29 +3772,27 @@ const BEST_FIRST = 30;
 
   function renderCloud(msg = "", bad = false) {
     screen.innerHTML = `
-      <div class="cloud">
-        <div class="dhead">Download Entries<span style="display:flex;width:18px">${I.download}</span></div>
-        <div class="cloud-body">
-          <p>Progress is saved in this browser only. Keep a backup.</p>
-          <div class="btnrow"><button class="pbtn" id="exp">${I.download} DOWNLOAD BACKUP</button>
-          <button class="pbtn" id="imp">${I.upload} UPLOAD BACKUP</button></div>
-          <div class="msg" id="cmsg" style="${bad ? "color:#ff7a7a" : ""}">${esc(msg)}</div>
-          ${transferHTML()}
-          ${importHTML()}
-          ${accountHTML()}
-          <h4>MARK A LIST AS FOUND</h4>
-          <p>Paste names, one per line, to mark them found.</p>
-          <textarea id="bulkIn" class="bulkin" rows="6" placeholder="AK74&#10;Plate Carrier Vest&#10;10rnd ADV Mag&#10;..."></textarea>
-          <div class="btnrow"><button class="pbtn" id="bulkGo">MARK FOUND</button></div>
-          <div class="msg" id="bulkMsg"></div>
-          <h4>SHARE YOUR PDA</h4>
-          <p>A read-only link to your checklist. Make a new one when you find more.</p>
-          <div class="btnrow"><input id="shareOut" readonly value="${esc(shareLink())}"><button class="pbtn" id="copyShare">${I.share} COPY LINK</button></div>
-          <h4>COMPARE WITH A FRIEND</h4>
-          <p>Paste a friend's link to see what they have that you don't.</p>
-          <div class="btnrow"><input id="friendIn" placeholder="paste their link here" value=""><button class="pbtn" id="doCompare">COMPARE</button>${friend ? '<button class="pbtn danger" id="stopCompare">STOP COMPARING</button>' : ""}</div>
-          ${compareHTML()}
-        </div>
+      <div class="settings cloud2">
+        <h3>Backup</h3>
+        <div class="ccards"><div class="ccard wide"><div class="cct">SAVE A COPY</div><p>Your progress only lives in this browser. Download a backup now and then.</p>
+          <div class="btnrow"><button class="pbtn" id="exp">${I.download} DOWNLOAD BACKUP</button><button class="pbtn" id="imp">${I.upload} UPLOAD BACKUP</button></div>
+          <div class="msg" id="cmsg" style="${bad ? "color:#ff7a7a" : ""}">${esc(msg)}</div></div></div>
+        ${API ? `<h3>Move to another device</h3>
+        <div class="ccards"><div class="ccard"><div class="cct">SEND FROM HERE</div><p>Makes a link, code and QR code. Lasts 24 hours.</p>${transferSendHTML()}</div>
+          <div class="ccard"><div class="cct">GET ON THIS DEVICE</div><p>Type the code or paste the link from your other device.</p>
+            <div class="btnrow"><input id="xferIn" placeholder="like K7Q3-M2PX, or the link" maxlength="300"><button class="pbtn" id="getXfer">GET</button></div></div></div>` : ""}
+        <h3>Add finds fast</h3>
+        <div class="ccards"><div class="ccard"><div class="cct">FROM SCREENSHOTS</div><p>Drop or paste screenshots of your in-game PDA. You check the list before anything is marked.</p>${importHTML()}</div>
+          <div class="ccard"><div class="cct">FROM A LIST</div><p>Paste names, one per line.</p>
+            <textarea id="bulkIn" class="bulkin" rows="5" placeholder="AK74&#10;Plate Carrier Vest&#10;10rnd ADV Mag&#10;..."></textarea>
+            <div class="btnrow"><button class="pbtn" id="bulkGo">MARK FOUND</button></div><div class="msg" id="bulkMsg"></div></div></div>
+        <h3>Share</h3>
+        <div class="ccards"><div class="ccard"><div class="cct">SHARE YOUR PDA</div><p>A read-only link to your checklist. Make a new one when you find more.</p>
+            <div class="btnrow"><input id="shareOut" readonly value="${esc(shareLink())}"><button class="pbtn" id="copyShare">${I.share} COPY</button></div></div>
+          <div class="ccard"><div class="cct">COMPARE WITH A FRIEND</div><p>Paste their share link to see what they have that you don't.</p>
+            <div class="btnrow"><input id="friendIn" placeholder="their link" value=""><button class="pbtn" id="doCompare">COMPARE</button>${friend ? '<button class="pbtn danger" id="stopCompare">STOP</button>' : ""}</div></div></div>
+        ${friend ? `<div class="ccompare">${compareHTML()}</div>` : ""}
+        ${API ? `<h3>Found by %</h3>${accountHTML()}` : ""}
       </div>`;
     $("#exp").onclick = () => { play("click"); doExport(); $("#cmsg").textContent = "Backup downloaded."; };
     wireAccount(); wireImport(); wireTransfer();

@@ -1650,3 +1650,14 @@ body.wknosel, body.wknosel * { user-select: none !important; }
 .otrows label.chk[hidden], .otgrp[hidden] { display: none; }
 .otall { grid-column: 1 / -1; display: flex; gap: 6px; margin-bottom: 4px; }
 .snote.otnote { font-size: 17px; font-weight: 700; font-style: normal; color: #ddd; padding: 8px 12px 4px; }
+
+.cloud2 .ccards { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 8px; padding: 8px 10px 12px; }
+.cloud2 .ccard { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; background: linear-gradient(90deg, rgba(70,70,70,.55), rgba(50,50,50,.4)); border: 1px solid rgba(160,160,160,.4); border-radius: 4px; min-width: 0; }
+.cloud2 .ccard.wide { grid-column: 1 / -1; }
+.cloud2 .cct { font-size: 20px; font-weight: 800; background: linear-gradient(#fff, #9d9d9d); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(1px 0 0 #2a2a2a) drop-shadow(-1px 0 0 #2a2a2a) drop-shadow(0 1px 0 #2a2a2a) drop-shadow(0 -1px 0 #2a2a2a); }
+.cloud2 .ccard p { margin: 0; font-size: 14px; color: #d8d8d8; }
+.cloud2 .ccard .dropzone { margin: 0; min-height: 110px; }
+.cloud2 .ccard .bulkin { min-height: 110px; }
+.cloud2 .msg:empty { display: none; }
+.cloud2 .ccompare { padding: 0 10px 10px; }
+.cloud2 .srow { padding: 8px 10px; }
