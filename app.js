@@ -746,6 +746,7 @@
     document.body.classList.toggle("kbmode", !!settings.kbMode);
     document.body.classList.toggle("cb", !!settings.cbMode);
     document.body.classList.toggle("admintab", ui.tab === "admin");
+    document.body.classList.toggle("loctab", ui.tab === "locations");
     syncToolbar(); renderBanner();
     if (detail && detail.type === "compare") return renderCompare();
     if (detail && byId.has(detail.id)) {
@@ -1456,7 +1457,7 @@
     body.html = wkPlace(body.blocks, placed, gall, live);
     const lead = w && w.text.trim() ? "" : (() => { const look = DOC_LOOK[e.name] || {}; let t = e.nopda ? "" : e.desc != null ? e.desc : DOC_DESC[e.name] || ""; const title = look.t || e.name; if (t.startsWith(title + "\n")) t = t.slice(title.length + 1).replace(/^\n+/, "");
       return `<p><b>${esc(l)}</b> is a location in Once A Normal City.</p>${amAdmin() && !live ? '<div class="wktip">No article yet. Press EDIT PAGE to write one.</div>' : ""}`; })();
-    const others = allLocs(), nf = x => !x.nopda && !isFound(x.id);
+    const others = allLocs(), nf = () => false;
     const nav = live ? "" : `<div class="wknav"><div class="wknav-h">LOCATIONS</div><div class="wknav-l">${others.map(x => x.id === e.id ? `<b>${esc(label(x))}</b>` : `<button class="linkish${nf(x) ? " wknf" : ""}" data-docnav="${esc(x.id)}"${nf(x) ? ' title="Not found yet"' : ""}>${esc(label(x))}</button>`).join('<span class="wkdot">·</span>')}</div></div>`;
     const gl = w ? w.gallery.filter(x => okSrc(x.src) && !placed.includes(x)) : [], gal = (gl.length ? `<h2 class="wkh" id="wk-gallery">Gallery</h2><div class="wkgal">${gl.map(x => `<figure${live ? ` class="wkgalfig" data-gi="${gall.indexOf(x)}"` : ""}><img src="${esc(x.src)}" alt="" loading="lazy" class="wkzoom">${x.cap ? `<figcaption>${wkInline(x.cap)}</figcaption>` : ""}</figure>`).join("")}</div>` : "") + (live && gall.some(x => okSrc(x.src)) ? '<div class="wkdrop gal" data-gal="1">PUT IT BACK IN THE GALLERY</div>' : "");
     const toc = tocHTML(body.toc.concat(gal ? [{ lv: 2, t: "Gallery", id: "wk-gallery" }] : []));
@@ -1464,9 +1465,9 @@
     return `<h1 class="wktitle"${e.ecolor ? ` style="color:${e.ecolor}"` : ""}>${esc(l)}</h1>
         <aside class="wkbox"><div class="wkbox-t">${esc(l)}</div>${wkImgsHTML(w ? w.imgs.filter(x => okSrc(x.src)) : [], l)}${infoRows(w && w.info)}</aside>
         ${wk.notes && !live ? `<div class="wknotes"><div class="wkbox-h">MY NOTES <small class="dim">only you can see these, saved in this browser</small></div><textarea class="notes" data-note="${esc(e.id)}" placeholder="Where you found it, what it needs...">${esc(notes[e.id] || "")}</textarea></div>` : ""}
-        <div class="wkart">${lead}${toc || !e.nopda ? `<div class="wktop">${toc}${e.nopda ? "" : pdaCard(e)}</div>` : ""}${body.html}${gal}${cred}</div>
+        <div class="wkart">${lead}${toc ? `<div class="wktop">${toc}</div>` : ""}${body.html}${gal}${cred}</div>
         <div class="wkclear"></div>${nav}
-        ${live ? "" : `<div class="wkcats">Categories: <span>Locations</span>${e.nopda ? " · <span>Not in the PDA</span>" : got ? " · <span>Found</span>" : ""}</div>`}`;
+        ${live ? "" : `<div class="wkcats">Categories: <span>Locations</span></div>`}`;
   }
   let wkZoom = +(load("pda-wk-zoom", 1)) || 1;
   const wkViewBtns = () => `<span class="wkview"><button class="hbtn" data-wkz="-1" title="Smaller text">A−</button><button class="hbtn" data-wkz="1" title="Bigger text">A+</button><button class="hbtn${wk.fs ? " on" : ""}" data-wkfs="1" title="Full screen (Esc to leave)">${wk.fs ? "EXIT FULL SCREEN" : "FULL SCREEN"}</button></span>`;
@@ -1479,7 +1480,7 @@
     const hasNotes = !!(notes[e.id] || "").trim();
     screen.innerHTML = `<div class="wk${wk.edit ? " preview" : ""}${wk.fs ? " fs" : ""}" style="--wkz:${wkZoom}">
       <div class="wkbar"><span class="wkcrumb"><button class="linkish" data-wkret="1">LOCATIONS</button> › ${esc(l)}</span>
-        <span class="hright">${wk.edit ? '<span class="chip" style="color:#ffcf4a">PREVIEW</span><button class="hbtn on" data-wkprev="0">BACK TO EDITING</button>' : e.nopda ? `${amAdmin() && !viewOnly ? '<button class="hbtn" data-wkedit="1">EDIT PAGE</button>' : ""}<button class="hbtn${wk.notes ? " on" : ""}" data-wknotes="1">MY NOTES${hasNotes ? " •" : ""}</button>${wkViewBtns()}<button class="return" id="ret">RETURN</button>` : `${wkViewBtns()}${flowBtns(e)}${amAdmin() && !viewOnly ? '<button class="hbtn" data-wkedit="1">EDIT PAGE</button>' : ""}<button class="hbtn${wk.notes ? " on" : ""}" data-wknotes="1">MY NOTES${hasNotes ? " •" : ""}</button>${moreMenu(linkBtn(e.id) + suggestBtn(e.id))}${favBtn(e.id)}<button class="wkstar${got ? " on" : ""}" data-star="${esc(e.id)}" aria-pressed="${got}" title="${got ? "Found: click to unmark" : "Click to mark as found"}">${I.star(got)}</button><button class="return" id="ret">RETURN</button>`}</span></div>
+        <span class="hright">${wk.edit ? '<span class="chip" style="color:#ffcf4a">PREVIEW</span><button class="hbtn on" data-wkprev="0">BACK TO EDITING</button>' : `${amAdmin() && !viewOnly ? '<button class="hbtn" data-wkedit="1">EDIT PAGE</button>' : ""}<button class="hbtn${wk.notes ? " on" : ""}" data-wknotes="1">MY NOTES${hasNotes ? " •" : ""}</button>${wkViewBtns()}<button class="return" id="ret">RETURN</button>`}</span></div>
       <div class="wkscroll"><article class="wkpage">${wikiArticleHTML(e, w)}</article></div></div>`;
     fitPda(e.id);
   }
@@ -1729,15 +1730,15 @@
   function renderLocations() {
     if (locArr && amAdmin()) return renderLocArrange();
     locArr = null;
-    const L = locLayout(), [f, t] = countOf(pdaLocs()), adm = amAdmin() && !viewOnly;
-    const html = L.cats.map(c => { const l = c.items.filter(e => e.nopda || passFilter(isFound(e.id))); return l.length ? `<div class="lochead">${esc(c.name.toUpperCase())}</div>${l.map(e => e.nopda ? locTile(e) : docHTML(e)).join("")}` : ""; }).join("");
-    screen.innerHTML = `<div class="subwrap"><div class="lochbar"><b>LOCATIONS</b><span class="dim">${f}/${t} PDA entries found</span>${adm ? '<button class="mini-btn" data-locarr="1">ARRANGE / REMOVE</button>' : ""}</div><div class="cards">${html || '<p class="cat-note">Nothing here.</p>'}${adm ? `<form class="locadd" data-locadd="1"><input name="n" maxlength="60" placeholder="Name of a new place" required><button class="mini-btn go">+ NEW PAGE</button></form>` : ""}</div></div>`;
+    const L = locLayout(), adm = amAdmin() && !viewOnly, n = L.cats.reduce((a, c) => a + c.items.length, 0);
+    const html = L.cats.map(c => c.items.length ? `<div class="lochead">${esc(c.name.toUpperCase())}</div>${c.items.map(locTile).join("")}` : "").join("");
+    screen.innerHTML = `<div class="subwrap"><div class="lochbar"><b>LOCATIONS</b><span class="dim">${n} places</span>${adm ? '<button class="mini-btn" data-locarr="1">ARRANGE / REMOVE</button>' : ""}</div><div class="cards">${html || '<p class="cat-note">Nothing here.</p>'}${adm ? `<form class="locadd" data-locadd="1"><input name="n" maxlength="60" placeholder="Name of a new place" required><button class="mini-btn go">+ NEW PAGE</button></form>` : ""}</div></div>`;
   }
   function renderLocArrange() {
     const all = new Map([...pdaLocs(), ...locMap.values()].map(e => [e.id, e])), a = locArr, nm = id => { const e = all.get(id); return e ? label(e) : id; };
     const opts = ci => a.cats.map((c, k) => `<option value="${k}"${k === ci ? " selected" : ""}>${esc(c.name || "(no name)")}</option>`).join("");
     const cats = a.cats.map((c, ci) => `<section class="wkes locarr"><div class="locarr-h"><input data-lcname="${ci}" value="${esc(c.name)}" placeholder="Category name" maxlength="40"><button class="mini-btn" data-lcmv="${ci}|-1"${ci ? "" : " disabled"}>▲</button><button class="mini-btn" data-lcmv="${ci}|1"${ci < a.cats.length - 1 ? "" : " disabled"}>▼</button><button class="mini-btn" data-lcaz="${ci}">SORT A-Z</button><button class="mini-btn danger" data-lcdel="${ci}" title="Delete the category; its pages go to Other">✕</button></div>
-      ${c.ids.map((id, k) => `<div class="locrow"><span class="locn">${esc(nm(id))}</span><small class="dim">${all.get(id) && all.get(id).nopda ? "page only" : "PDA"}</small><button class="mini-btn" data-lcup="${ci}|${k}|-1"${k ? "" : " disabled"}>▲</button><button class="mini-btn" data-lcup="${ci}|${k}|1"${k < c.ids.length - 1 ? "" : " disabled"}>▼</button><select data-lcto="${ci}|${k}" title="Move to category">${opts(ci)}</select><button class="mini-btn danger" data-lcrm="${ci}|${k}">REMOVE</button></div>`).join("") || '<p class="dim">Empty.</p>'}</section>`).join("");
+      ${c.ids.map((id, k) => `<div class="locrow"><span class="locn">${esc(nm(id))}</span><button class="mini-btn" data-lcup="${ci}|${k}|-1"${k ? "" : " disabled"}>▲</button><button class="mini-btn" data-lcup="${ci}|${k}|1"${k < c.ids.length - 1 ? "" : " disabled"}>▼</button><select data-lcto="${ci}|${k}" title="Move to category">${opts(ci)}</select><button class="mini-btn danger" data-lcrm="${ci}|${k}">REMOVE</button></div>`).join("") || '<p class="dim">Empty.</p>'}</section>`).join("");
     const hid = a.hidden.map((id, k) => `<div class="locrow"><span class="locn">${esc(nm(id))}</span><button class="mini-btn go" data-lcback="${k}">PUT BACK</button></div>`).join("");
     screen.innerHTML = `<div class="wk"><div class="wkbar"><span class="wkcrumb">ARRANGE LOCATIONS</span><span class="hright"><button class="hbtn go" data-lcsave="1">SAVE</button><button class="hbtn" data-lccancel="1">CANCEL</button></span></div>
       <div class="wkscroll"><div class="dform wkform locform"><p class="dim">Order, categories and removed pages for the LOCATIONS tab. Removing only hides a page from this tab; PDA entries stay in DOCUMENTS.</p>${cats}

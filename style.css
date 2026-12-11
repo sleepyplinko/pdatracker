@@ -1252,7 +1252,7 @@ body.cb .tierjump .tj.done::after { content: "✓"; }
 .ammochk { color: #ffcf4a; border: 1px solid #6b5a1e; padding: 8px 10px; margin: 8px 0; }
 .ammochk summary { cursor: pointer; margin-top: 4px; }
 .ammochk .dim { margin-top: 6px; line-height: 1.5; }
-.admintab .searchbar { display: none; }
+.admintab .searchbar, .loctab .searchbar { display: none; }
 .admnav { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 10px; padding-bottom: 10px; border-bottom: 1px solid #333; }
 .admpage { height: 34px; padding: 0 16px; border: 1px solid #555; border-radius: 6px; background: #151515; color: #ccc; font: 800 13px var(--font); letter-spacing: .04em; display: inline-flex; align-items: center; gap: 6px; }
 .admpage:hover { border-color: #aaa; color: #fff; }
