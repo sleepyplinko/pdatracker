@@ -27,6 +27,7 @@
 
   let found    = load(KEY_FOUND, {});
   let settings = Object.assign({ bootAnim: true, pageAnim: true, lockedNames: false, missingPics: true, hideFound: false, confirmUnmark: false, crt: false, sound: true, hoverSound: true, volume: 70 }, load(KEY_SET, {}));
+  delete settings.light;
   const savedUI = load(KEY_UI, {});
   let ui       = Object.assign({ tab: "tools", cat: 0, bio: 0, docs: 0, view: "grid", filter: "all", stype: "all", btab: "desc",
                                 sort: "found", compact: false, hideDone: false, tmin: "", tmax: "", tierMin: "", tsort: "", cal: "", cmp: [], scroll: {}, detail: null }, savedUI);
@@ -742,7 +743,6 @@
     screen.classList.toggle("show-locked-names", !!settings.lockedNames);
     screen.classList.toggle("compact", !!ui.compact);
     document.body.classList.toggle("crt", !!settings.crt);
-    document.body.classList.toggle("light", !!settings.light);
     document.body.classList.toggle("kbmode", !!settings.kbMode);
     document.body.classList.toggle("cb", !!settings.cbMode);
     document.body.classList.toggle("admintab", ui.tab === "admin");
@@ -4448,7 +4448,6 @@ Built with AI (Claude).`;
         ${sw("lockedNames", "Show names on locked entries?")}
         ${sw("missingPics", "Show pictures of people you haven't found yet?")}
         ${sw("crt", "Old monitor (CRT) effect?")}
-        ${sw("light", "Light theme?")}
         ${sw("bootAnim", "Boot-up screen when the site opens?")}
         ${sw("pageAnim", "Slide between pages, like the in-game PDA?")}
         <div class="srow"><input type="range" id="tscale" min="80" max="140" step="10" value="${settings.textScale || 100}" aria-label="Text size"><span class="slbox"><span class="slbl">Text size: <b id="tscalev">${settings.textScale || 100}</b>%</span></span></div>
