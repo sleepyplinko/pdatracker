@@ -2317,7 +2317,7 @@
     const targetBox = `<div class="dbox"><div class="dhead">Target</div><div class="dform">
           <label>WHO</label>${pickerHTML("dmgtgt", { label: "Target", placeholder: tgt ? `${tgtName(tgt)}  (type to change)` : "Type a name, or leave for custom numbers…", onPick: v => setDmg("target", v),
             items: [{ v: "", label: "Custom numbers", group: "" }, ...PDA_DATA.biography.flatMap(g => dmgTargets().filter(p => p.group === g.name || (p.card && p.card.entry && p.card.entry.group === g.name)).map(p => ({ v: p.id, label: tgtName(p), group: g.name, sub: `${p.base.Health} HP` })))] })}
-          ${tgt ? `<span class="dbtns"><button class="mini-btn" data-open="${esc((tgt.card && tgt.card.entry ? tgt.card.entry : tgt).id)}">OPEN ${esc(tgtName(tgt).toUpperCase())}</button>${otBtn}</span>
+          ${tgt ? `<span class="dbtns"><button class="mini-btn" data-open="${esc((tgt.card && tgt.card.entry ? tgt.card.entry : tgt).id)}">OPEN ${esc(tgtName(tgt).toUpperCase())}</button></span>
             <div class="stat"><i style="color:#ff5a5a">HEALTH</i>: ${esc(tb.Health)}</div><div class="stat"><i style="color:#ff9a40">DEFENSE</i>: ${esc(tb.Defense || 0)}%</div><div class="stat"><i style="color:#35d6ff">SUPER ARMOUR</i>: ${esc(tb["Super Armour"] || 0)}%</div><div class="stat"><i style="color:#ff3a3a">SUPERSHIELD</i>: ${esc(tb.Supershield || 0)}</div><div class="stat"><i style="color:#c8c8ff">SHIELD</i>: ${esc(tb.Shield || 0)}</div>${(() => { const resist = Object.entries(tb).filter(([k]) => !["Health", "Speed", "Defense", "Super Armour", "Shield", "Supershield"].includes(k)).map(([k, v]) => `${esc(k)} ${esc(v)}`).join(" · "); return resist ? `<div class="dim">${resist}</div>` : ""; })()}`
           : `<label>HEALTH <input type="number" step="any" data-dmg="hp" value="${esc(d.hp)}"></label>
              <label>DEFENSE % <input type="number" step="any" data-dmg="def" value="${esc(d.def)}"></label>
@@ -4459,7 +4459,7 @@ Built with AI (Claude).`;
         ${sw("confirmUnmark", "Ask before unmarking something?")}
         ${sw("kbMode", "Keyboard mode? (press ? for keys)")}
         <h3 id="otsec">Calculator: one-tap check</h3>
-        ${note("Red weapons in the calculator kill the target in one hit. Tick ammo to leave it out of that check.")}
+        <div class="snote otnote">Ammo marked won't cause the weapon to signify it can one tap.</div>
         <div class="srow otbar"><input id="otq" type="search" placeholder="Find ammo, e.g. POLEVA" aria-label="Find ammo"><span class="dim" id="otcount">${Object.keys(settings.otSkip || {}).length} left out</span><button class="pbtn" id="otclear">CLEAR ALL</button></div>
         <div class="otlist">${AMMO.groups.map((g, gi) => { const rows = ammoAll.filter(a => a.key.split(":")[0] === String(gi)); if (!rows.length) return ""; const n = rows.filter(a => (settings.otSkip || {})[a.key]).length;
           return `<details class="otgrp" data-otg="${gi}"><summary>${esc(g.caliber)}<span class="otn">${n ? n + " off" : ""}</span></summary><div class="otrows"><span class="otall"><button class="mini-btn" data-otall="1">TICK ALL</button><button class="mini-btn" data-otall="0">UNTICK ALL</button></span>${rows.map(a => `<label class="chk" data-otname="${esc(a.name.toLowerCase())}"><input type="checkbox" data-otkey="${esc(a.key)}"${(settings.otSkip || {})[a.key] ? " checked" : ""}> ${esc(a.name)}</label>`).join("")}</div></details>`; }).join("")}</div>

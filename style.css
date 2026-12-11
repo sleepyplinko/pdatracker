@@ -1662,3 +1662,4 @@ body.wknosel, body.wknosel * { user-select: none !important; }
 .otrows label.chk { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: #ddd; cursor: pointer; }
 .otrows label.chk[hidden], .otgrp[hidden] { display: none; }
 .otall { grid-column: 1 / -1; display: flex; gap: 6px; margin-bottom: 4px; }
+.snote.otnote { font-size: 17px; font-weight: 700; font-style: normal; color: #ddd; padding: 8px 12px 4px; }
