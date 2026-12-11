@@ -2216,11 +2216,14 @@
       for (let m = 0; m < n && !yes; m++) {
         const X = attack({ ...d, gun: id, mode: m, ammo: "", hits: "", custom: "", quick: true });
         if (!X.mode) continue;
-        for (const a of X.melee ? [null] : X.pool) { const sh = X.shot(a); if (sh && sh.final > 0 && runHits(st0, sh, X.ssByp(a), X.ignoresShield(a), 1).dead) { yes = true; break; } }
+        const skip = settings.otSkip || {};
+        for (const a of X.melee ? [null] : X.pool.filter(a => !skip[a.key])) { const sh = X.shot(a); if (sh && sh.final > 0 && runHits(st0, sh, X.ssByp(a), X.ignoresShield(a), 1).dead) { yes = true; break; } }
       }
       tapMemo.set(id, yes); return yes;
     };
     const opt = (v, cur, label) => `<option value="${esc(v)}"${String(cur) === String(v) ? " selected" : ""}>${esc(label)}</option>`;
+    const otN = Object.keys(settings.otSkip || {}).length;
+    const otBtn = `<button class="mini-btn otbtn" data-otset title="Red weapons one-hit the target. Pick ammo that check should leave out.">&#9881;&#xFE0E; ONE-TAP AMMO${otN ? ` (${otN} OFF)` : ""}</button>`;
     const step = (k, v, note = "") => `<div class="stat"><i style="color:#c8a0ff">${k}</i>: ${v}${note ? ` <span class="dim">${note}</span>` : ""}</div>`;
     const aName = X => X.gun ? X.gun.name + (X.modes.length > 1 && X.mode ? ` (${X.mode.label})` : "") : X.ammo ? X.ammo.name : "Custom damage";
 
@@ -2229,7 +2232,7 @@
       return `<div class="dbox"><div class="dhead">${title}${pfx === "b." ? `<span class="hright"><button class="hbtn" data-dmgswap title="Swap loadout A and B">SWAP A ⇄ B</button></span>` : ""}</div><div class="dform">
           <label>WEAPON</label>${pickerHTML("dmggun" + kB, { label: "Weapon", placeholder: X.gun ? `${X.gun.name}  (type to change)` : "Type a weapon name…", onPick: v => setDmg(pfx + "gun", v),
             items: [{ v: "", label: "No weapon (pick ammo directly)", group: "" }, ...PDA_DATA.tools.flatMap(c => sortEntries(weapons.filter(e => e.group === c.name)).map(e => ({ v: e.id, label: e.name, group: c.name, star: isFound(e.id), sub: "T" + e.tier, hot: oneTap(e.id) })))] })}
-          ${X.gun ? `<button class="mini-btn" data-open-tool="${esc(X.gun.id)}">OPEN ${esc(X.gun.name.toUpperCase())}</button>` : ""}
+          <span class="dbtns">${X.gun ? `<button class="mini-btn" data-open-tool="${esc(X.gun.id)}">OPEN ${esc(X.gun.name.toUpperCase())}</button>` : ""}${tgt ? otBtn : ""}</span>
           ${X.modes.length > 1 ? `<label>MODE <select data-dmg="${pfx}mode">${X.modes.map(m => opt(m.i, X.mode.i, m.label + (m.cals.length ? " (" + m.cals.join(" | ") + ")" : ""))).join("")}</select></label>` : ""}
           ${X.melee ? `<p class="cat-note">Melee: uses the weapon's DAMAGE, with its DEFENSE BYPASS as defense penetration.</p>`
             : X.pool.length ? `<label>AMMO</label>${pickerHTML("dmgammo" + kB, { label: "Ammo", placeholder: X.ammo ? `${X.ammo.name}  (type to change)` : "Type an ammo name…", onPick: v => setDmg(pfx + "ammo", v), chips: true,
@@ -2314,7 +2317,7 @@
     const targetBox = `<div class="dbox"><div class="dhead">Target</div><div class="dform">
           <label>WHO</label>${pickerHTML("dmgtgt", { label: "Target", placeholder: tgt ? `${tgtName(tgt)}  (type to change)` : "Type a name, or leave for custom numbers…", onPick: v => setDmg("target", v),
             items: [{ v: "", label: "Custom numbers", group: "" }, ...PDA_DATA.biography.flatMap(g => dmgTargets().filter(p => p.group === g.name || (p.card && p.card.entry && p.card.entry.group === g.name)).map(p => ({ v: p.id, label: tgtName(p), group: g.name, sub: `${p.base.Health} HP` })))] })}
-          ${tgt ? `<button class="mini-btn" data-open="${esc((tgt.card && tgt.card.entry ? tgt.card.entry : tgt).id)}">OPEN ${esc(tgtName(tgt).toUpperCase())}</button>
+          ${tgt ? `<span class="dbtns"><button class="mini-btn" data-open="${esc((tgt.card && tgt.card.entry ? tgt.card.entry : tgt).id)}">OPEN ${esc(tgtName(tgt).toUpperCase())}</button>${otBtn}</span>
             <div class="stat"><i style="color:#ff5a5a">HEALTH</i>: ${esc(tb.Health)}</div><div class="stat"><i style="color:#ff9a40">DEFENSE</i>: ${esc(tb.Defense || 0)}%</div><div class="stat"><i style="color:#35d6ff">SUPER ARMOUR</i>: ${esc(tb["Super Armour"] || 0)}%</div><div class="stat"><i style="color:#ff3a3a">SUPERSHIELD</i>: ${esc(tb.Supershield || 0)}</div><div class="stat"><i style="color:#c8c8ff">SHIELD</i>: ${esc(tb.Shield || 0)}</div>${(() => { const resist = Object.entries(tb).filter(([k]) => !["Health", "Speed", "Defense", "Super Armour", "Shield", "Supershield"].includes(k)).map(([k, v]) => `${esc(k)} ${esc(v)}`).join(" · "); return resist ? `<div class="dim">${resist}</div>` : ""; })()}`
           : `<label>HEALTH <input type="number" step="any" data-dmg="hp" value="${esc(d.hp)}"></label>
              <label>DEFENSE % <input type="number" step="any" data-dmg="def" value="${esc(d.def)}"></label>
@@ -4455,6 +4458,11 @@ Built with AI (Claude).`;
         ${note("Safety nets for marking things.")}
         ${sw("confirmUnmark", "Ask before unmarking something?")}
         ${sw("kbMode", "Keyboard mode? (press ? for keys)")}
+        <h3 id="otsec">Calculator: one-tap check</h3>
+        ${note("Red weapons in the calculator kill the target in one hit. Tick ammo to leave it out of that check.")}
+        <div class="srow otbar"><input id="otq" type="search" placeholder="Find ammo, e.g. POLEVA" aria-label="Find ammo"><span class="dim" id="otcount">${Object.keys(settings.otSkip || {}).length} left out</span><button class="pbtn" id="otclear">CLEAR ALL</button></div>
+        <div class="otlist">${AMMO.groups.map((g, gi) => { const rows = ammoAll.filter(a => a.key.split(":")[0] === String(gi)); if (!rows.length) return ""; const n = rows.filter(a => (settings.otSkip || {})[a.key]).length;
+          return `<details class="otgrp" data-otg="${gi}"><summary>${esc(g.caliber)}<span class="otn">${n ? n + " off" : ""}</span></summary><div class="otrows"><span class="otall"><button class="mini-btn" data-otall="1">TICK ALL</button><button class="mini-btn" data-otall="0">UNTICK ALL</button></span>${rows.map(a => `<label class="chk" data-otname="${esc(a.name.toLowerCase())}"><input type="checkbox" data-otkey="${esc(a.key)}"${(settings.otSkip || {})[a.key] ? " checked" : ""}> ${esc(a.name)}</label>`).join("")}</div></details>`; }).join("")}</div>
         <h3>App</h3>
         ${note("Works offline in its own window.")}
         <div class="srow">${isStandalone() ? '<span class="dim">You\'re using the installed app.</span>' : `<button class="pbtn" data-install>INSTALL AS AN APP</button><span class="dim">${installEvt ? "Your browser supports one-click install." : isIOS ? "On iPhone/iPad: Safari → Share → Add to Home Screen." : "Or use your browser's menu: Add to Home screen."}</span>`}</div>
@@ -4485,6 +4493,11 @@ Built with AI (Claude).`;
     if (ao) ao.onclick = async () => { play("back"); try { await api("POST", "/api/logout"); } catch {} adminSess = null; save(KEY_ADMIN, null); setAdmin(false); toast("Signed out."); keepScroll(render); };
     $("#bkNow").onclick = () => { play("click"); doExport(); toast("Backup downloaded."); backupNag(); keepScroll(render); };
     document.querySelectorAll(".settings input[type=range]").forEach(r => { const f = () => r.style.setProperty("--p", (r.value - r.min) / (r.max - r.min) * 100 + "%"); f(); r.addEventListener("input", f); });
+    const otUpd = () => { const sk = settings.otSkip || {}; $("#otcount").textContent = Object.keys(sk).length + " left out"; screen.querySelectorAll(".otgrp").forEach(g => { const n = [...g.querySelectorAll("[data-otkey]")].filter(c => c.checked).length; g.querySelector(".otn").textContent = n ? n + " off" : ""; }); };
+    screen.querySelectorAll("[data-otkey]").forEach(c => c.onchange = () => { const sk = settings.otSkip = { ...(settings.otSkip || {}) }; if (c.checked) sk[c.dataset.otkey] = true; else delete sk[c.dataset.otkey]; save(KEY_SET, settings); play("click"); otUpd(); });
+    { const q = $("#otq"); if (q) q.oninput = () => { const v = q.value.trim().toLowerCase(); screen.querySelectorAll(".otgrp").forEach(g => { let any = false; const cal = g.querySelector("summary").textContent.toLowerCase(); g.querySelectorAll("[data-otname]").forEach(l => { const ok = !v || l.dataset.otname.includes(v) || cal.includes(v); l.hidden = !ok; any = any || ok; }); g.hidden = !any; g.open = !!v && any; }); }; }
+    screen.querySelectorAll("[data-otall]").forEach(b => b.onclick = () => { const on = b.dataset.otall === "1", sk = settings.otSkip = { ...(settings.otSkip || {}) }; b.closest(".otgrp").querySelectorAll("label:not([hidden]) [data-otkey]").forEach(c => { c.checked = on; if (on) sk[c.dataset.otkey] = true; else delete sk[c.dataset.otkey]; }); save(KEY_SET, settings); play("click"); otUpd(); });
+    { const b = $("#otclear"); if (b) b.onclick = () => { settings.otSkip = {}; save(KEY_SET, settings); play("click"); screen.querySelectorAll("[data-otkey]").forEach(c => c.checked = false); otUpd(); }; }
     const ts = $("#tscale");
     ts.addEventListener("input", () => { settings.textScale = +ts.value; $("#tscalev").textContent = ts.value; save(KEY_SET, settings); applyScale(); });
     ts.addEventListener("change", () => play("click"));
@@ -4610,6 +4623,7 @@ Built with AI (Claude).`;
     if (t.closest("[data-dmgvs]")) { const d = ui.dmg = dmgState(); d.vs = !d.vs; if (d.vs && !d.b.gun && !d.b.ammo) d.b = { ...d.b, gun: d.gun, mode: d.mode, str: d.str }; persistUI(); play(d.vs ? "click" : "back"); keepScroll(render); return; }
     if (t.closest("[data-dmgswap]")) { const d = ui.dmg = dmgState(); const keys = Object.keys(ATK_DEF), a = {}; keys.forEach(k => { a[k] = d[k]; d[k] = d.b[k]; }); d.b = a; persistUI(); play("switch"); keepScroll(render); return; }
     if (t.closest("[data-dmgshare]")) { const url = dmgLink(); play("click"); (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast("Link to this calculation copied.")).catch(() => toast(url, { ms: 12000 })); return; }
+    if (t.closest("[data-otset]")) { detail = null; ui.tab = "settings"; persistUI(); play("click"); renderTabs(); render(); requestAnimationFrame(() => { const el = $("#otsec"); if (el) { el.scrollIntoView({ block: "start" }); const q = $("#otq"); if (q) q.focus({ preventScroll: true }); } }); return; }
     { const b = t.closest("[data-dmgcalc]"); if (b) { const d = ui.dmg = dmgState(); d.gun = b.dataset.dmgcalc; d.mode = 0; d.ammo = ""; d.hits = ""; detail = null; ui.tab = "damage"; persistUI(); play("click"); renderTabs(); render(); return; } }
     { const b = t.closest("[data-cnt]"); if (b) { const id = b.dataset.cntid; setCount(id, countOf1(id) + +b.dataset.cnt); play("click"); keepScroll(render); return; } }
     if (t.closest("[data-admback]")) { adm.edit = null; adm.ann = null; play("back"); keepScroll(render); return; }

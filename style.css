@@ -1650,3 +1650,15 @@ body.wknosel, body.wknosel * { user-select: none !important; }
   .ckside { margin-left: 0; } .cknum { font-size: 32px; } .cktile .ckname { font-size: 17px; }
   .ckacts { grid-template-columns: 1fr 1fr; }
 }
+
+.dbtns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.mini-btn.otbtn { background: linear-gradient(#8f2929, #5a1a1a); border-color: #000; color: #fff; }
+.otbar input { flex: 0 1 320px; height: 32px; padding: 0 10px; font: 700 15px var(--font); color: #fff; background: rgba(0,0,0,.6); border: 1px solid #6a6a6a; border-radius: 4px; }
+.otlist { display: grid; gap: 4px; padding: 6px 10px 10px; }
+.otgrp { background: linear-gradient(90deg, rgba(70,70,70,.55), rgba(50,50,50,.4)); border-radius: 4px; }
+.otgrp > summary { padding: 7px 12px; cursor: pointer; font-size: 18px; font-weight: 800; color: #eee; }
+.otgrp .otn { margin-left: 10px; font-size: 13px; color: #ff8a8a; }
+.otrows { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 2px 14px; padding: 4px 14px 10px; }
+.otrows label.chk { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: #ddd; cursor: pointer; }
+.otrows label.chk[hidden], .otgrp[hidden] { display: none; }
+.otall { grid-column: 1 / -1; display: flex; gap: 6px; margin-bottom: 4px; }
