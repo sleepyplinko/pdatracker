@@ -3204,8 +3204,39 @@ const BEST_FIRST = 30;
     </div></div>`;
   }
   let admStats = null;
+  const PHONES = [["SMALL PHONE", 360, 740], ["IPHONE", 390, 844], ["BIG PHONE", 430, 932], ["TABLET", 820, 1180]];
+  function phonePreview(w, h) {
+    let box = $("#phoneprev");
+    if (!box) {
+      box = document.createElement("div"); box.id = "phoneprev";
+      box.innerHTML = `<div class="ppbar"><select id="ppSize">${PHONES.map(([n, pw, ph]) => `<option value="${pw}x${ph}">${n} ${pw}×${ph}</option>`).join("")}</select><button class="mini-btn" id="ppRot">ROTATE</button><button class="mini-btn" id="ppReload">RELOAD</button><span class="dim" id="ppInfo"></span><button class="mini-btn" id="ppClose">✕ CLOSE</button></div><div class="ppstage"><div class="ppphone"><iframe id="ppFrame" title="Phone preview"></iframe></div></div>`;
+      document.body.appendChild(box);
+      const fr = $("#ppFrame");
+      fr.src = location.origin + location.pathname.replace(/(e\/[^/]+\/|damage\/)$/, "");
+      $("#ppSize").onchange = () => { const [a, b] = $("#ppSize").value.split("x").map(Number); box.dataset.w = a; box.dataset.h = b; fit(); };
+      $("#ppRot").onclick = () => { [box.dataset.w, box.dataset.h] = [box.dataset.h, box.dataset.w]; fit(); };
+      $("#ppReload").onclick = () => { try { fr.contentWindow.location.reload(); } catch { fr.src = fr.src; } };
+      const close = () => { box.remove(); removeEventListener("resize", fit); removeEventListener("keydown", esc_); };
+      const esc_ = e => { if (e.key === "Escape") close(); };
+      $("#ppClose").onclick = () => { play("back"); close(); };
+      box.onclick = e => { if (e.target === box) close(); };
+      addEventListener("resize", fit); addEventListener("keydown", esc_);
+    }
+    box.dataset.w = w; box.dataset.h = h; $("#ppSize").value = `${w}x${h}`;
+    function fit() {
+      const b = $("#phoneprev"); if (!b) return;
+      const pw = +b.dataset.w, ph = +b.dataset.h, ph2 = $(".ppphone"), st = $(".ppstage").getBoundingClientRect();
+      const k = Math.min(1, (st.height - 20) / (ph + 24), (st.width - 20) / (pw + 24));
+      ph2.style.width = pw + "px"; ph2.style.height = ph + "px"; ph2.style.transform = `scale(${k})`;
+      $("#ppInfo").textContent = `${pw} × ${ph}${k < 1 ? ` · shown at ${Math.round(k * 100)}%` : ""}`;
+    }
+    fit();
+  }
   function testingHTML() {
-    return `<h4 class="admh4">BOOT-UP SCREEN</h4>
+    return `<h4 class="admh4">PHONE PREVIEW</h4>
+      <div class="btnrow">${PHONES.map(([n, w, h]) => `<button class="mini-btn" data-phoneprev="${w}x${h}">${n} <span class="dim">${w}×${h}</span></button>`).join("")}</div>
+      <p class="dim">Opens the site in a phone-sized window, with your saves and admin sign-in. You can click around in it.</p>
+      <h4 class="admh4">BOOT-UP SCREEN</h4>
       <div class="btnrow"><button class="mini-btn" data-admboot="0">PLAY</button><button class="mini-btn" data-admboot="3000">SLOW LOAD (3 S)</button><button class="mini-btn" data-admboot="8000">VERY SLOW LOAD (8 S)</button></div>
       <p class="dim">Plays even if turned off in SETTINGS.</p>
       <h4 class="admh4">AMMO CHART ALERT</h4>
@@ -4598,6 +4629,7 @@ Built with AI (Claude).`;
         loadPick = null;
         if (change([...fixed.map(x => x.id), ...picked], true, `${p.name}'s gear`)) play("marked"); else { play("click"); toast("Nothing new to mark."); }
         keepScroll(render); return; } }
+    { const pp = t.closest("[data-phoneprev]"); if (pp && amAdmin()) { const [w, h] = pp.dataset.phoneprev.split("x").map(Number); play("click"); phonePreview(w, h); return; } }
     { const bb = t.closest("[data-admboot]"); if (bb && amAdmin()) { runBoot({ force: true, hold: +bb.dataset.admboot }); return; } }
     { const row = t.closest("[data-dmgammo]"); if (row) { const v = row.dataset.dmgammo, isB = v.startsWith("b."); dmgSet(isB ? "b.ammo" : "ammo", isB ? v.slice(2) : v); persistUI(); play("click"); keepScroll(render); return; } }
     { const b = t.closest("[data-incgun]"); if (b) { incSet("gun", b.dataset.incgun); const st = incState(), p = people.find(x => x.id === st.npc), m = fireModes(byId.get(st.gun))[0], pool = m && !m.melee ? m.cals.flatMap(ammoFor) : []; const a = npcAmmoNames(p).map(n => findAmmo(pool, n)).find(Boolean); if (a) st.ammo = a.key; persistUI(); play("click"); keepScroll(render); return; } }
