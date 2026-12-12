@@ -186,7 +186,7 @@
       cat.tiers[tier].forEach((raw, i) => {
         const r = norm(raw);
         const unknown = r.name === "???";
-        const id = unknown ? `t|${slug(cat.name)}|${tier}|???${i}` : `t|${slug(cat.name)}|${slug(r.name)}`;
+        const id = unknown ? `t|${slug(cat.name)}|${tier}|???${i}` : `t|${slug(cat.name)}|${slug(r.idName || r.name)}`;
         cat.items.push(add({ ...r, id, section: "tools", group: cat.name, catIndex: ci, tier: +tier, unknown }));
       });
     });

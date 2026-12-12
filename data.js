@@ -3129,7 +3129,7 @@ const PDA_DATA = {
         }, comment: "Menace.. I wouldn't want to be on the other side of that grenade launcher." }]
         ],
         6: [
-        ["WC Rocket Launcher", { stats: {
+        ["WC Bazooka", { idName: "WC Rocket Launcher", stats: {
           "CALIBER TYPE": "Rocket",
           "AUTO": "YES",
           "BURST": "NO",
