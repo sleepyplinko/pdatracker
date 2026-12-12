@@ -10,6 +10,10 @@
   ],
   "updated": 1796803030
  },
+ "b|helen|kekou the jester": {
+  "desc": "The caravan is founded all the way from middle ages, where Walt Helen Jr. legacy was stated to start from by the man himself. He retells the stories his grandfather told him on the public website, showing an ancient oil painting of the crew his grandpa always talked about, alongside small stories regarding many of the crew members. One of the more notable figure's Kekou the Jester! who's known to perform very life-threatening tricks, alongside having impressive acrobatics to let him survive so many of them. Though Walt's never seen them himself, he had expressed that he was visited by an angelic figure one night, which lets him remarks many weird specific things about Kekou, like his favorite meals, his routine and very vivid imagery of him hanging out with the Jester from the story like he was really there himself. Many people believes he's delusional, in fact; It might even be a symptom of Alzheimer's disease that was slowly getting worse on Mr. Walt Helen. This would be no surprise, as his grandfather also had the same disease before he passed, which could explain the strange stories of Mr. Walt himself. Another abnormal and unbelievable thing that many people and historians online have pointed out is the oil painting of The Caravan itself, as the 'supposed' crew apparently has a half-man half-rat in it, an abnormally tall person, with Kekou and Walt's grandpa in the middle. Nothing about the story seems to add up to any recorded data. However, If Mr. Walt was truly telling the truth, It truly brings questions as to where the skeletal remains of the Rat-person and tall man are? Nonetheless, the Helen enterprise decided to rebrand their several amusement parks nowadays to \"Wackadoodle Wonderland\" instead. The reasoning stated by the PR Team of the Helens claims that the old name wasn't as welcoming and fun, which is why this decision was made in the first place.",
+  "updated": 1797078900
+ },
  "b|hellion|hellbender": {
   "desc": "A NEW STAGE OF EVOLUTION HAS BEEN MADE\n\nA FAST, GRADUAL CHANGE OF THE WORLD.\n\nTHIS CHANGE HAS NOT BEEN DOCUMENTED YET, THUS YOU MAY NOT FIND ANY WRITTEN TALES OF THIS CHILD.\n\nWHAT I WILL COMMENT HOWEVER, IS THE FACT THAT THIS CHILD WAS ONE OF THE FIRST TO ADAPT.\n\nBEFORE MEN, THERE WERE REPTILES.\n\nGIANT HULKING BEASTS THAT WALKED THE LANDS OF YOUR WORLD.\n\nYET IN PRESENT, THEY WERE NO LONGER SEEN WALKING.\n\nMANKIND ENDURED THE BLIGHT BEFORE THE FALLEN STAR RISENED IN THE FIRST PLACE.\nTHE FALLEN STAR THAT WOULD SOON SHINE BRIGHTLY IN THE EXOSPHERE, COVERING THE SKY IN CRIMSON HUE.",
   "stats": {
@@ -21,15 +25,16 @@
   "updated": 1796803131
  },
  "b|miscellaneous|factory workers": {
-  "desc": "Not an entry in the in-game PDA.",
+  "desc": "Not an actual PDA in game.",
   "stats": {
+   "_PICFRAME": "50 0 1",
    "_PICCREDIT": "Unofficial, made by sleepyplinko.",
    "_PICTIP": "\"God damn it, Sigmund. I'm trying to fucking aura farm here!\""
   },
   "imgs": [
    "https://pda-tracker.gabewantsthewant.workers.dev/img/a7328f7e7f13431b.webp"
   ],
-  "updated": 1796986653
+  "updated": 1797080937
  },
  "b|miscellaneous|factory workers|factory cool": {
   "desc": "",
