@@ -1692,3 +1692,12 @@ body.wknosel, body.wknosel * { user-select: none !important; }
 .manual2 .mannav { flex-wrap: wrap; }
 .manual2 .mannav .mini-btn { white-space: nowrap; }
 .manedpage #manText { min-height: 360px; }
+
+.admcom { margin: 6px 0; }
+.admcom label { display: block; font-size: 11px; letter-spacing: .5px; color: #bbb; }
+.admcom label small { color: #888; letter-spacing: 0; }
+textarea.admnote { height: auto; min-height: 44px; padding: 6px 10px; resize: vertical; line-height: 1.35; }
+.admcomrow { display: flex; align-items: center; gap: 8px; min-height: 22px; }
+.admcomrow .dim { font-size: 12px; }
+.subnote::before { content: "ADMIN: "; color: #9ad0ff; font-weight: 700; }
+.mysubs .subnote { grid-column: 1 / -1; margin-top: 2px; text-align: left; white-space: pre-wrap; font-size: 13px; }

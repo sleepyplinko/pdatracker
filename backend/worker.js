@@ -153,7 +153,7 @@ async function route(req, env, ctx) {
   if (path === "/api/substatus" && M === "GET") {
     const toks = String(url.searchParams.get("t") || "").split(",").filter(t => /^[0-9a-f]{24}$/.test(t)).slice(0, 50);
     if (!toks.length) return json([]);
-    const rows = await env.DB.prepare(`SELECT token, kind, entry, status, CASE WHEN status = 'new' THEN '' ELSE note END AS note, created FROM submissions WHERE token IN (${toks.map(() => "?").join(",")})`).bind(...toks).all();
+    const rows = await env.DB.prepare(`SELECT token, kind, entry, status, note, created FROM submissions WHERE token IN (${toks.map(() => "?").join(",")})`).bind(...toks).all();
     return json(rows.results || []);
   }
 

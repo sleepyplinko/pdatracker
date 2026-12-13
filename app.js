@@ -3022,6 +3022,31 @@ const BEST_FIRST = 30;
     if (want.join() !== BOTTOM_TABS.join()) { BOTTOM_TABS = want; if (!on && ui.tab === "admin") ui.tab = "community"; renderTabs(); }
     if (was !== effectsVisible()) { if (!effectsVisible() && ui.tab === "effects") { ui.tab = "tools"; render(); } renderTabs(); }
   }
+  const admDraft = {};
+  async function saveSub(id, status, onlyNote) {
+    const n = screen.querySelector(`[data-admnoteid="${id}"]`), note = n ? n.value.trim() : (admDraft[id] != null ? admDraft[id] : "");
+    let st = 0, r = {};
+    try { [st, r] = await api("PUT", "/api/admin/submissions/" + id, { status, note }); } catch {}
+    if (st !== 200) { play("warn"); toast((r && r.error) || "Couldn't save. Try again."); return; }
+    delete admDraft[id];
+    const row = (adm.rows || []).find(x => String(x.id) === String(id)); if (row) row.note = note;
+    play(onlyNote ? "confirm" : "click");
+    if (onlyNote) { toast(note ? "Comment saved. The sender sees it on their SUBMIT tab." : "Comment removed."); keepScroll(render); }
+    else loadAdmin();
+  }
+  screen.addEventListener("input", ev => {
+    const n = ev.target.closest && ev.target.closest("[data-admnoteid]"); if (!n) return;
+    const id = n.dataset.admnoteid, row = (adm.rows || []).find(x => String(x.id) === id);
+    admDraft[id] = n.value;
+    const dirty = !row || n.value.trim() !== (row.note || "");
+    const box = n.closest(".admcom"), btn = box && box.querySelector("[data-admnotesave]"), stEl = box && box.querySelector(".admcomst");
+    if (btn) btn.hidden = !dirty;
+    if (stEl) stEl.textContent = dirty ? "Not saved yet." : row && row.note ? "Saved. The sender can see it." : "";
+  });
+  screen.addEventListener("keydown", ev => {
+    const n = ev.target.closest && ev.target.closest("[data-admnoteid]");
+    if (n && ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); const row = (adm.rows || []).find(x => String(x.id) === n.dataset.admnoteid); if (row) saveSub(row.id, row.status, true); }
+  });
   async function loadAdmin() {
     if (adm.status === "history") { try { const [st, r] = await api("GET", "/api/admin/changes"); adm.changes = st === 200 ? r : []; adm.msg = st === 200 ? "" : r.error || "Couldn't load."; } catch { adm.msg = "Couldn't reach the server."; } if (ui.tab === "admin") keepScroll(render); return; }
     if (adm.status === "blocked") { try { const [st, r] = await api("GET", "/api/admin/blocks"); adm.blocks = st === 200 ? r : []; adm.msg = st === 200 ? "" : r.error || "Couldn't load."; } catch { adm.msg = "Couldn't reach the server."; } if (ui.tab === "admin") keepScroll(render); return; }
@@ -3488,7 +3513,7 @@ const BEST_FIRST = 30;
       const e = r.entry && entries.find(x => x.name.toLowerCase() === r.entry.toLowerCase());
       return `<div class="subcard"><div class="subhead"><b>#${r.id} · ${esc(r.kind)}${r.entry ? ": " + esc(r.entry) : ""}</b><span class="dim">${esc(r.who || "anonymous")}${r.account ? ` (account ${esc(r.account)})` : ""} · ${new Date(r.created * 1000).toLocaleString()}</span></div>
         ${r.text ? `<div class="subtext">${esc(r.text)}</div>` : ""}${r.link ? `<div class="sublink">${safeLink(r.link)}</div>${isImgLink(r.link) ? `<a href="${esc(r.link)}" target="_blank" rel="noopener noreferrer"><img class="subimg" src="${esc(r.link)}" alt="" loading="lazy"></a>` : ""}` : ""}
-        <input class="admnote" data-admnoteid="${r.id}" maxlength="300" value="${esc(r.note || "")}" placeholder="Note the sender sees on their SUBMIT tab (optional, e.g. why it wasn't added)">
+        ${(() => { const d = admDraft[r.id], v = d != null ? d : r.note || "", dirty = d != null && d !== (r.note || ""); return `<div class="admcom"><label>COMMENT FOR THE SENDER <small>shows on their SUBMIT tab</small></label><textarea class="admnote" data-admnoteid="${r.id}" maxlength="500" rows="2" placeholder="Optional, e.g. why it wasn't added. Ctrl+Enter saves.">${esc(v)}</textarea><div class="admcomrow"><button class="mini-btn go" data-admnotesave="${r.id}"${dirty ? "" : " hidden"}>SAVE COMMENT</button><span class="dim admcomst">${dirty ? "Not saved yet." : r.note ? "Saved. The sender can see it." : ""}</span></div></div>`; })()}
         <div class="btnrow"><button class="mini-btn go" data-admedit="${r.id}" data-admentry="${esc(e ? e.id : "")}" data-admimg="${isImgLink(r.link) ? esc(r.link) : ""}">PUBLISH INFO…</button><button class="mini-btn go" data-admaddnew="${r.id}" data-admname="${esc(e ? "" : r.entry || "")}">ADD AS NEW ENTRY…</button>${r.status !== "done" ? `<button class="mini-btn" data-admst="done" data-admid="${r.id}">DONE</button>` : ""}${r.status !== "rejected" ? `<button class="mini-btn" data-admst="rejected" data-admid="${r.id}">REJECT</button>` : ""}${r.status !== "new" ? `<button class="mini-btn" data-admst="new" data-admid="${r.id}">BACK TO NEW</button>` : ""}<button class="mini-btn danger" data-admdel="${r.id}">DELETE</button><button class="mini-btn danger" data-admblock="${r.id}" title="Stop this person sending anything else, and reject the rest of what they sent">BLOCK SENDER</button></div></div>`;
     }).join("");
     const pubs = Object.entries(overrides).filter(([id]) => !isStructId(id) && !id.startsWith("d|@")).map(([id, o]) => {
@@ -4675,7 +4700,8 @@ Built with AI (Claude).`;
     { const b = t.closest("[data-admaddnew]"); if (b) { const sub = b.dataset.admaddnew ? +b.dataset.admaddnew : null; const row = sub && (adm.rows || []).find(x => x.id === sub);
         adm.edit = { sub, add: { section: "tools", name: b.dataset.admname || "", img: row && isImgLink(row.link) ? row.link : "", stats: row && row.kind === "Stats" ? row.text : "", desc: row && row.kind === "Description" ? row.text : "" } };
         play("click"); render(); const sc = screen.querySelector(".results"); if (sc) sc.scrollTop = 0; return; } }
-    { const b = t.closest("[data-admst]"); if (b) { const n = screen.querySelector(`[data-admnoteid="${b.dataset.admid}"]`); api("PUT", "/api/admin/submissions/" + b.dataset.admid, { status: b.dataset.admst, note: n ? n.value.trim() : "" }).then(() => { play("click"); loadAdmin(); }); return; } }
+    { const b = t.closest("[data-admst]"); if (b) { saveSub(b.dataset.admid, b.dataset.admst); return; } }
+    { const b = t.closest("[data-admnotesave]"); if (b) { const r = (adm.rows || []).find(x => String(x.id) === b.dataset.admnotesave); if (r) saveSub(r.id, r.status, true); return; } }
     { const b = t.closest("[data-admammo]"); if (b) { adm.edit = { ammo: b.dataset.admammo || null }; play("click"); render(); const sc = screen.querySelector(".results"); if (sc) sc.scrollTop = 0; return; } }
     if (t.closest("[data-admsheetgo]")) { sheetApply(); return; }
     if (t.closest("[data-admammoadd]")) { adm.edit = { ammo: "" }; play("click"); render(); const sc = screen.querySelector(".results"); if (sc) sc.scrollTop = 0; return; }
