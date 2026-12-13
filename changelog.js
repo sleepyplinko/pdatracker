@@ -1,6 +1,8 @@
 const PDA_CHANGELOG = [
-  { date: "2026-12-12", items: [
+  { date: "2026-12-13", items: [
     "Admin comments show under what you sent",
+  ] },
+  { date: "2026-12-12", items: [
     "WC Rocket Launcher renamed WC Bazooka",
   ] },
   { date: "2026-12-11", items: [
