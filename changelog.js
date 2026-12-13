@@ -1,5 +1,6 @@
 const PDA_CHANGELOG = [
   { date: "2026-12-13", items: [
+    "Gun pictures: grey background removed",
     "6 more gun pictures",
     "WHAT YOU SENT shows the newest 3, SHOW ALL for the rest",
     "13 more gun pictures (OANC Wiki)",
