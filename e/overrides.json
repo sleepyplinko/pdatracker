@@ -279,8 +279,8 @@
   "updated": 1795735904
  },
  "d|@changelog|text": {
-  "desc": "{\"text\":\"# 2026-12-11\\nCLOUD tidied up\\nLight theme removed (why was this a thing?? :/)\\nCalculator: pick ammo the one-tap check skips (SETTINGS)\\n\\n# 2026-12-10\\nTOOLS tiles, panels and pages closer to the game\\nSETTINGS looks like the game\\nTabs darken on hover, like the game\\nFound documents plain again\\nTour removed; tips now show how to unlock whole tiers and sections\\nFixed hovered tiles covering the tier bar\\nPROFILE removed; saves now on CHECKLIST\\nCHECKLIST moved to the bottom bar\\nLook closer to the in-game PDA\\n\\n# 2026-12-09\\nPretentious Scavengers under Miscellaneous: every regular Scavenger, with no vest, SWAT Vest and Ballistic Vest stats (hidden)\\n\\n# 2026-12-08\\nLOCATIONS tab hidden for now\\nEvery OANC Wiki location page added, sorted by area\\nLocation pages: no more gaps beside pictures\\nLocation pages: pictures beside the text, full screen, text size\\nLocation pages: full PDA entry at the top\\nLocations back in DOCUMENTS too\\nCHECKLIST tab moved to the end, arrows on the tab bar\\nNew LOCATIONS tab (scroll the tab bar to see it)\\n5 new location pages from the OANC Wiki\\nLocation pages: fixed gap above the gallery\\nLocation pages: easier editor with picture framing and live preview\\nMill page copied from the OANC Wiki\\nLocation pages: the picture now sits at the top and shows on the tile\\nLocations are now wiki pages: infobox, pictures, sections, gallery, with the PDA entry on the side\\nCharacters can have a guide tab\\n\\n# 2026-12-07\\nCalculator: removed 38 extra rounds no NPC uses\\n\\n# 2026-12-06\\nAmmo: 5.46x39mm PRS GS renamed 5.45x39mm (chart typo)\\nCalculator: shield piercing, fracture and weakness back to the ammo chart's values\\nmiguel birch under Civilian (not a PDA entry, so he doesn't count)\\n\\n# 2026-12-05\\nSmoother switching between people on one card\\nCalculator: 26 ammo rounds corrected (‡ shows what changed)\\nCalculator: 41 more rounds, incl. 9x19mm FXX2, 5.56x45mm INC+, .950 JDJ\\nCalculator: PTA-AMP Rot and Stun no longer do almost 0 damage\\nMill Men under Miscellaneous (not PDA entries, so they don't count)\\n\\n# 2026-11-28\\nFaster: pictures stay saved after updates\\nFaster Calculator tab\\nSecurity Bot C animation 6x smaller\\nLoading screen shows how much has loaded\\n\\n# 2026-11-27\\nIncoming damage: category buttons on the NPC and armor search\\n\\n# 2026-11-26\\nIncoming damage: NPC ammo found even when named differently\\nCalculator: hit that breaks a shield carries on to health (tested in game)\\nChicken: stats and description\\nCalculator: debuffs can go below 0, new supershield bypass\\nCalculator: NPC shield takes raw damage; shield piercing hits it fully\\nCalculator: Weakness and Enervated toggles\\nIncoming damage: status effects\\nChecklist: UNLOCK ALL button\\n\\n# 2026-11-25\\nCalculator: weapon STRENGTH always counted\\nIncoming damage: shield-breaking shots hit you too\\nIncoming damage: armor shield counted\\nIncoming damage: clearer YOU box\\n\\n# 2026-11-24\\nLong best ammo lists scroll\\nIncoming damage: Altyn + Maska super armour\\nKorund-VM counts its 5% super armour\\nCalculator: incoming damage (NPC vs you)\\nCalculator: red = one-hit kill\\nMelee and gear pictures (OANC Wiki)\\nAdded hidden admin, rare and event entries\\nHover text for 9 more person stats\\nHelp wanted: better picture note\\nHelp wanted: people with no picture\\n\\n# 2026-11-23\\nAmmo: 6.8x51mm SIG names updated\\nCalculator: shows supershield hits for shotguns too\\nCalculator: Flower Woman gets 10 supershield when her shield breaks\\nCalculator: shield fixed (blocks half, health takes none)\\nCalculator: Maria's second phase counted\\n\\n# 2026-11-22\\nCalculator: note for Tony's second phase\\nWC Advanced Troop picture moved down (tile too)\\nPictures for WC Emissary and WC Advanced Troop\\n\\n# 2026-11-21\\nAdded WC Obliterator, WC Elite Tank, WC Golem and Augustus Bartholomew\\nCalculator: Obsidian blocks bullets; Mono Shield note\\nDouble-click a weapon category to mark it all\\nHelp wanted: missing WC people\\nLinks in the manual\\nNew name on the Discord card\\nTony removed from the Discord card, sorry.\\n\\n# 2026-11-20\\nCalculator: WC Rocket Launcher and MCX-SPEAR ammo\\nLOADOUT tab removed; weight calculator now on CALCULATOR\\nDAMAGE renamed CALCULATOR\\nTop bar looks somewhat better\\nPicture hover text shows\\nHELP WANTED: no more \\\"no picture\\\" list\\n\\n# 2026-11-19\\nWHAT'S LEFT is now CHECKLIST\\nTitle shows the tab you're on\\nNew name: Once A Normal Tracker\\nDAMAGE: supershield vs shotguns fixed\\nDAMAGE: hit first with another weapon\\nMost red items hidden from the count\\nCategory list keeps its place\\nTidier empty category message\\nWC people hidden from the count\\nAmmo chart updated (3 new ammo, fixes)\\n\\n# 2026-11-13\\nIcon says OANC\\nDAMAGE: regen and Maria notes\\nDAMAGE: its own page for search\\nEasier to find on Google\\nAdded Garden Gnome (BLUDGEON tier 7)\\nDocuments look like the game\\nFiona's Diary copied from the game\\nEvery location now has its text\\nResume #451 and Restaurant texts\\nHover sound works right away\\nNotes open as the real note\\nGreen Tape plays its song\\nAdded Evacuation Day and Restaurant\\n\\n# 2026-11-10\\nRemoved 200rnd M134 Mag (Why was this on the wiki?)\\nAll found ammo: stats and pictures\\nScavengers and Hellbender descriptions\\n18 document texts (from the OANC Wiki)\\n9 more people descriptions (from the OANC Wiki)\\nDAMAGE: burst delay in time to kill\\nCitizen Charger description\\nEvery weapon now has stats\\n\\n# 2026-11-09\\nMANUAL: AI note\\nSearch matches words in any order\\nAdded SCR 5.56 Raider\\nPictures for 145 weapons (from the OANC Wiki)\\nSkorpion picture\\nNew Discord card for the site\\nAddress bar links open the page you're on\\nNicer Discord previews\\nBoot-up screen (turn off in SETTINGS)\\nNew tour\\nFaster loading\\nSecurity Bot C: new animated portrait\\nDAMAGE: compare two loadouts\\nDAMAGE: best ammo for your target\\nDAMAGE: share link\\nNew sounds from the game\\nEvery weapon now has stats\\nPages slide like the game\\nCLOUD: move your PDA to another device\\nNo more accounts\\nPlain symbols instead of emojis\\n\\n# 2026-11-08\\nStats for all Security Bots, VLTS Attendant and Fabricated Dummy\\nAdded Bonecrab\\nVelris Family split into 4\\nHover works like the game\\nTony's picture\\n\\n# 2026-11-07\\nAnimated pictures\\nSwipe to mark on phones\\nWhat's new since your last visit\\nSearch forgives typos\\nInstall as an app\\nText size and colour-blind marks\\nNew background\\nTab colours like the game\\nSounds from the game\\nWC tab in BIOGRAPHY\\nIcons from the game\\nDamage calculator\\nScreenshot import\\nLight theme and keyboard mode\\nInconsolata font, like the game\\nBackup reminder\\n\\n# 2026-11-06\\nMark a person's gear\\nHelp wanted list\\nBetter on phones\\nENTER in search marks found\\nPaste a list to mark\\nAll ammo and magazines\\nNew weapons and items\\nLOADOUT tab\\nStats for every weapon category\\nFOUND + NEXT, HIDE DONE\\nSUBMIT tab\\nPictures for 40 people\\nCompare weapons, sort by stats\\nSave profiles, links, undo, favourites, notes\\n\\n# 2026-11-05\\nFirst version\",\"seen\":[\"ulnvk\",\"lyako\",\"xjc1l\",\"8e74z\",\"r5irs\",\"odlep\",\"l1i39\",\"ofsqp\",\"l92kc\",\"5eot2\",\"qvg88\",\"ucg0l\",\"1wgal\",\"1el6j\",\"m14wi\",\"ids40\",\"a7n42\",\"r6ojb\",\"pqd73\",\"jh5hy\",\"mprk6\",\"tw9j5\",\"nhbt8\",\"roiq3\",\"p9fjq\",\"aclu4\",\"5zjya\",\"lbtf9\",\"rvb9p\",\"ukfr0\",\"im8iq\",\"xun1x\",\"sb8ca\",\"bcawv\",\"hasa5\",\"t1yb1\",\"vgo97\",\"2ptgr\",\"t1xi1\",\"8kty1\",\"wzlhd\",\"w2mh0\",\"0jpe0\",\"xojt5\",\"38m6q\",\"ldjid\",\"kbau6\",\"hjp2c\",\"pe41u\",\"pionw\",\"ci08n\",\"5k27i\",\"pr7d8\",\"8e8sq\",\"ubzul\",\"m3m9h\",\"d3o4j\",\"f9bec\",\"3vvar\",\"5puyi\",\"frbr1\",\"db265\",\"pogpb\",\"2gbcf\",\"hcsdt\",\"hg023\",\"j4ni6\",\"vr9uo\",\"m6v8c\",\"qwipb\",\"es6yb\",\"z22tl\",\"ex68d\",\"9tz9q\",\"tgj5e\",\"hhuts\",\"k5t02\",\"xtpp2\",\"j3djo\",\"4ytma\",\"apw6s\",\"kmmyu\",\"4ogrb\",\"sal2k\",\"9szzs\",\"81mbs\",\"6pxl5\",\"cl5ux\",\"fm4s6\",\"6c2j4\",\"y0237\",\"4tmbu\",\"xpeks\",\"svyno\",\"abw7z\",\"whi51\",\"gt901\",\"enkru\",\"c2twa\",\"te9w0\",\"lcpqa\",\"l8nl8\",\"6142i\",\"gqexz\",\"syeqk\",\"es0vn\",\"esn6a\",\"tberq\",\"qnod5\",\"uezpv\",\"qs8qr\",\"httoc\",\"iih8u\",\"8qamg\",\"lek99\",\"waeif\",\"dlvb1\",\"2gah8\",\"vnigm\",\"ubewh\",\"dpjzo\",\"n4khs\",\"fyl31\",\"ahkqz\",\"ra5mu\",\"augyt",
-  "updated": 1796976048
+  "desc": "{\"text\":\"# 2026-12-13\\nAdmin comments fixed\\n\\n# 2026-12-12\\nWC Rocket Launcher renamed WC Bazooka\\n\\n# 2026-12-11\\nCategory buttons: no more stripes\\nMANUAL is now INFORMATION, cleaned up, credits on top\\nFavourites removed\\nFixed JUMP TO not going back up\\nCLOUD tidied up\\nLight theme removed\\nCalculator: pick ammo the one-tap check skips (SETTINGS)\\n\\n# 2026-12-10\\nTOOLS tiles, panels and pages closer to the game\\nSETTINGS looks like the game\\nTabs darken on hover, like the game\\nFound documents plain again\\nTour removed; tips now show how to unlock whole tiers and sections\\nFixed hovered tiles covering the tier bar\\nPROFILE removed; saves now on CHECKLIST\\nCHECKLIST moved to the bottom bar\\nLook closer to the in-game PDA\\n\\n# 2026-12-09\\nPretentious Scavengers under Miscellaneous: every regular Scavenger, with no vest, SWAT Vest and Ballistic Vest stats (hidden)\\n\\n# 2026-12-08\\nLOCATIONS tab hidden for now\\nEvery OANC Wiki location page added, sorted by area\\nLocation pages: no more gaps beside pictures\\nLocation pages: pictures beside the text, full screen, text size\\nLocation pages: full PDA entry at the top\\nLocations back in DOCUMENTS too\\nCHECKLIST tab moved to the end, arrows on the tab bar\\nNew LOCATIONS tab (scroll the tab bar to see it)\\n5 new location pages from the OANC Wiki\\nLocation pages: fixed gap above the gallery\\nLocation pages: easier editor with picture framing and live preview\\nMill page copied from the OANC Wiki\\nLocation pages: the picture now sits at the top and shows on the tile\\nLocations are now wiki pages: infobox, pictures, sections, gallery, with the PDA entry on the side\\nCharacters can have a guide tab\\n\\n# 2026-12-07\\nCalculator: removed 38 extra rounds no NPC uses\\n\\n# 2026-12-06\\nAmmo: 5.46x39mm PRS GS renamed 5.45x39mm (chart typo)\\nCalculator: shield piercing, fracture and weakness back to the ammo chart's values\\nmiguel birch under Civilian (not a PDA entry, so he doesn't count)\\n\\n# 2026-12-05\\nSmoother switching between people on one card\\nCalculator: 26 ammo rounds corrected (‡ shows what changed)\\nCalculator: 41 more rounds, incl. 9x19mm FXX2, 5.56x45mm INC+, .950 JDJ\\nCalculator: PTA-AMP Rot and Stun no longer do almost 0 damage\\nMill Men under Miscellaneous (not PDA entries, so they don't count)\\n\\n# 2026-11-28\\nFaster: pictures stay saved after updates\\nFaster Calculator tab\\nSecurity Bot C animation 6x smaller\\nLoading screen shows how much has loaded\\n\\n# 2026-11-27\\nIncoming damage: category buttons on the NPC and armor search\\n\\n# 2026-11-26\\nIncoming damage: NPC ammo found even when named differently\\nCalculator: hit that breaks a shield carries on to health (tested in game)\\nChicken: stats and description\\nCalculator: debuffs can go below 0, new supershield bypass\\nCalculator: NPC shield takes raw damage; shield piercing hits it fully\\nCalculator: Weakness and Enervated toggles\\nIncoming damage: status effects\\nChecklist: UNLOCK ALL button\\n\\n# 2026-11-25\\nCalculator: weapon STRENGTH always counted\\nIncoming damage: shield-breaking shots hit you too\\nIncoming damage: armor shield counted\\nIncoming damage: clearer YOU box\\n\\n# 2026-11-24\\nLong best ammo lists scroll\\nIncoming damage: Altyn + Maska super armour\\nKorund-VM counts its 5% super armour\\nCalculator: incoming damage (NPC vs you)\\nCalculator: red = one-hit kill\\nMelee and gear pictures (OANC Wiki)\\nAdded hidden admin, rare and event entries\\nHover text for 9 more person stats\\nHelp wanted: better picture note\\nHelp wanted: people with no picture\\n\\n# 2026-11-23\\nAmmo: 6.8x51mm SIG names updated\\nCalculator: shows supershield hits for shotguns too\\nCalculator: Flower Woman gets 10 supershield when her shield breaks\\nCalculator: shield fixed (blocks half, health takes none)\\nCalculator: Maria's second phase counted\\n\\n# 2026-11-22\\nCalculator: note for Tony's second phase\\nWC Advanced Troop picture moved down (tile too)\\nPictures for WC Emissary and WC Advanced Troop\\n\\n# 2026-11-21\\nAdded WC Obliterator, WC Elite Tank, WC Golem and Augustus Bartholomew\\nCalculator: Obsidian blocks bullets; Mono Shield note\\nDouble-click a weapon category to mark it all\\nHelp wanted: missing WC people\\nLinks in the manual\\nNew name on the Discord card\\nTony removed from the Discord card\\n\\n# 2026-11-20\\nCalculator: WC Rocket Launcher and MCX-SPEAR ammo\\nLOADOUT tab removed; weight calculator now on CALCULATOR\\nDAMAGE renamed CALCULATOR\\nTop bar looks like the game\\nPicture hover text shows right away\\nHELP WANTED: no more \\\"no picture\\\" list\\n\\n# 2026-11-19\\nWHAT'S LEFT is now CHECKLIST\\nTitle shows the tab you're on\\nNew name: Once A Normal Tracker\\nDAMAGE: supershield vs shotguns fixed\\nDAMAGE: hit first with another weapon\\nMost red items hidden from the count\\nCategory list keeps its place\\nTidier empty category message\\nWC people hidden from the count\\nAmmo chart updated (3 new ammo, fixes)\\n\\n# 2026-11-13\\nIcon says OANC\\nDAMAGE: regen and Maria notes\\nDAMAGE: its own page for search\\nEasier to find on Google\\nAdded Garden Gnome (BLUDGEON tier 7)\\nDocuments look like the game\\nFiona's Diary copied from the game\\nEvery location now has its text\\nResume #451 and Restaurant texts\\nHover sound works right away\\nNotes open as the real note\\nGreen Tape plays its song\\nAdded Evacuation Day and Restaurant\\n\\n# 2026-11-10\\nRemoved 200rnd M134 Mag (not in the game)\\nAll found ammo: stats and pictures\\nScavengers and Hellbender descriptions\\n18 document texts (from the OANC Wiki)\\n9 more people descriptions (from the OANC Wiki)\\nDAMAGE: burst delay in time to kill\\nCitizen Charger description\\nEvery weapon now has stats\\n\\n# 2026-11-09\\nMANUAL: AI note\\nSearch matches words in any order\\nAdded SCR 5.56 Raider\\nPictures for 145 weapons (from the OANC Wiki)\\nSkorpion picture\\nNew Discord card for the site\\nAddress bar links open the page you're on\\nNicer Discord previews\\nBoot-up screen (turn off in SETTINGS)\\nNew tour\\nFaster loading\\nSecurity Bot C: new animated portrait\\nDAMAGE: compare two loadouts\\nDAMAGE: best ammo for your target\\nDAMAGE: share link\\nNew sounds from the game\\nEvery weapon now has stats\\nPages slide like the game\\nCLOUD: move your PDA to another device\\nNo more accounts\\nPlain symbols instead of emojis\\n\\n# 2026-11-08\\nStats for all Security Bots, VLTS Attendant and Fabricated Dummy\\nAdded Bonecrab\\nVelris Family split into 4\\nHover works like the game\\nTony's picture\\n\\n# 2026-11-07\\nAnimated pictures\\nSwipe to mark on phones\\nWhat's new since your last visit\\nSearch forgives typos\\nInstall as an app\\nText size and colour-blind marks\\nNew background\\nTab colours like the game\\nSounds from the game\\nWC tab in BIOGRAPHY\\nIcons from the game\\nDamage calculator\\nScreenshot import\\nLight theme and keyboard mode\\nInconsolata font, like the game\\nBackup reminder\\n\\n# 2026-11-06\\nMark a person's gear\\nHelp wanted list\\nBetter on phones\\nENTER in search marks found\\nPaste a list to mark\\nAll ammo and magazines\\nNew weapons and items\\nLOADOUT tab\\nStats for every weapon category\\nFOUND + NEXT, HIDE DONE\\nSUBMIT tab\\nPictures for 40 people\\nCompare weapons, sort by stats\\nSave profiles, links, undo, favourites, notes\\n\\n# 2026-11-05\\nFirst version\",\"seen\":[\"q7ftw\",\"e62q4\",\"hoqp0\",\"csj56\",\"gavjp\",\"45lfd\",\"ulnvk\",\"lyako\",\"xjc1l\",\"8e74z\",\"r5irs\",\"odlep\",\"l1i39\",\"ofsqp\",\"l92kc\",\"5eot2\",\"qvg88\",\"ucg0l\",\"1wgal\",\"1el6j\",\"m14wi\",\"ids40\",\"a7n42\",\"r6ojb\",\"pqd73\",\"jh5hy\",\"mprk6\",\"tw9j5\",\"nhbt8\",\"roiq3\",\"p9fjq\",\"aclu4\",\"5zjya\",\"lbtf9\",\"rvb9p\",\"ukfr0\",\"im8iq\",\"xun1x\",\"sb8ca\",\"bcawv\",\"hasa5\",\"t1yb1\",\"vgo97\",\"2ptgr\",\"t1xi1\",\"8kty1\",\"wzlhd\",\"w2mh0\",\"0jpe0\",\"xojt5\",\"38m6q\",\"ldjid\",\"kbau6\",\"hjp2c\",\"pe41u\",\"pionw\",\"ci08n\",\"5k27i\",\"pr7d8\",\"8e8sq\",\"ubzul\",\"m3m9h\",\"d3o4j\",\"f9bec\",\"3vvar\",\"5puyi\",\"frbr1\",\"db265\",\"pogpb\",\"2gbcf\",\"hcsdt\",\"hg023\",\"j4ni6\",\"vr9uo\",\"m6v8c\",\"qwipb\",\"es6yb\",\"z22tl\",\"ex68d\",\"9tz9q\",\"tgj5e\",\"hhuts\",\"k5t02\",\"xtpp2\",\"j3djo\",\"4ytma\",\"apw6s\",\"kmmyu\",\"4ogrb\",\"sal2k\",\"9szzs\",\"81mbs\",\"6pxl5\",\"cl5ux\",\"fm4s6\",\"6c2j4\",\"y0237\",\"4tmbu\",\"xpeks\",\"svyno\",\"abw7z\"",
+  "updated": 1797162893
  },
  "d|@effects|main": {
   "desc": "",
@@ -533,6 +533,57 @@
   },
   "updated": 1796410184
  },
+ "t|heavy pistol|mosin-nagant \"obrez\"": {
+  "comment": "The Obrez is a sawed-off, makeshift handgun made from a full-sized Mosin Nagant rifle. The Mosin's barrel and wooden stock were hacked off, leaving only a snubby barrel and crude pistol grip.\n\nIt's design was improvised by soldiers, criminals, and anyone alike. Back then when handguns were scarce and reserved for military officers, soldiers and criminals would often saw off surplus Mosin Nagants for a concealable, close quarter weapon.\n\nA major drawback from this modification was the weapon's horrible ballistics. The Obrez's 7.62x54mmR round loses a significant amount of bullet velocity upon exiting the barrel, suffering from poor accuracy, unmanageable recoil, and a massive fireball from the residue gunpowder prematurely igniting in the barrel.",
+  "stats": {
+   "CALIBER TYPE": "7.62x54mmR",
+   "AUTO": "NO",
+   "BURST": "NO",
+   "STRENGTH": "1x",
+   "AIM TIME": "0.5",
+   "SWITCH TIME": "0.48s",
+   "RPM": "125",
+   "ALERT RADIUS": "400",
+   "RELOAD MODIFIER": "1",
+   "WEAPON TYPE": "Manually-loaded",
+   "MAX SPREAD": "6",
+   "MINIMUM SPREAD": "3.5",
+   "SPREAD INCREMENT": "0.1",
+   "SPREAD DECREASE": "0.1/0.5s",
+   "EQUIP TIME": "0.5s",
+   "WEIGHT": "0.5",
+   "_PICFRAME": "62.5 6.41 1"
+  },
+  "imgs": [
+   "https://pda-tracker.gabewantsthewant.workers.dev/img/d9df56801d40e122.webp"
+  ],
+  "updated": 1797162721
+ },
+ "t|pistols|killer²": {
+  "comment": "\"A .45 Long Slide, with laser sighting.\"\n\nThe KILLER2/Killer Second is a rare factory modification of the AMT Hardballer \"Long Slide\" variant produced in limited amounts and only sold to exclusive buyers. Although the KILLER2 included standard upgrades to the AMT Hardballer such as more ergonomics, lighter internals, and better durability, It's most prominent addition to the Hardballer is it's bulky, custom-built helium-neon laser-sight, being one of the very first laser sight technology ever developed.",
+  "stats": {
+   "CALIBER TYPE": ".45ACP",
+   "AUTO": "YES",
+   "BURST": "NO",
+   "STRENGTH": "4x",
+   "AIM TIME": "0.7",
+   "SWITCH TIME": "0.07s",
+   "RPM": "450",
+   "ALERT RADIUS": "400",
+   "RELOAD MODIFIER": "1",
+   "WEAPON TYPE": "Magazine-fed",
+   "MAX SPREAD": "10",
+   "MINIMUM SPREAD": "0.5",
+   "SPREAD INCREMENT": "0.25",
+   "SPREAD DECREASE": "0.1/0.05s",
+   "EQUIP TIME": "1s",
+   "WEIGHT": "0.5"
+  },
+  "imgs": [
+   "https://pda-tracker.gabewantsthewant.workers.dev/img/e5fcdb842b9f25cb.webp"
+  ],
+  "updated": 1797163156
+ },
  "t|pistols|skorpion": {
   "comment": "Incredibly light, like it literally takes up almost no space at all without magazine, don't know how the components got that light but don't expect the performance of the weapon to be anything good though.",
   "stats": {
@@ -639,5 +690,54 @@
    "https://pda-tracker.gabewantsthewant.workers.dev/img/2ddeb9165e83de7e.webp"
   ],
   "updated": 1795584271
+ },
+ "t|shotguns|remington 870 \"frankenstein\"": {
+  "comment": "",
+  "stats": {
+   "CALIBER TYPE": "12/70",
+   "AUTO": "NO",
+   "BURST": "NO",
+   "STRENGTH": "1.25x",
+   "AIM TIME": "1.25",
+   "SWITCH TIME": "0.6s",
+   "RPM": "100",
+   "ALERT RADIUS": "800",
+   "RELOAD MODIFIER": "1",
+   "WEAPON TYPE": "Manually-loaded",
+   "MAX SPREAD": "6.5",
+   "MINIMUM SPREAD": "0",
+   "SPREAD INCREMENT": "0.1",
+   "SPREAD DECREASE": "0.15/0.05s",
+   "EQUIP TIME": "1.5s",
+   "WEIGHT": "1",
+   "_PICFRAME": "42.5 1.17 1",
+   "_PICCREDIT": "From the OANC wiki"
+  },
+  "imgs": [
+   "https://pda-tracker.gabewantsthewant.workers.dev/img/7706efb4f95deb85.webp"
+  ],
+  "updated": 1797162830
+ },
+ "t|submachine guns|hk smg-ii prototype": {
+  "comment": "What the hell? Don't know how you found this, these things went out of order and were cut short in productions in favour for the MP5. No one knows why but honestly there's so little of these things out there it's impressive you managed to find one laying around. It's light nature is what makes it stand out, almost a complete upgrade from the MP5.",
+  "stats": {
+   "CALIBER TYPE": "9x19mm | 10x25mm",
+   "AUTO": "YES",
+   "BURST": "NO",
+   "STRENGTH": "1.2x",
+   "AIM TIME": "0.75",
+   "SWITCH TIME": "0.08s",
+   "RPM": "800",
+   "ALERT RADIUS": "350",
+   "RELOAD MODIFIER": "0.75",
+   "WEAPON TYPE": "Magazine-fed",
+   "MAX SPREAD": "6",
+   "MINIMUM SPREAD": "0",
+   "SPREAD INCREMENT": "0.6",
+   "SPREAD DECREASE": "0.2/0.1s",
+   "EQUIP TIME": "0.25s",
+   "WEIGHT": "1"
+  },
+  "updated": 1797161780
  }
 }
