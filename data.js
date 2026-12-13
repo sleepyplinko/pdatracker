@@ -501,7 +501,7 @@ const PDA_DATA = {
           "EQUIP TIME": "1.5s",
           "WEIGHT": "0.5"
         }, comment: "" }],
-        ["TEC-9", { stats: {
+        ["TEC-9", { img: "images/tools/tec-9.webp", stats: {
           "CALIBER TYPE": "9x19mm",
           "AUTO": "YES",
           "BURST": "NO",
@@ -701,7 +701,7 @@ const PDA_DATA = {
           "EQUIP TIME": "1s",
           "WEIGHT": "0.75"
         }, comment: "" }],
-        ["Timothy M1928", { stats: {
+        ["Timothy M1928", { img: "images/tools/timothy-m1928.webp", stats: {
           "CALIBER TYPE": ".45ACP",
           "AUTO": "YES",
           "BURST": "NO",
@@ -1455,7 +1455,7 @@ const PDA_DATA = {
           "EQUIP TIME": "1.25s",
           "WEIGHT": "1"
         }, comment: "The \"wounded Soldier\" strategy says that by wounding the enemy soldiers, it would require more military personnel to carry them off the battlefield. Thus, putting more enemy combatants out of action than a killed one. When the team behind the AK platform realized this, they made the 5.45x39mm cartridge alongside the AK-74. The idea was that the AK-47 and AKM's 7.62x39mm would be too fatal against enemy soldiers, opting for the smaller 5.45x39mm calibre as a replacement to injure the enemy rather than fatally wounding one.\n\nThe AK-74, developed in 1974, is an adaptation of its predecessor, the AKM, sharing around 50% of its parts. It featured several design improvements from the AKM, most of these from converting the design from 7.62x39mm to 5.45.39mm.\n\nNot to be confused with the 1947 AK-47, of course. The numbers being flipped is pure coincidence." }],
-        ["FN F2000", { stats: {
+        ["FN F2000", { img: "images/tools/fn-f2000.webp", stats: {
           "CALIBER TYPE": "5.56x45mm NATO",
           "AUTO": "YES",
           "BURST": "NO",
@@ -1944,7 +1944,7 @@ const PDA_DATA = {
         }, comment: "" }]
         ],
         5: [
-        ["PLATINUM-C.S.I.R.O DEVICE", { hidden: true, special: true, stats: {
+        ["PLATINUM-C.S.I.R.O DEVICE", { img: "images/tools/platinum-csiro-device.webp", hidden: true, special: true, stats: {
           "CALIBER TYPE": "5 KG BIO-SLUG",
           "AUTO": "YES",
           "BURST": "NO",
@@ -2666,7 +2666,7 @@ const PDA_DATA = {
           "EQUIP TIME": "1s",
           "WEIGHT": "1"
         }, comment: "" }],
-        ["Vepr-410", { stats: {
+        ["Vepr-410", { img: "images/tools/vepr-410.webp", stats: {
           "CALIBER TYPE": ".410",
           "AUTO": "YES",
           "BURST": "NO",
@@ -3010,7 +3010,7 @@ const PDA_DATA = {
         }, comment: "" }]
         ],
         4: [
-        ["Mateba Autorevolver", { stats: {
+        ["Mateba Autorevolver", { img: "images/tools/mateba-autorevolver.webp", stats: {
           "CALIBER TYPE": ".44 | .357",
           "AUTO": "YES",
           "BURST": "NO",

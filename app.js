@@ -4003,7 +4003,7 @@ const BEST_FIRST = 30;
 
   const KEY_SENT = "pda-sent-v1";
   let sentCodes = load(KEY_SENT, []);
-  let mySubs = null;
+  let mySubs = null, subsAll = false;
   async function loadMySubs() {
     if (!API || !sentCodes.length) { mySubs = []; return; }
     try { const [st, r] = await api("GET", "/api/substatus?t=" + sentCodes.slice(0, 50).join(",")); if (st === 200) mySubs = r.sort((a, b) => b.created - a.created); } catch {}
@@ -4014,7 +4014,7 @@ const BEST_FIRST = 30;
     if (mySubs === null) { mySubs = []; loadMySubs(); }
     if (!mySubs.length) return "";
     const st = { new: ["WAITING", "#ffd23a"], done: ["ADDED", "#6cff6c"], rejected: ["NOT ADDED", "#ff7a7a"] };
-    return `<h3>-=-=- WHAT YOU SENT -=-=-</h3><p class="cat-note">Only this browser can see this list.</p><div class="frlist mysubs">${mySubs.map(r => `<div class="frrow"><b>${esc(r.kind)}${r.entry ? ": " + esc(r.entry) : ""}</b><span class="dim">${esc(new Date(r.created * 1000).toLocaleDateString())}</span><span class="substat" style="color:${(st[r.status] || st.new)[1]}">${(st[r.status] || st.new)[0]}</span>${r.note ? `<span class="subnote">${esc(r.note)}</span>` : ""}</div>`).join("")}</div>`;
+    return `<h3>-=-=- WHAT YOU SENT -=-=-</h3><p class="cat-note">Only this browser can see this list.</p><div class="frlist mysubs">${(subsAll ? mySubs : mySubs.slice(0, 3)).map(r => `<div class="frrow"><b>${esc(r.kind)}${r.entry ? ": " + esc(r.entry) : ""}</b><span class="dim">${esc(new Date(r.created * 1000).toLocaleDateString())}</span><span class="substat" style="color:${(st[r.status] || st.new)[1]}">${(st[r.status] || st.new)[0]}</span>${r.note ? `<span class="subnote">${esc(r.note)}</span>` : ""}</div>`).join("")}</div>${mySubs.length > 3 ? `<div class="subsmore"><button class="mini-btn" data-subsall>${subsAll ? "SHOW LESS" : `SHOW ALL (${mySubs.length})`}</button></div>` : ""}`;
   }
   let formMsg = null;
   function contribHTML() {
@@ -4700,6 +4700,7 @@ Built with AI (Claude).`;
     { const b = t.closest("[data-admaddnew]"); if (b) { const sub = b.dataset.admaddnew ? +b.dataset.admaddnew : null; const row = sub && (adm.rows || []).find(x => x.id === sub);
         adm.edit = { sub, add: { section: "tools", name: b.dataset.admname || "", img: row && isImgLink(row.link) ? row.link : "", stats: row && row.kind === "Stats" ? row.text : "", desc: row && row.kind === "Description" ? row.text : "" } };
         play("click"); render(); const sc = screen.querySelector(".results"); if (sc) sc.scrollTop = 0; return; } }
+    if (t.closest("[data-subsall]")) { subsAll = !subsAll; play("click"); keepScroll(render); return; }
     { const b = t.closest("[data-admst]"); if (b) { saveSub(b.dataset.admid, b.dataset.admst); return; } }
     { const b = t.closest("[data-admnotesave]"); if (b) { const r = (adm.rows || []).find(x => String(x.id) === b.dataset.admnotesave); if (r) saveSub(r.id, r.status, true); return; } }
     { const b = t.closest("[data-admammo]"); if (b) { adm.edit = { ammo: b.dataset.admammo || null }; play("click"); render(); const sc = screen.querySelector(".results"); if (sc) sc.scrollTop = 0; return; } }

@@ -1704,3 +1704,4 @@ textarea.admnote { height: auto; min-height: 44px; padding: 6px 10px; resize: ve
 .gunimgs .framer { background: linear-gradient(135deg, rgba(255,255,255,.35), rgba(67,67,67,.35)), #222; }
 .gunimgs .framer img { object-fit: contain; }
 .stats .stat .rtag { text-shadow: none; font-size: 13px; font-weight: 800; letter-spacing: .5px; padding: 2px 8px; margin-left: 8px; vertical-align: 1px; border: 1px solid rgba(0,0,0,.6); }
+.subsmore { display: flex; justify-content: center; margin: 6px 0 4px; }
