@@ -215,7 +215,7 @@ const PDA_DATA = {
           "EQUIP TIME": "0.25s",
           "WEIGHT": "0.5"
         }, comment: "So tactical in it's design and ergo, a pretty big handgun compared to others, 17-round magazine for your safety.. Accepts many bullet types so that's a neat trait about this pistol." }],
-        ["Ashot", { img: "images/tools/ashot.webp", picCredit: "wiki", stats: {
+        ["Ashot", { img: "images/tools/ashot.webp", stats: {
           "CALIBER TYPE": ".410",
           "AUTO": "NO",
           "BURST": "NO",
@@ -289,7 +289,7 @@ const PDA_DATA = {
           "EQUIP TIME": "1s",
           "WEIGHT": "0.25"
         }, comment: "" }],
-        ["Stechkin APB", { img: "images/tools/stechkin-apb.webp", picCredit: "wiki", stats: {
+        ["Stechkin APB", { img: "images/tools/stechkin-apb.webp", stats: {
           "CALIBER TYPE": "9x18mm Makarov",
           "AUTO": "YES",
           "BURST": "NO",
@@ -364,7 +364,7 @@ const PDA_DATA = {
           "EQUIP TIME": "1s",
           "WEIGHT": "0.5"
         }, comment: "The GLOCK 19 is a popular choice within the average district, decent ergonomics, average stopping power, variety of magazine supports ranging from 17 rounds to 80 rounds. Though you'll only ever see 17-20 rounds as the higher capacity is unnecessary and reasonably expensive. It's accessible ammo further makes it a popular pick within the district. Despite the fact that it only fires 9x19mm. It was also popularized by the Beige Boxes a faction known for their army of cardboard \"armoured\" men with GLOCK 19s. They're pretty weak especially on the durability side admittedly but there's so many of them that it's almost uncountable, I guess that makes up for their quality." }],
-        ["Ruger P345", { img: "images/tools/ruger-p345.webp", picCredit: "wiki", stats: {
+        ["Ruger P345", { img: "images/tools/ruger-p345.webp", stats: {
           "CALIBER TYPE": ".45ACP",
           "AUTO": "YES",
           "BURST": "NO",
@@ -573,7 +573,7 @@ const PDA_DATA = {
           "EQUIP TIME": "0.5s",
           "WEIGHT": "0.5"
         }, comment: "The MP5K is a much more compact version of the MP5, as if the weapon wasn't light enough it's now even lighter!\nSadly it can't chamber 10x25mm. But hopefully the weight and ergonomics make up for it." }],
-        ["Micro Uzi", { img: "images/tools/micro-uzi.webp", picCredit: "wiki", stats: {
+        ["Micro Uzi", { img: "images/tools/micro-uzi.webp", stats: {
           "CALIBER TYPE": "9x19mm",
           "AUTO": "YES",
           "BURST": "NO",
@@ -665,7 +665,7 @@ const PDA_DATA = {
           "EQUIP TIME": "0.25s",
           "WEIGHT": "0.5"
         }, comment: "When Steyr sold the TMP in 2001, B&T said; \"I'd buy that!\", and bought they did. B&T bought the rights and designs to the Steyr TMP project for just.. 1 Australian shilling - essentially 1 dollar. No, i'm not kidding.\n\nBeing a development of the Steyr TMP, the MP9 is basically the Steyr TMP. Chambered in 9x19mm Parabellum, the MP9 is a polymer, corrosion-resistant machine pistol/PDW used by civillians and special forces for its simple design and ease of operability. Improvements on the TMP design includes a folding stock, integrated picatinny rail, and trigger safety." }],
-        [".22LR AMR-180", { img: "images/tools/22lr-amr-180.webp", picCredit: "wiki", stats: {
+        [".22LR AMR-180", { img: "images/tools/22lr-amr-180.webp", stats: {
           "CALIBER TYPE": ".22lr",
           "AUTO": "YES",
           "BURST": "NO",
@@ -2463,7 +2463,7 @@ const PDA_DATA = {
           "EQUIP TIME": "0.75s",
           "WEIGHT": "0.75"
         }, comment: "" }],
-        ["SCATTERFIRE-CANNON", { img: "images/tools/scatterfire-cannon.webp", picCredit: "wiki", hidden: true, special: true, stats: {
+        ["SCATTERFIRE-CANNON", { img: "images/tools/scatterfire-cannon.webp", hidden: true, special: true, stats: {
           "CALIBER TYPE": "12/70",
           "AUTO": "YES",
           "BURST": "NO",
@@ -2537,7 +2537,7 @@ const PDA_DATA = {
           "EQUIP TIME": "0.35s",
           "WEIGHT": "0.5"
         }, comment: "This shotgun is special, because of how light it is compared to other shotguns despite having around the same length as them, it's actually about as light as a SUPER SERBU SHOTTY. I guess that flashlight is what makes it pretty light huh?" }],
-        ["Remington 11-87", { img: "images/tools/remington-11-87.webp", picCredit: "wiki", stats: {
+        ["Remington 11-87", { img: "images/tools/remington-11-87.webp", stats: {
           "CALIBER TYPE": "12/70",
           "AUTO": "YES",
           "BURST": "NO",
@@ -2723,7 +2723,7 @@ const PDA_DATA = {
           "EQUIP TIME": "1.75s",
           "WEIGHT": "2"
         }, comment: "" }],
-        ["SRM-1216", { img: "images/tools/srm-1216.webp", picCredit: "wiki", stats: {
+        ["SRM-1216", { img: "images/tools/srm-1216.webp", stats: {
           "MODE": "Base",
           "CALIBER TYPE": "12/70",
           "AUTO": "YES",
@@ -2770,7 +2770,7 @@ const PDA_DATA = {
       name: "HEAVY PISTOL",
       tiers: {
         1: [
-        ["Taurus 605", { img: "images/tools/taurus-605.webp", picCredit: "wiki", stats: {
+        ["Taurus 605", { img: "images/tools/taurus-605.webp", stats: {
           "CALIBER TYPE": ".357",
           "AUTO": "NO",
           "BURST": "NO",
@@ -2790,7 +2790,7 @@ const PDA_DATA = {
         }, comment: "The Taurus 605 is a compact, 5 shot double-action/single-action \"snubnosed\" revolver chambered for both .357 Magnum and .40 S&W. It's a popular entry-level, being common amongst beginners and budget shooters due to its affordability and simple operation. It's double-action is on the heavier side, often exceeding 5kg of force. While this makes it safer by preventing accidental discharge, it requires significant hand strength. And because it's a small, lightweight concealed-carry firing full-size revolver sounds, it can sometimes have snappy recoil, leading to longer follow-through shots." }]
         ],
         2: [
-        ["MP-412 Rex", { img: "images/tools/mp-412-rex.webp", picCredit: "wiki", stats: {
+        ["MP-412 Rex", { img: "images/tools/mp-412-rex.webp", stats: {
           "CALIBER TYPE": ".357",
           "AUTO": "NO",
           "BURST": "NO",
@@ -2882,7 +2882,7 @@ const PDA_DATA = {
           "EQUIP TIME": "1s",
           "WEIGHT": "1"
         }, comment: "One of the few revolver models that exists in this district, it's not a popular weapon choice but it does get the job done as a heavy pistol. So there's that." }],
-        [".44 Auto Mag Pistol", { img: "images/tools/44-auto-mag-pistol.webp", picCredit: "wiki", stats: {
+        [".44 Auto Mag Pistol", { img: "images/tools/44-auto-mag-pistol.webp", stats: {
           "CALIBER TYPE": ".44 AMP",
           "AUTO": "YES",
           "BURST": "NO",
@@ -2954,7 +2954,7 @@ const PDA_DATA = {
           "EQUIP TIME": "1s",
           "WEIGHT": "0.5"
         }, comment: "" }],
-        ["Deagle .50 AE", { img: "images/tools/deagle-50-ae.webp", picCredit: "wiki", stats: {
+        ["Deagle .50 AE", { img: "images/tools/deagle-50-ae.webp", stats: {
           "CALIBER TYPE": ".50AE",
           "AUTO": "YES",
           "BURST": "NO",
