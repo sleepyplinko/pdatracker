@@ -275,6 +275,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--cyan);
 .preview { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; background: linear-gradient(135deg, rgba(255,255,255,.35), rgba(67,67,67,.35)); overflow: hidden; }
 .preview img { width: 100%; height: 100%; object-fit: cover; }
 .preview > img.framed { position: absolute; inset: 0; }
+.preview.gunprev > img.framed { object-position: 50% 50% !important; }
 .preview.gunprev img { object-fit: contain; }
 .preview .ph { width: 60%; max-width: 130px; color: #6a6a6a; }
 .star { position: absolute; right: 8px; bottom: 8px; width: 34px; height: 34px; padding: 0; border: 0; background: none; color: #ffe139; }
@@ -1702,6 +1703,6 @@ textarea.admnote { height: auto; min-height: 44px; padding: 6px 10px; resize: ve
 .subnote::before { content: "ADMIN: "; color: #9ad0ff; font-weight: 700; }
 .mysubs .subnote { grid-column: 1 / -1; margin-top: 2px; text-align: left; white-space: pre-wrap; font-size: 13px; }
 .gunimgs .framer { background: linear-gradient(135deg, rgba(255,255,255,.35), rgba(67,67,67,.35)), #222; }
-.gunimgs .framer img { object-fit: contain; }
+.gunimgs .framer img { object-fit: contain; object-position: 50% 50% !important; }
 .stats .stat .rtag { text-shadow: none; font-size: 13px; font-weight: 800; letter-spacing: .5px; padding: 2px 8px; margin-left: 8px; vertical-align: 1px; border: 1px solid rgba(0,0,0,.6); }
 .subsmore { display: flex; justify-content: center; margin: 6px 0 4px; }

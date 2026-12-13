@@ -1,5 +1,7 @@
 const PDA_CHANGELOG = [
   { date: "2026-12-13", items: [
+    "Gun pictures load faster and sit centered",
+    "4 more gun pictures redone from the game",
     "12 gun pictures redone from the game",
     "Gun pictures: grey background removed",
     "6 more gun pictures",

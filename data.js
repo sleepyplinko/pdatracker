@@ -1680,7 +1680,7 @@ const PDA_DATA = {
           "EQUIP TIME": "0.75s",
           "WEIGHT": "1"
         }, comment: "" }],
-        ["M14 EBR", { img: "images/tools/m14-ebr.webp", picCredit: "wiki", stats: {
+        ["M14 EBR", { img: "images/tools/m14-ebr.webp", stats: {
           "CALIBER TYPE": "7.62x51mm NATO",
           "AUTO": "YES",
           "BURST": "NO",
@@ -2096,7 +2096,7 @@ const PDA_DATA = {
           "EQUIP TIME": "1.5s",
           "WEIGHT": "1"
         }, modes: [{"MODE": "Underslung", "CALIBER TYPE": "40x46mm", "AUTO": "NO", "BURST": "NO", "STRENGTH": "0.8x", "AIM TIME": "1", "SWITCH TIME": "1.2s", "RPM": "50", "ALERT RADIUS": "100", "RELOAD MODIFIER": "1", "WEAPON TYPE": "Manually-loaded", "MAX SPREAD": "3", "MINIMUM SPREAD": "0", "SPREAD INCREMENT": "0", "SPREAD DECREASE": "0.15/0.1s", "EQUIP TIME": "1.5s"}], comment: "Adopted by over 60 countries worldwide, and has been described as \"one of the defining firearms of the 21st century\". Hearing the word \"assault rifle\", a lot of people think of the M4A1 Carbine.\n\nThe M4A1 is a gas operated, select-fire carbine that is chambered to fire the 5.56x45 mm NATO cartridge. Also sometimes mistaken for an AR-15, in which its definitely is also mistaken for Assault Rifle, it's actually ArmyLife\n\nBeing a shortened, carbine version of the M16 platform, the M4A1 has been used for close quarters operations where the M16 would be too long and bulky to use effectively. It has been a compact, light, customizable, and accurate weapon. Like other firearms, failure to properly maintain the M4 can result in malfunctions. Funnily enough, 94% of military members found the M4 more efficient." }],
-        ["DVL-10", { img: "images/tools/dvl-10.webp", picCredit: "wiki", stats: {
+        ["DVL-10", { img: "images/tools/dvl-10.webp", stats: {
           "CALIBER TYPE": "7.62x51mm NATO",
           "AUTO": "YES",
           "BURST": "NO",
@@ -2168,7 +2168,7 @@ const PDA_DATA = {
           "EQUIP TIME": "1.25s",
           "WEIGHT": "1.25"
         }, comment: "" }],
-        ["SIG MCX-SPEAR", { img: "images/tools/sig-mcx-spear.webp", picCredit: "wiki", stats: {
+        ["SIG MCX-SPEAR", { hidden: true, img: "images/tools/sig-mcx-spear.webp", picCredit: "wiki", stats: {
           "CALIBER TYPE": "6.8x51mm",
           "AUTO": "YES",
           "BURST": "NO",
@@ -2182,7 +2182,7 @@ const PDA_DATA = {
           "MAX SPREAD": "3",
           "MINIMUM SPREAD": "0.25",
           "SPREAD INCREMENT": "0.5",
-          "SPREAD DECREASE": "0.25/0.15s",
+          "SPREAD DECREASE": "0.25/0.1s",
           "EQUIP TIME": "1.5s",
           "WEIGHT": "1.25"
         }, comment: "" }],
@@ -2204,7 +2204,7 @@ const PDA_DATA = {
           "EQUIP TIME": "0.65s",
           "WEIGHT": "1.25"
         }, comment: "--" }],
-        ["RPK-74M", { img: "images/tools/rpk-74m.webp", picCredit: "wiki", stats: {
+        ["RPK-74M", { img: "images/tools/rpk-74m.webp", stats: {
           "CALIBER TYPE": "5.45x39mm",
           "AUTO": "YES",
           "BURST": "NO",
@@ -3028,7 +3028,7 @@ const PDA_DATA = {
           "EQUIP TIME": "0.75s",
           "WEIGHT": "0.75"
         }, comment: "" }],
-        ["AMT Automag V", { img: "images/tools/amt-automag-v.webp", picCredit: "wiki", stats: {
+        ["AMT Automag V", { img: "images/tools/amt-automag-v.webp", stats: {
           "CALIBER TYPE": ".50AE",
           "AUTO": "YES",
           "BURST": "NO",

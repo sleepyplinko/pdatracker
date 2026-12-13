@@ -436,7 +436,7 @@
     if (!imgs.length) return fallback;
     const i = ((imgIndex % imgs.length) + imgs.length) % imgs.length;
     const im = imgs[i];
-    return `<img src="${esc(im.src)}" alt="" class="zoomable${im.frame ? " framed" : ""}" loading="lazy" decoding="async"${frameStyle(im.frame)} ${im.tip || im.caption ? `data-tip="${esc(im.tip || im.caption)}"` : `title="Click to enlarge"`}>` +
+    return `<img src="${esc(im.src)}" alt="" class="zoomable${im.frame ? " framed" : ""}" fetchpriority="high"${frameStyle(im.frame)} ${im.tip || im.caption ? `data-tip="${esc(im.tip || im.caption)}"` : `title="Click to enlarge"`}>` +
            (imgs.length > 1 ? `<span class="imgcount">${i + 1}/${imgs.length}</span>` : "") + creditHTML(im);
   }
   function arrowsHTML(imgs) {
