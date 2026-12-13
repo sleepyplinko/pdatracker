@@ -627,7 +627,7 @@ const PDA_DATA = {
           "EQUIP TIME": "0.5s",
           "WEIGHT": "0.75"
         }, comment: "Beloved submachine gun, it's has a really modular handguard except you can't really find the mods for it sadly, well maybe somewhere in the future." }],
-        ["HK SMG-II Prototype", { stats: {
+        ["HK SMG-II Prototype", { img: "images/tools/hk-smg-ii-prototype.webp", picCredit: "wiki", stats: {
           "CALIBER TYPE": "9x19mm | 10x25mm",
           "AUTO": "YES",
           "BURST": "NO",
@@ -907,7 +907,7 @@ const PDA_DATA = {
           "EQUIP TIME": "1.5s",
           "WEIGHT": "1.25"
         }, comment: "" }],
-        ["H&K MP7A1+", { stats: {
+        ["H&K MP7A1+", { img: "images/tools/handk-mp7a1-plus.webp", picCredit: "wiki", stats: {
           "CALIBER TYPE": "9x19mm | .45ACP | .40 S&W",
           "AUTO": "YES",
           "BURST": "YES",
@@ -966,7 +966,7 @@ const PDA_DATA = {
           "EQUIP TIME": "0.5s",
           "WEIGHT": "1"
         }, comment: "" }],
-        ["PP-19-01 Vityaz", { stats: {
+        ["PP-19-01 Vityaz", { img: "images/tools/pp-19-01-vityaz.webp", picCredit: "wiki", stats: {
           "CALIBER TYPE": "9x19mm | 7.62x25mm Tokarev",
           "AUTO": "YES",
           "BURST": "NO",
@@ -1924,7 +1924,7 @@ const PDA_DATA = {
           "EQUIP TIME": "1.5s",
           "WEIGHT": "1.25"
         }, comment: "" }],
-        ["Salient Arms GRY", { stats: {
+        ["Salient Arms GRY", { img: "images/tools/salient-arms-gry.webp", picCredit: "wiki", stats: {
           "CALIBER TYPE": "5.56x45mm NATO | .300 Blackout",
           "AUTO": "YES",
           "BURST": "NO",
@@ -2132,7 +2132,7 @@ const PDA_DATA = {
           "EQUIP TIME": "1.5s",
           "WEIGHT": "1.25"
         }, comment: "" }],
-        ["Dragunov SVD-M", { stats: {
+        ["Dragunov SVD-M", { img: "images/tools/dragunov-svd-m.webp", picCredit: "wiki", stats: {
           "CALIBER TYPE": "7.62x54mmR",
           "AUTO": "YES",
           "BURST": "NO",
@@ -2150,7 +2150,7 @@ const PDA_DATA = {
           "EQUIP TIME": "1.25s",
           "WEIGHT": "1"
         }, comment: "" }],
-        ["AK74M", { stats: {
+        ["AK74M", { img: "images/tools/ak74m.webp", picCredit: "wiki", stats: {
           "CALIBER TYPE": "5.45x39mm",
           "AUTO": "YES",
           "BURST": "NO",
@@ -2168,7 +2168,7 @@ const PDA_DATA = {
           "EQUIP TIME": "1.25s",
           "WEIGHT": "1.25"
         }, comment: "" }],
-        ["SIG MCX-SPEAR", { stats: {
+        ["SIG MCX-SPEAR", { img: "images/tools/sig-mcx-spear.webp", picCredit: "wiki", stats: {
           "CALIBER TYPE": "6.8x51mm",
           "AUTO": "YES",
           "BURST": "NO",
@@ -2353,7 +2353,7 @@ const PDA_DATA = {
           "EQUIP TIME": "0.5s",
           "WEIGHT": "0.5"
         }, comment: "The most powerful shotgun in the game! No really, depends on how you see it, delivers a quick and easy blow within a pull of a trigger.. No aim time required! Just plain 12 gauge straight into your face!" }],
-        ["Remington 870 \"Frankenstein\"", { stats: {
+        ["Remington 870 \"Frankenstein\"", { img: "images/tools/remington-870-frankenstein.webp", picCredit: "wiki", stats: {
           "CALIBER TYPE": "12/70",
           "AUTO": "NO",
           "BURST": "NO",
@@ -2463,7 +2463,7 @@ const PDA_DATA = {
           "EQUIP TIME": "0.75s",
           "WEIGHT": "0.75"
         }, comment: "" }],
-        ["SCATTERFIRE-CANNON", { hidden: true, special: true, stats: {
+        ["SCATTERFIRE-CANNON", { img: "images/tools/scatterfire-cannon.webp", picCredit: "wiki", hidden: true, special: true, stats: {
           "CALIBER TYPE": "12/70",
           "AUTO": "YES",
           "BURST": "NO",
@@ -2826,7 +2826,7 @@ const PDA_DATA = {
           "EQUIP TIME": "0.75s",
           "WEIGHT": "0.75"
         }, comment: "" }],
-        ["Mosin-Nagant \"Obrez\"", { stats: {
+        ["Mosin-Nagant \"Obrez\"", { img: "images/tools/mosin-nagant-obrez.webp", picCredit: "wiki", stats: {
           "CALIBER TYPE": "7.62x54mmR",
           "AUTO": "NO",
           "BURST": "NO",
@@ -2990,7 +2990,7 @@ const PDA_DATA = {
           "EQUIP TIME": "1s",
           "WEIGHT": "0.75"
         }, comment: "" }],
-        ["SCR 5.56 Raider", { stats: {
+        ["SCR 5.56 Raider", { img: "images/tools/scr-5-56-raider.webp", picCredit: "wiki", stats: {
           "CALIBER TYPE": "5.56x45mm NATO | .300 Blackout",
           "AUTO": "YES",
           "BURST": "NO",
@@ -3084,7 +3084,7 @@ const PDA_DATA = {
         }, comment: "The .50 AE Home Defense Companion is an absurd, questionable variant of the STRIKER-12 that was rechambered to fire .50 AE. It was built on the STRIKER-12's frame, reusing almost of its parts with the exception of having rifled barrel and lacking a foregrip. The lack of a foregrip was done in order for the firearm to be legally classified as a \"pistol\", though at the cost of ergonomics and handling.\n\n..With a name like \"Home Defense Companion\", its rather misleading." }]
         ],
         5: [
-        ["RSh-12", { stats: {
+        ["RSh-12", { img: "images/tools/rsh-12.webp", picCredit: "wiki", stats: {
           "CALIBER TYPE": "12.7x55mm",
           "AUTO": "NO",
           "BURST": "NO",
@@ -3129,7 +3129,7 @@ const PDA_DATA = {
         }, comment: "Menace.. I wouldn't want to be on the other side of that grenade launcher." }]
         ],
         6: [
-        ["WC Bazooka", { idName: "WC Rocket Launcher", stats: {
+        ["WC Bazooka", { img: "images/tools/wc-bazooka.webp", picCredit: "wiki", idName: "WC Rocket Launcher", stats: {
           "CALIBER TYPE": "Rocket",
           "AUTO": "YES",
           "BURST": "NO",
