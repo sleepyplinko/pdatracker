@@ -3057,7 +3057,7 @@ const BEST_FIRST = 30;
   const safeLink = u => /^https?:\/\//i.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u)}</a>` : esc(u);
   const statsToText = st => Object.entries(st || {}).map(([k, v]) => `${k}: ${v}`).join("\n");
   function textToStats(t) { const o = {}; String(t).split(/\n/).forEach(l => { const m = l.match(/^\s*([^:]{1,40}?)\s*:\s*(.+?)\s*$/); if (m) o[m[1].toUpperCase()] = m[2]; }); return o; }
-  let imgRowN = 0;
+  let imgRowN = 0, imgRowGun = false;
   function setFrame(fm, f) {
     fm.dataset.touched = "1";
     fm.dataset.fx = f.x = Math.max(0, Math.min(100, f.x)); fm.dataset.fy = f.y = Math.max(0, Math.min(100, f.y)); fm.dataset.fz = f.z = Math.max(1, Math.min(4, f.z));
@@ -3076,8 +3076,8 @@ const BEST_FIRST = 30;
   document.addEventListener("wheel", ev => { const fm = ev.target.closest && ev.target.closest("[data-framer]"); if (!fm) return; ev.preventDefault(); const f = getFrame(fm); f.z = Math.round((f.z - ev.deltaY * 0.002) * 100) / 100; setFrame(fm, f); }, { passive: false });
   document.addEventListener("input", ev => { const sl = ev.target.closest && ev.target.closest("[data-framez]"); if (!sl) return; const fm = sl.closest(".framewrap").querySelector("[data-framer]"); const f = getFrame(fm); f.z = +sl.value; setFrame(fm, f); });
   document.addEventListener("click", ev => { const b = ev.target.closest && ev.target.closest("[data-framereset]"); if (!b) return; const fm = b.closest(".framewrap").querySelector("[data-framer]"), d = (fm.dataset.def || "50 0 1").split(" ").map(Number); setFrame(fm, { x: d[0], y: d[1], z: d[2] }); if (wk.edit) wkLive(); });
-  const imgRowHTML = (u, fr) => { const k = "admImg" + (imgRowN++), f = fr || { x: 50, y: 0, z: 1 }; return `<div class="imgitem"><div class="imgrow"><input id="${k}" data-admimgi value="${esc(u)}" placeholder="https://">${upBtn("#" + k)}<button type="button" class="mini-btn" data-admimgdel title="Remove this picture">✕</button></div>
-    <div class="framewrap" data-framewrap="#${k}"${u ? "" : " hidden"}><div class="framer" data-framer data-orig="${esc(frameStr(fr))}" data-fx="${f.x}" data-fy="${f.y}" data-fz="${f.z}"><img data-imgprev="#${k}" src="${esc(u)}" alt="" draggable="false"${frameStyle(fr ? f : { x: 50, y: 0, z: 1 })}></div>
+  const imgRowHTML = (u, fr) => { const k = "admImg" + (imgRowN++), f = fr || { x: 50, y: imgRowGun ? 50 : 0, z: 1 }; return `<div class="imgitem"><div class="imgrow"><input id="${k}" data-admimgi value="${esc(u)}" placeholder="https://">${upBtn("#" + k)}<button type="button" class="mini-btn" data-admimgdel title="Remove this picture">✕</button></div>
+    <div class="framewrap" data-framewrap="#${k}"${u ? "" : " hidden"}><div class="framer" data-framer${imgRowGun ? ' data-def="50 50 1"' : ""} data-orig="${esc(frameStr(fr))}" data-fx="${f.x}" data-fy="${f.y}" data-fz="${f.z}"><img data-imgprev="#${k}" src="${esc(u)}" alt="" draggable="false"${frameStyle(fr ? f : { x: 50, y: imgRowGun ? 50 : 0, z: 1 })}></div>
     <div class="framectl"><label>ZOOM <input type="range" min="1" max="4" step="0.05" value="${f.z}" data-framez></label><button type="button" class="mini-btn" data-framereset>RESET</button><span class="dim">Drag the picture to move it. This box is the size of the picture on the entry page.</span></div></div></div>`; };
   const upBtn = sel => `<button type="button" class="mini-btn" data-upload="${esc(sel)}" title="Upload a picture from this device">UPLOAD</button>`;
   const IMG_MAX = 1572864;
@@ -3430,7 +3430,7 @@ const BEST_FIRST = 30;
 `}
 
           <label>PICTURES <small>${target && target.card && target.card.kind === "group" && target.card.members.length > 1 ? `shared by everyone in ${esc(target.card.name)}; ` : ""}the first one shows on the tile; paste an https:// link or press UPLOAD (Discord links can expire)</small></label>
-          <div id="admImgs">${(() => { const cur = imagesOf(target, target && target.card).map(x => x.src); const l = [...cur]; if (ed.img && !l.includes(ed.img)) l.push(ed.img); const fr = imagesOf(target, target && target.card); return (l.length ? l : [""]).map((u, k) => imgRowHTML(u, fr[k] && fr[k].src === u ? fr[k].frame : null)).join(""); })()}</div>
+          <div id="admImgs"${target && target.section === "tools" ? ' class="gunimgs"' : ""}>${(() => { imgRowGun = !!(target && target.section === "tools"); const cur = imagesOf(target, target && target.card).map(x => x.src); const l = [...cur]; if (ed.img && !l.includes(ed.img)) l.push(ed.img); const fr = imagesOf(target, target && target.card); return (l.length ? l : [""]).map((u, k) => imgRowHTML(u, fr[k] && fr[k].src === u ? fr[k].frame : null)).join(""); })()}</div>
           <button type="button" class="mini-btn" data-admimgadd>+ ANOTHER PICTURE</button>
         ${updateFieldHTML(pub && pub.update || e.update || "")}
         <label class="chk"><input type="checkbox" id="admHidden"${e.hidden ? " checked" : ""}> HIDDEN <small>still shows, but doesn't count toward anyone's PDA</small></label>
