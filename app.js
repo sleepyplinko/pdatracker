@@ -397,7 +397,7 @@
   const DESC = (typeof PDA_DESC === "object" && PDA_DESC) || {};
   const DOC_DESC = (typeof PDA_DOC_DESC === "object" && PDA_DOC_DESC) || {};
   const TEXT_WIKI = (typeof PDA_TEXT_WIKI === "object" && PDA_TEXT_WIKI) || { bio: {}, docs: {} };
-  const wikiCredit = (sec, name) => { const pg = (TEXT_WIKI[sec] || {})[name]; return pg ? `<p class="desccredit">TEXT: <a href="https://once-a-normal-city-roblox.fandom.com/wiki/${encodeURIComponent(pg.replace(/ /g, "_"))}" target="_blank" rel="noopener" title="Text from the Once A Normal City Wiki (Fandom)">OANC WIKI</a></p>` : ""; };
+  const wikiCredit = (sec, name) => { const pg = sec === "tools" ? name : (TEXT_WIKI[sec] || {})[name]; return pg ? `<p class="desccredit">TEXT: <a href="https://once-a-normal-city-roblox.fandom.com/wiki/${encodeURIComponent(pg.replace(/ /g, "_"))}" target="_blank" rel="noopener" title="Text from the Once A Normal City Wiki (Fandom)">OANC WIKI</a></p>` : ""; };
   Object.keys(STAT).forEach(k => { if (k in (TIPS.person || {})) STAT[k].tip = TIPS.person[k]; });
   const BASE_ORDER  = ["Health", "Speed", "Defense", "Shield", "Supershield", "Super Armour", "Burn Resistance", "Bleed Resistance", "Explosive Resistance", "Stun Resistance", "Fracture Immunity"];
   const SKILL_ORDER = ["Suppressor", "Pre-Aim", "Strength", "Aim Time Multiplier", "Reload Speed Multiplier", "Aim Slowdown", "Attack Slowdown"];
@@ -1075,7 +1075,7 @@
             ${ammoLinkHTML(e)}
             ${users.length ? `<div class="stat gap"><i style="color:#f3ee30">CARRIED BY</i>: ${users.map(u => `<button class="linkish" data-person="${esc(u.id)}">${esc(u.name)}</button>`).join(", ")}</div>` : ""}
           </div></div>
-        <div class="dbox comment">${bottomBox("Comment", e.comment ? paras(e.comment) : '<p class="none">No comment.</p>', e.id)}</div>
+        <div class="dbox comment">${bottomBox("Comment", e.comment ? paras(e.comment) + (e.textWiki && e.comment === (origInfo.get(e) || e).comment ? wikiCredit("tools", e.textWiki) : "") : '<p class="none">No comment.</p>', e.id)}</div>
       </div>`;
   }
 

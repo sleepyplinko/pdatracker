@@ -1,5 +1,6 @@
 const PDA_CHANGELOG = [
   { date: "2026-12-14", items: [
+    "6 gun comments from the OANC Wiki",
     "Pictures for every utility item",
     "Calculator: Bloodiron Amulet takes 50% defense",
     "Calculator: 12.7x55 and .50 BMG pierce Obsidian",

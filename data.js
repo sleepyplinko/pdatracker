@@ -1941,7 +1941,7 @@ const PDA_DATA = {
           "SPREAD DECREASE": "0.1/0.07s",
           "EQUIP TIME": "1.5s",
           "WEIGHT": "1"
-        }, comment: "" }]
+        }, comment: "Quite similar to the other AR15 platforms but more 'glorified' in a sense. Powerful, also very pretentious in its design.", textWiki: "SALIENT ARMS GRY" }]
         ],
         5: [
         ["PLATINUM-C.S.I.R.O DEVICE", { img: "images/tools/platinum-csiro-device.webp", hidden: true, special: true, stats: {
@@ -2149,7 +2149,7 @@ const PDA_DATA = {
           "SPREAD DECREASE": "0.3/0.1s",
           "EQUIP TIME": "1.25s",
           "WEIGHT": "1"
-        }, comment: "" }],
+        }, comment: "A more modernized variant of the SVD Dragunov that entered service just last year.\nIt is a direct upgrade from the SVD, with a number of replacements such as black polymer replacing the wooden furniture, a thicker barrel to improve rigidity and increase accuracy at the cost of weight, a folding skeletonized stock for easier carry, and replacing the dovetail mount with a picatinny rail to field a wider range of optics. Alongside it's picatinny rail, it uses a 1P88-4 scope to replace the SVD's standard PSO-01 scope for the dovetail mount.", textWiki: "DRAGUNOV SVD-M" }],
         ["AK74M", { img: "images/tools/ak74m.webp", picCredit: "wiki", stats: {
           "CALIBER TYPE": "5.45x39mm",
           "AUTO": "YES",
@@ -2167,7 +2167,7 @@ const PDA_DATA = {
           "SPREAD DECREASE": "0.3/0.1s",
           "EQUIP TIME": "1.25s",
           "WEIGHT": "1.25"
-        }, comment: "" }],
+        }, comment: "Adopted by over 60 countries worldwide, and has been described as \"one of the defining firearms of the 21st century\". Hearing the word \"assault rifle\", a lot of people think of the M4A1 Carbine.\nThe M4A1 Carbine is a gas operated, select-fire carbine that is chambered to fire 5.56x45 mm NATO cartridge. Also sometimes mistaken for an AR-15, in which it's definitely is also mistaken for Assault Rifle, it's actually ArmyLife\nBeing a shortened, carbine version of the M16 platform, the M4A1 has been used for close quarters operations where the M16 would be too long and bulky to use effectively. It has been a compact, light, customizable, and accurate weapon. Like other firearms, failure to properly maintain the M4 can result in malfunctions. Funnily enough, 94% of military members found the M4 more efficient.", textWiki: "AK74M" }],
         ["SIG MCX-SPEAR", { hidden: true, img: "images/tools/sig-mcx-spear.webp", picCredit: "wiki", stats: {
           "CALIBER TYPE": "6.8x51mm",
           "AUTO": "YES",
@@ -3007,7 +3007,7 @@ const PDA_DATA = {
           "SPREAD DECREASE": "0.1/0.2s",
           "EQUIP TIME": "0.5s",
           "WEIGHT": "0.5"
-        }, comment: "" }]
+        }, comment: "Did you want an M4A1 that's really ugly and really stupid? Imagine an M4 but with the worst stock imaginable, uncomfortable ergonomics. Some guy commissioned Grim's Guns to manufacture an M4 with the ergonomics like a ZIP, and the firing power of a kevin. But give it the body of an AR. So now we have this piece of junk.", textWiki: "SCR 5.56 RAIDER" }]
         ],
         4: [
         ["Mateba Autorevolver", { img: "images/tools/mateba-autorevolver.webp", stats: {
@@ -3101,7 +3101,7 @@ const PDA_DATA = {
           "SPREAD DECREASE": "0.2/0.15s",
           "EQUIP TIME": "0.5s",
           "WEIGHT": "1"
-        }, comment: "" }]
+        }, comment: "An incredibly heavy assault revolver, chambered for massive 12.7x55m rounds.\nIt has some unique properties, with the muzzle being on it's lower chamber instead. This design was done to significantly reduce muzzle flip and allows for better control of the very large rounds.\nIt is also made for special forces operations needing massive stopping power, with the gun itself being able to penetrate body armor anc incapacitate targets instantly.. Though it isn't used much often in real practices as the gun is just very heavy for a revolver and could only hold 5 bullets at a time, so it was left as a rather unpopular gun. Nonetheless, it was later known somewhat for the skilled usage by █████ █████ \"████ ███\" as he's able to use it more efficiently than others, being able to land the precise shots without being affected by it's weight and strange balance of the revolver.", textWiki: "RSH-12" }]
         ]
       }
     },
@@ -3146,7 +3146,7 @@ const PDA_DATA = {
           "SPREAD DECREASE": "0.15/0.05s",
           "EQUIP TIME": "3s",
           "WEIGHT": "4"
-        }, comment: "" }]
+        }, comment: "During development of Worst Company troops, still unsure why they would need them, Bartholomew strayed from the idea of using a gun after seeing how much work it takes to properly utilize one. And so, with the help of others, Bartholomew created the ROCKET LAUNCHER, a one of its kind, only for him. Originally, he was gonna use a simple Grenade Launcher but that wasn't as cool as this.", textWiki: "WC BAZOOKA" }]
         ]
       }
     },
