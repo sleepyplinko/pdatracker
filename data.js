@@ -5349,7 +5349,9 @@ const PDA_DATA = {
     ]},
     { name: "Military", color: "#a8b878", bg: "#161a0c", hidden: true, entries: [
       P("Tyrant"),
-      P("Elite Military Scout"),
+      Object.assign(P("Elite Military Scout", { Health: 275, Speed: 1.1, Defense: 90, Shield: 150, Supershield: 1, "Super Armour": 15, "Bleed Resistance": 100, "Explosive Resistance": 80 },
+        { Suppressor: "true", Strength: "0.5x", "Aim Time Multiplier": "1.25x", "Reload Speed Multiplier": "1.75x", "Aim Slowdown": "0.3x" },
+        [W("MILITARY M249 SAW"), A("5.56x45mm M855"), M("150rnd M249 Mag")]), { desc: "Visual of Elite Military Scouts in-game." }),
       P("Elite Military Support"),
       P("Elite Military Demolitionist"),
       Object.assign(P("Military Soldier", { Health: 225, Speed: 1.1, Defense: 80, Shield: 100, "Explosive Resistance": 40 },
