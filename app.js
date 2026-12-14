@@ -2101,6 +2101,7 @@
     const shield = Math.max(0, tb ? +(tb.Shield || 0) : xnum(d.sh) || 0);
     const tgtLabel = tgt ? tgtName(tgt) : "these numbers";
     const obsidian = !!(tb && String(tb.Obsidian).toLowerCase() === "true");
+    const obsPierce = am => !!am && [am.caliber, am.name].some(x => /^(12\.7x55|\.?50 BMG)/i.test(String(x || "").trim()));
     const isWC = !!(tgt && ["WC Elite Tank", "WC Golem", "Augustus Bartholomew"].includes(tgt.name));
     const blocked = B => ss > 0 ? Math.floor(ss / (1 + B)) : 0;
     let st0 = { h: hp, sh: shield, ss, p2: false };
@@ -2155,7 +2156,7 @@
       const isExplosive = a => !!a && (/\(HE\)/.test(a.name) || /rocket|missile/i.test(a.caliber) || /rocket|missile/i.test(a.name));
       const shot = a => { const o = shotAt(a, sa); if (maria && o) o.p2 = shotAt(a, 43); return o; };
       const shotAt = (a, sa) => {
-        if (obsidian && !melee && (!a || !isExplosive(a))) return { per: 0, proj: 1, dmg: 0, obs: true, final: 0, afterSA: 0, effSA: 0, effDef: 0 };
+        if (obsidian && !melee && (!a || (!isExplosive(a) && !obsPierce(a)))) return { per: 0, proj: 1, dmg: 0, obs: true, final: 0, afterSA: 0, effSA: 0, effDef: 0 };
         if (melee) { const dmg = xnum(mode.s.DAMAGE) || 0, pen = (xnum(mode.s["DEFENSE BYPASS"]) || 0) / 100, red = d => calcHit({ dmg: d, sa, saBypass: 0, def, pen, trueDmg: false, ensa: ENS }).final; return { per: dmg, proj: 1, dmg, rawk: () => dmg, red, ...calcHit({ dmg, sa, saBypass: 0, def, pen, trueDmg: false, ensa: ENS }) }; }
         if (!a) { const dmg = xnum(s.custom) || 0, red = d => calcHit({ dmg: d, sa, saBypass: 0, def, pen: 0, trueDmg: false, ensa: ENS }).final; return { per: dmg, proj: 1, dmg, rawk: () => dmg, red, ...calcHit({ dmg, sa, saBypass: 0, def, pen: 0, trueDmg: false, ensa: ENS }) }; }
         const per = a.base * (a.mult == null ? 1 : a.mult) * strength;
@@ -2277,7 +2278,7 @@
             ${(() => { if (melee || !r || !ammo || !(r.proj > 1) || !(st0.ss > 0) || !r.fk) return ""; const b = X.ssByp(ammo); let s2 = st0.ss, k = Math.round(r.proj), blk = 0; while (k > 0 && s2 > 1e-9) { s2 -= 1 + b; if (s2 < -1e-9) { s2 = 0; break; } k--; blk++; } return blk ? `<p class="cat-note">&#x24D8;&#xFE0E; Supershield stops ${blk} pellet${blk === 1 ? "" : "s"} of the first blast, so it only does ${fmt2(k ? r.fk(k) : 0)} damage.</p>` : ""; })()}
             ${tip}
             ${htk ? `<p class="cat-note">${ttk != null ? `Assumes every ${melee ? "swing" : "shot"} lands${melee ? "" : X.useBurst ? `, no reloading, ${fmt2(X.bDelay)}s between bursts` : ", no reloading"}. ` : ""}Doesn't count health regen.</p>` : ""}
-            ${obsidian && r && r.obs ? `<p class="cat-note dwarn">&#x26A0;&#xFE0E; ${esc(tgtLabel)} has Obsidian: bullets do no damage. Use explosives or melee.</p>` : ""}
+            ${obsidian && r && r.obs ? `<p class="cat-note dwarn">&#x26A0;&#xFE0E; ${esc(tgtLabel)} has Obsidian: bullets do no damage, except 12.7x55 and .50 BMG. Use those, explosives or melee.</p>` : ""}
             ${isWC ? `<p class="cat-note dwarn">&#x26A0;&#xFE0E; Doesn't count their Mono Shield.</p>` : ""}
             ${tgt && /^Maria Hatty Kirsten/i.test(tgt.name) ? `<p class="cat-note dwarn">&#x26A0;&#xFE0E; Counts Maria's second phase (at 400 health: 43% super armour, +200 shield), but not her regen in it.</p>` : ""}
             ${tgt && tgt.name === "Flower Woman" ? `<p class="cat-note">ⓘ Counts the 10 supershield she gets when her shield breaks.</p>` : ""}

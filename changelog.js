@@ -1,4 +1,7 @@
 const PDA_CHANGELOG = [
+  { date: "2026-12-14", items: [
+    "Calculator: 12.7x55 and .50 BMG pierce Obsidian",
+  ]},
   { date: "2026-12-13", items: [
     "New hidden Civilian people",
     "Item pages show the effects they cause",
