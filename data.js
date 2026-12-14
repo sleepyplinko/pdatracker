@@ -5451,7 +5451,10 @@ const PDA_DATA = {
         [W("Sledgehammer")]),
       Object.assign(P("gobloing", { Health: "inf", Speed: 2.5, "Super Armour": 100, "Bleed Resistance": 1000, "Explosive Resistance": 1000 },
         { Strength: "0.5x", "Aim Time Multiplier": "0.5x" },
-        []), { img: "images/people/gobloing.webp", picCredit: "wiki", hidden: true })
+        []), { img: "images/people/gobloing.webp", picCredit: "wiki", hidden: true }),
+      Object.assign(P("Green Secret", { Health: 6000, Speed: 1.4, Defense: 75, "Super Armour": 20, "Burn Resistance": 50, "Bleed Resistance": 75 },
+        { Strength: "0.3x", "Aim Time Multiplier": "2x", "Reload Speed Multiplier": "1.4x" },
+        []), { img: "images/people/green-secret.webp", hidden: true, ecolor: "#f0c060", picCred: { text: "OANC MIRAHEZE WIKI", url: "https://onceawiki.miraheze.org/wiki/Green_Secrets" }, picTip: "WHAT GAVE IT LIFE." })
     ]}
   ],
 
