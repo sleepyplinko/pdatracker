@@ -5358,7 +5358,9 @@ const PDA_DATA = {
       Object.assign(P("Military Medic", { Health: 100, Speed: 1.6, Shield: 100, "Explosive Resistance": 25 },
         { Suppressor: "true", Strength: "0.5x", "Aim Time Multiplier": "1.5x", "Aim Slowdown": "1.25x" },
         [W("GLOCK 19 ROLAND SPECIAL"), A("9x19 Green Tracer"), M("33rnd Glock Mag")]), { desc: "Interpretation of a Military Medic by Guardian!" }),
-      P("Military Operator"),
+      Object.assign(P("Military Operator", { Health: 250, Speed: 1.1, Defense: 30, Shield: 50, Supershield: 3, "Explosive Resistance": 70 },
+        { Suppressor: "true", Strength: "0.5x", "Aim Time Multiplier": "1.5x", "Aim Slowdown": "1.25x" },
+        [W("MILITARY STRIKER-12"), A("12/70 7mm buckshot")]), { desc: "Interpretation of a Military Operator by Guardian!" }),
       Object.assign(P("Military Cadet", { Health: 175, Speed: 1.1, Defense: 75, Shield: 100, "Explosive Resistance": 55 },
         { Suppressor: "true", Strength: "0.5x", "Aim Time Multiplier": "1.5x", "Aim Slowdown": "1.25x" },
         [W("COLT M4A1+"), A("5.56x45mm M855A1"), M("30rnd GEN M3 STANAG")]), { desc: "Interpretation of Military Cadets by Guardian!" })
