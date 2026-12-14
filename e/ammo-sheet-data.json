@@ -1694,7 +1694,7 @@
 {
 "name": "12/70 Superformance HP",
 "raw": {
-"alert": "",
+"alert": "0",
 "base": "215",
 "bleed": "LVL 5",
 "fracture": "",

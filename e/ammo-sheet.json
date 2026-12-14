@@ -1,8 +1,15 @@
 {
  "ok": true,
- "changed": 1,
+ "changed": 2,
  "since": "2026-11-29T07:56Z",
  "cells": [
+  {
+   "sheet": "1270 Ammo Types",
+   "cell": "L15",
+   "row": "12/70 Superformance HP",
+   "old": "",
+   "new": "0"
+  },
   {
    "sheet": "PISTOLSMG AMMO",
    "cell": "C16",
