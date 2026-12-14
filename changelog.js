@@ -1,5 +1,6 @@
 const PDA_CHANGELOG = [
   { date: "2026-12-14", items: [
+    "Calculator: Bloodiron Amulet takes 50% defense",
     "Calculator: 12.7x55 and .50 BMG pierce Obsidian",
   ]},
   { date: "2026-12-13", items: [
