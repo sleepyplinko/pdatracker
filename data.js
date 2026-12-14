@@ -3863,14 +3863,16 @@ const PDA_DATA = {
         }, comment: "A utility given to high class MCVE personnel, presumably, loaded with powerful tools to keep you alive. It's unclear as to why these were never given to the public, as their potential in saving lives would be greatly beneficial. Most staff doesn't even seem to utilize these a lot, so it's surprising as to why they keep them around. The only reason these are known by civilians is due to people snooping around and leaks from an unknown individual. Thank you IReallyHateTofuu23.\nOn the side of it, a note is plastered, reading: \"USE IN CASE OF BREACH\"." }]
         ],
         7: [
-        ["Havoc Hotsauce", { hidden: true, gold: true }],
-        ["Still Water", { hidden: true, gold: true }]
+        ["Havoc Hotsauce", { img: "images/tools/havoc-hotsauce.webp", hidden: true, gold: true }],
+        ["Still Water", { img: "images/tools/still-water.webp", hidden: true, gold: true, stats: {
+          "WEIGHT": "3"
+        }, comment: "Still Water usually refers to the phenomenon that is water filled with a bunch of parasites and brain eating amoebas. NOW, personally, I wouldn't drink whatever this is. So... maybe just don't." }]
         ],
         8: [
-        ["Labubu", { hidden: true, gold: true }]
+        ["Labubu", { img: "images/tools/labubu.webp", hidden: true, gold: true }]
         ],
         15: [
-        ["TOT's Storage Key", { hidden: true, gold: true }]
+        ["TOT's Storage Key", { img: "images/tools/tot-s-storage-key.webp", hidden: true, gold: true }]
         ]
       }
     },
