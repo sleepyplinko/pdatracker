@@ -5348,7 +5348,6 @@ const PDA_DATA = {
         []), { img: "images/people/kekou-the-jester.webp", picCredit: "wiki" })
     ]},
     { name: "Military", color: "#a8b878", bg: "#161a0c", hidden: true, entries: [
-      P("Tyrant"),
       Object.assign(P("Michael Vales (LEGACY)", { Health: 10000, Speed: 1.1, Shield: 100, "Super Armour": 45 },
         { Suppressor: "true", Strength: "0.5x", "Aim Time Multiplier": "0.5x", "Reload Speed Multiplier": "0x" },
         [W("TyrantFist")]), { img: "images/people/michael-vales-legacy.webp", picCred: { text: "OANC MIRAHEZE WIKI", url: "https://onceawiki.miraheze.org/wiki/Michael_Vales_(LEGACY)" }, picTip: "Michael Vales with his military cadets." }),
