@@ -3732,124 +3732,124 @@ const PDA_DATA = {
       name: "UTILITY",
       tiers: {
         1: [
-        ["T$", { comment: "For many decades, the main currency that everybody used would be the Dollar, as it was easily recognized worldwide. This simplicity was liked by the civilians, but wouldn't last forever. Once Tofuu was voted president, it was quickly switched to a new fresh, crisp currency known as the T$. In his first announcement relating to this replacement, it was called the Tau bill. However, as time went on, it was slowly, and quietly, getting called the Tofuu dollar. In the present (prior to the rebellion), it silently, and permanently, was switched into this new iteration, despite the many negative opinions of the civilians. Another representation of his narcissism.\nNowadays, in the current state of the world, this item holds little to no value for many, instead being a silly joke. Everyone is more interested in firearms and gear or scrap metal that can be used for defensive purposes, so you'd be thought a fool if you had more than even 10 T$." }],
-        ["Flashlight", { stats: {
+        ["T$", { img: "images/tools/t-dollar.webp", comment: "For many decades, the main currency that everybody used would be the Dollar, as it was easily recognized worldwide. This simplicity was liked by the civilians, but wouldn't last forever. Once Tofuu was voted president, it was quickly switched to a new fresh, crisp currency known as the T$. In his first announcement relating to this replacement, it was called the Tau bill. However, as time went on, it was slowly, and quietly, getting called the Tofuu dollar. In the present (prior to the rebellion), it silently, and permanently, was switched into this new iteration, despite the many negative opinions of the civilians. Another representation of his narcissism.\nNowadays, in the current state of the world, this item holds little to no value for many, instead being a silly joke. Everyone is more interested in firearms and gear or scrap metal that can be used for defensive purposes, so you'd be thought a fool if you had more than even 10 T$." }],
+        ["Flashlight", { img: "images/tools/flashlight.webp", stats: {
           "WEIGHT": "0.25"
         }, comment: "With all the power of several buildings going haywire and not functioning, this electronic tool is handy for illuminating dark areas! It lets you see even in the dead of the night, an advantage may wish to have. Though, strangely never needs to change batteries..." }],
-        ["Wallet", { stats: {
+        ["Wallet", { img: "images/tools/wallet.webp", stats: {
           "WEIGHT": "0.25"
         }, comment: "Handy gadget that helps with storing personal valuables all in its tiny inside. Helps you keep your pockets more clear by keeping anything you need inside, such as: keys, keycards, cards or perhaps even money! If anyone still accepts that currency..." }],
-        ["Watch", { comment: "Pretty self-explanatory, what more can I say? Lets you check the time, making you aware of the approaching, dangerous night. Unfortunately, it doesn't have many qualities as other more, advanced watches have. You can't even see how many days are left..." }],
-        ["Lantern", { stats: {
+        ["Watch", { img: "images/tools/watch.webp", comment: "Pretty self-explanatory, what more can I say? Lets you check the time, making you aware of the approaching, dangerous night. Unfortunately, it doesn't have many qualities as other more, advanced watches have. You can't even see how many days are left..." }],
+        ["Lantern", { img: "images/tools/lantern.webp", stats: {
           "WEIGHT": "0.25"
         }, comment: "With all the power of several buildings going haywire and not functioning, this electronic tool is handy for illuminating dark areas! It lets you see even in the dead of the night, an advantage may wish to have. Man, if only it came in more diverse colors, such as purple or maybe even blue..." }],
-        ["E3K Cola...", { stats: {
+        ["E3K Cola...", { img: "images/tools/e3k-cola-dots.webp", stats: {
           "WEIGHT": "0.25"
         }, comment: "Empty E3K cola, what a stupid joke! Even if its taste is terrible, it's still a drink! Why must these damned scavengers be unable to share share and, instead, litter?!" }],
-        ["FIREARM & SELF DEFENSE Key", { stats: {
+        ["FIREARM & SELF DEFENSE Key", { img: "images/tools/firearm-and-self-defense-key.webp", stats: {
           "WEIGHT": "0.25"
         }, comment: "A key that unlocks the tutorial's FIREARM & SELF DEFENSE door!" }]
         ],
         2: [
-        ["First Aid Kit (FAK)", { stats: {
+        ["First Aid Kit (FAK)", { img: "images/tools/first-aid-kit-fak.webp", stats: {
           "WEIGHT": "0.5"
         }, comment: "A compressed, tightly sealed medical First Aid Kit containing up to three bandages, alongside the necessary tools to properly sew a wound. With injuries becoming apart of your day to day life and more deadlier as firearms become more present within everyone's arsenal, recovering quickly during a battle is a hefty advantage. Unfortunately, the numerous scavengers have already stolen many, preferring to keep it to themselves, but their production is in high want." }],
-        ["W.C Splint", { stats: {
+        ["W.C Splint", { img: "images/tools/w-c-splint.webp", stats: {
           "WEIGHT": "0.25"
         }, comment: "These splints are one of Worst Company's more known products, as they find more use in these times rather than anything else they've made publicly. Originally started production when the rebellion was at its peak, creating them at a fast rate to sell them to anarchists which have suffered fractures. This decision was wise, as it generated them a lot of profit, since money still had some sort of value, as people thought there'd be a chance Tofuu would change his mind. Such wealth let them pass their limits, turning into what they are now.\nThis tool battled with Violet's own variant, but this iteration won the heart of the customers, being preferred over the much more professional one. Despite being considered low quality by Violet herself, this splint subverted many expectations." }],
-        ["Wiring Kit", { stats: {
+        ["Wiring Kit", { img: "images/tools/wiring-kit.webp", stats: {
           "WEIGHT": "0.5"
         }, comment: "One of Worst Company's first products, helping for fixing anything wires related. A lot of people got confused when it said \"W.C.\" on it, instead of Worst Company, thinking it was some sort of toilet device. Any events relating to this issue should be ignored. It's really simple to use, no way it can be confusing for most people." }],
-        ["Compass", { comment: "Find yourself lost? A compass can get you on your way, guiding you by describing you the cardinal direction. Handy gadget to keep you aware of what direction you can go." }],
-        ["E3K Radio", { stats: {
+        ["Compass", { img: "images/tools/compass.webp", comment: "Find yourself lost? A compass can get you on your way, guiding you by describing you the cardinal direction. Handy gadget to keep you aware of what direction you can go." }],
+        ["E3K Radio", { img: "images/tools/e3k-radio.webp", stats: {
           "WEIGHT": "0.25"
         }, comment: "Soothing or bustling loud music, helpful for distracting enemies. No the radio isn't live, the tracks are stored inside and can't be customized. One of the most criticized aspects of the radio. No one likes E3K." }],
-        ["Aseptic Bandage", { stats: {
+        ["Aseptic Bandage", { img: "images/tools/aseptic-bandage.webp", stats: {
           "WEIGHT": "0.25"
         }, comment: "Before the rebellion happened, and eventually settled down, a common medical item sold in clinics was the Aspectic Bandage. Back then, the presence of medical First Aid Kits made this item unnecessary to have, as the kit would already contain three bandages ready to be utilized at any moment. However, in the present, these light bandages can be used quickly to seal a bleeding wound without having to carry an entire kit and take extra time taking the needed item out of it." }],
-        ["Skateboard", { comment: "Useful tool for transportation, insanely popular in more urban districts and can be found nearly everywhere! Sadly skateboarding isn't a common practice in lesser urban places. Though, at least for the more fortunate people they get to have tons of skateboards." }],
-        ["Medical Pouch (MP)", { special: true, stats: {
+        ["Skateboard", { img: "images/tools/skateboard.webp", comment: "Useful tool for transportation, insanely popular in more urban districts and can be found nearly everywhere! Sadly skateboarding isn't a common practice in lesser urban places. Though, at least for the more fortunate people they get to have tons of skateboards." }],
+        ["Medical Pouch (MP)", { img: "images/tools/medical-pouch-mp.webp", special: true, stats: {
           "WEIGHT": "0.5"
         }, comment: "A medical First Aid Kit, usually used for emergenices, now used for wound obtainable and everyone wants one. This kit only comes with bandages to help with bleeding. It's a bit of surprise it doesn't have other tools, especially when it's so necessary in the middle of a whole warzone." }],
-        ["Flare Gun", { stats: {
+        ["Flare Gun", { img: "images/tools/flare-gun.webp", stats: {
           "EQUIP TIME": "0.65",
           "WEIGHT": "0.25"
         }, comment: "Useful utility signal tool that can discharge flares into the sky, great for signaling an emergency!" }],
-        ["E3K Cola", { stats: {
+        ["E3K Cola", { img: "images/tools/e3k-cola.webp", stats: {
           "WEIGHT": "0.25"
         }, comment: "A terrible tasting soda, described as a carbonated drink, but, despite all this, it fulfills its role of an energy drink. Advertised heavily only to flop and fail, as it didn't live up to the standards it was given by the creators. You can try arguing that taste is a subjective topic, and that this soda can surely be enjoyed, but numerous people collectively agree that it tastes horrendous. The efforts put into this idea to be realized were in vain, but it is still purchased by many due to its energizing, (surprisingly) refreshing feel.\nTruthfully, E3K had little to no motive creating such soda, yet they did it for the sake of making one, trying to reel in more customers by changing their style. In order for this to be achieved, they had to collaborate with another company in Nemet to make these. Presumably, said company regretted after seeing the backlash, yet still taking a cut of the profits, as who wouldn't want extra T$?\nThe verdict is that E3K should of stuck to making furniture, instead of crappy, bootleg drinks." }]
         ],
         3: [
-        ["Espresso", { stats: {
+        ["Espresso", { img: "images/tools/espresso.webp", stats: {
           "WEIGHT": "0.25"
         }, comment: "The sweet taste of coffee is a rare delicacy after the rebellion, as most cafes have been robbed blind and destroyed. Fortunately, some may still be found inside some abandoned shops. The reason several scavengers desire them is due to their effects. Their ability to greatly energize you and provide a strong motivation to keep you going is a great advantage. While the obvious downsides, being unable to sleep and possibly have insomnia, the cleanse of fatigue keeps you ready for anything.\nUnfortunately, their resource is limited, as you can only drink so much of it. Perhaps, you may use the machines from cafes to dispense more, but, eventually, they will run out as well. However, surely, there's more coffee lovers out there that'd keep a spare." }],
-        ["VLTS Cola", { stats: {
+        ["VLTS Cola", { img: "images/tools/vlts-cola.webp", stats: {
           "WEIGHT": "0.25"
         }, comment: "One of the most known products of Violet's, made in collabration with the same company that helped E3K create colas, but the ironic part is that it's medicine and tastes way better than E3K's colas. People state that after drinking this, they feel much tougher, some even say invincible. I would say it's an overexaggeration, however, so best not to rely on this strange liquid saving you." }],
-        ["\"Mono\" Key", { stats: {
+        ["\"Mono\" Key", { img: "images/tools/mono-key.webp", stats: {
           "WEIGHT": "0.25"
         }, comment: "A strange key, unsure what purpose it could serve. No clue about its origins either." }],
-        ["Carter's Storage Key", { stats: {
+        ["Carter's Storage Key", { img: "images/tools/carter-s-storage-key.webp", stats: {
           "WEIGHT": "0.25"
         }, comment: "KEY TO cellar (In sewer" }],
-        ["E3K Key", { stats: {
+        ["E3K Key", { img: "images/tools/e3k-key.webp", stats: {
           "WEIGHT": "0.25"
         }, comment: "A staff key that leads to the back room of the megastore. Except only it got used by a \"small\" group of rogue melee clan to store their prized goods. Makes you wonder why they chose to never use it." }],
-        ["Maintenance Key", { stats: {
+        ["Maintenance Key", { img: "images/tools/maintenance-key.webp", stats: {
           "WEIGHT": "0.25"
         }, comment: "A key handled by a secret organization, their strength unknown to most. With how people act nowadays, I wouldn't be surprised if somebody tried to rush them without a plan in an attempt to figure out what this key does. I would be surprised if that works." }],
-        ["Dynamite Trap", { stats: {
+        ["Dynamite Trap", { img: "images/tools/dynamite-trap.webp", stats: {
           "WEIGHT": "0.75"
         }, comment: "A device divided in 3 parts: one being the dynamite itself, one being the wire that triggers the dynamite when someone interacts with it and one being some sort of anchor tool to keep it in place when prepared. Destructive tool that can easily kill a large amount of enemies. You might find that some people are more resistant against explosives. I guess they were just born to be stronger against them, kind of unfair if you ask me." }],
-        ["SmartWatch", { comment: "It's like a watch but smarter. Because it actually shows you even MORE time! Woow I love love love this watch!" }],
-        ["VITAMIN FE-8C", { stats: {
+        ["SmartWatch", { img: "images/tools/smartwatch.webp", comment: "It's like a watch but smarter. Because it actually shows you even MORE time! Woow I love love love this watch!" }],
+        ["VITAMIN FE-8C", { img: "images/tools/vitamin-fe-8c.webp", stats: {
           "WEIGHT": "0.25"
         }, comment: "Vitamins made for the purpose of helping you concentrate and clear your mind. Of course now instead of being used for helping people who need these due to any problems they could have, it's used for the purpose to killing others better. I don't think this is what Violet had in mind, but whatever." }],
-        ["Attic Key", { stats: {
+        ["Attic Key", { img: "images/tools/attic-key.webp", stats: {
           "WEIGHT": "0.25"
         }, comment: "key to attic !" }],
-        ["Mysterious Key", { stats: {
+        ["Mysterious Key", { img: "images/tools/mysterious-key.webp", stats: {
           "WEIGHT": "0.25"
         }, comment: "A strange key that Tony has ever since he started living here. Many people have questioned him about it but he vaguely answers. The clearest received was \"to the basement\", which makes no sense considering his house has no basement." }],
-        ["Company Staff Key", { stats: {
+        ["Company Staff Key", { img: "images/tools/company-staff-key.webp", stats: {
           "WEIGHT": "0.25"
         }, comment: "Staff key used by the company's holder in order to access the basement." }],
-        ["\"Mono\" Universal Key", { stats: {
+        ["\"Mono\" Universal Key", { img: "images/tools/mono-universal-key.webp", stats: {
           "WEIGHT": "0.25"
         }, comment: "So that's what that one key was for. Confusing they'd pick the building that was owned by the same people who created the 'Scary Glass', but I guess configuring it to be their hideout is a good idea. Though, the mention of this being 'universal' implies that this isn't the only place where it could be used. Still no evidence that could lead to what this key is made out of, it doesn't resemble any other material known to most." }],
-        ["Son Master Key", { stats: {
+        ["Son Master Key", { img: "images/tools/son-master-key.webp", stats: {
           "WEIGHT": "0.25"
         }, comment: "A master key for all the rooms in --" }],
-        ["Apartments Basement Key", { stats: {
+        ["Apartments Basement Key", { img: "images/tools/apartments-basement-key.webp", stats: {
           "WEIGHT": "0.25"
         }, comment: "It's strange that these Awesome Apartments do have a proper basement, as most of their designs don't include anything underground. You can take as example almost every building they've made, preferring to go higher than to go down. You could say this is a special case, as these apartments were necessary for the citizens of Frieden, not everyone can afford those tiny houses you see everywhere... somehow. But even with that pointed out, it's still illogical the making of this basement. The only purpose it really has is to house the power for the building, as there's no source on the outside. Many like to create tales about this basement, saying it was made for malicious reasons and being associated with many myths and legends. Some of the tenants themselves are afraid to go down there.\nOh the key itself? It's just a key. Not much to it." }],
-        ["Citizen Storage Key", { stats: {
+        ["Citizen Storage Key", { img: "images/tools/citizen-storage-key.webp", stats: {
           "WEIGHT": "0.25"
         }, comment: "A key given to the Citizens for easy access to their storage unit, containing a diverse arsenal (most of the time). Difficult to get this key, considering you have to defeat someone trained with a weapon. It's not impossible since everyone has a gun nowadays, but you have to know how to use it properly. Or get lucky." }]
         ],
         4: [
-        ["Advanced First Aid Kit (AFAK)", { stats: {
+        ["Advanced First Aid Kit (AFAK)", { img: "images/tools/advanced-first-aid-kit-afak.webp", stats: {
           "WEIGHT": "0.5"
         }, comment: "As the name implies, a much more developed variant of the First Aid Kit, however much scarce due how wanted it is by many. It has the original two items its original variant has, but includes a Syringe. This Syringe gives a large adrenaline boost once injected, making you run at 'Mach 10', as some people have described. Awesome." }],
-        ["Grenade", { stats: {
+        ["Grenade", { img: "images/tools/grenade.webp", stats: {
           "WEIGHT": "0.25"
         }, comment: "A classic Grenade, you'd typically find these from places with relations to the Military, but everyone wants one to cause destruction. The only type there is in this region is the High Explosive Grenades, no shrapnel here." }],
-        ["ID CARD?", { stats: {
+        ["ID CARD?", { img: "images/tools/id-card.webp", stats: {
           "WEIGHT": "0.25"
         }, comment: "A simple ID Card used to help the Rogue Citizen faction identify each other easier." }],
-        ["Monolith Cola", { stats: {
+        ["Monolith Cola", { img: "images/tools/monolith-cola.webp", stats: {
           "WEIGHT": "0.25"
         }, comment: "A soda with bright red canister, alongside the iconic black rabbit as its mascot on the can. Nobody really knows who made this product up. It blew up several years ago when internet celebrity \"Adam Kjellberg\" decided to make a video on the unique soda, claiming that he had bought it off the dark web. The now deleted livestream of Adam's review would turn into a terrible incident as he stumble over sickly after drinking the soda. He would later update his fans with a community post that he's actually alive after the incident, but was diagnosed with stage 1 cancer that grew in his stomach. The man unfortunately passed away 10 years after, alongside the dark web getting shutdown shortly after the incident. Rumors says that this drink is still being sold around rural areas of the world, and that while it was gravely dangerous, some people have actually talked about how it could make people immortal and become god." }],
         ["DEFIBRILLATOR", { stats: {
           "WEIGHT": "0.5"
         }, comment: "A life saving instrument created by, the one and only, Violet Paxton, being a much more improved variant than a usual defibrillator. Its instructions are simple, as anyone can use this device in an emergency. Charges up and delivers a shock to the person, attempting to give them another chance at life. The reason it's better is due to the fact that its electrolytes and design use a special, experimental technology. Despite its possibility of being harmful, each case has proven the opposite, still continuing its usage.\nAn interesting element it has is that it can be connected to the user and detects when their body starts giving out. The defibrillator immediately discharges into the user, saving their life just in time. It's unclear why this was made apart of it, as it would seem unnecessary, because it's just supposed to be utilized by medics in order to save people.\nThe only drawback to this amazing device is that it must requires charges. These function similar to batteries, each charge burning out after one use. It can hold up to three charges inside, as they have lots of energy inside, giving it a large size. It's surprising that it can even fit three, as it barely seems like it's possible. Alas, with a bit of force, it works." }],
-        ["Blacklight", { stats: {
+        ["Blacklight", { img: "images/tools/blacklight.webp", stats: {
           "WEIGHT": "0.25"
         }, comment: "A peculiar flashlight used by investigators or teenagers with a gnack for ghost hunting. The device uses invisible UV light to reveal hidden details like fluids, fingerprints and written passages." }],
-        ["Jerrycan", { stats: {
+        ["Jerrycan", { img: "images/tools/jerrycan.webp", stats: {
           "WEIGHT": "0.75"
         }, comment: "It's just a classic Jerrycan, for the purpose of storing gasoline. Unless you're dumb enough to shoot it, in which case it'll blow up in flames. Don't do that. As funny as it sounds, it's what caused thousands in damages once." }],
-        ["Truck Keys", { stats: {
+        ["Truck Keys", { img: "images/tools/truck-keys.webp", stats: {
           "WEIGHT": "0.25"
         }, comment: "Whos key is this?" }],
         ["PTA-Recovery Ampule", { img: "images/tools/pta-recovery-ampule.webp", hidden: true, special: true, stats: {
@@ -3858,7 +3858,7 @@ const PDA_DATA = {
         ["Magnetic Core", { hidden: true, special: true }]
         ],
         5: [
-        ["Specialized First Aid Kit (SFAK)", { stats: {
+        ["Specialized First Aid Kit (SFAK)", { img: "images/tools/specialized-first-aid-kit-sfak.webp", stats: {
           "WEIGHT": "1"
         }, comment: "A utility given to high class MCVE personnel, presumably, loaded with powerful tools to keep you alive. It's unclear as to why these were never given to the public, as their potential in saving lives would be greatly beneficial. Most staff doesn't even seem to utilize these a lot, so it's surprising as to why they keep them around. The only reason these are known by civilians is due to people snooping around and leaks from an unknown individual. Thank you IReallyHateTofuu23.\nOn the side of it, a note is plastered, reading: \"USE IN CASE OF BREACH\"." }]
         ],
