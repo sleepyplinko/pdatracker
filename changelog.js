@@ -1,5 +1,6 @@
 const PDA_CHANGELOG = [
   { date: "2026-12-13", items: [
+    "New hidden Civilian people",
     "Item pages show the effects they cause",
     "New hidden melee, armour and utility entries",
     "Gun pictures load faster and sit centered",
