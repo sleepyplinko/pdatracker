@@ -1706,3 +1706,8 @@ textarea.admnote { height: auto; min-height: 44px; padding: 6px 10px; resize: ve
 .gunimgs .framer img { object-fit: contain; object-position: 50% 50% !important; }
 .stats .stat .rtag { text-shadow: none; font-size: 13px; font-weight: 800; letter-spacing: .5px; padding: 2px 8px; margin-left: 8px; vertical-align: 1px; border: 1px solid rgba(0,0,0,.6); }
 .subsmore { display: flex; justify-content: center; margin: 6px 0 4px; }
+
+.stats .causeln { font: inherit; padding: 0; }
+.stats .causeln i { font-style: italic; }
+.stats ul.causes { margin: 2px 0 6px 18px; padding: 0; font-size: 0.9em; color: #ddd; }
+.stats ul.causes li { margin: 1px 0; }

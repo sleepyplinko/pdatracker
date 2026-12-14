@@ -1068,6 +1068,7 @@
         <div class="dbox"><div class="dhead">Statistics<span class="hright">${flowBtns(e)}${moreMenu((fireModes(e).some(m => m.melee || m.cals.length) ? `<button class="hbtn" data-dmgcalc="${esc(e.id)}" title="Work out its damage against anyone">DAMAGE CALC</button>` : "") + `<button class="hbtn${ui.cmp.includes(e.id) ? " on" : ""}" data-cmp="${esc(e.id)}" title="Add to the weapon comparison">${ui.cmp.includes(e.id) ? "COMPARING ✓" : "COMPARE +"}</button>` + linkBtn(e.id) + suggestBtn(e.id))}<span class="chip ${got ? "status-found" : "status-missing"}">${got ? "FOUND" : "MISSING"}</span><button class="return" id="ret">RETURN</button></span></div>
           <div class="stats"><h2 style="color:${titleCol(e, "#fff")}">// ${esc(l.toUpperCase())}</h2>
             ${statHTML}
+            ${causesHTML(e)}
             ${countHTML(e)}
             ${rarityHTML(e)}
             ${communityHTML(e)}
@@ -4126,9 +4127,22 @@ const BEST_FIRST = 30;
   const EFF_ICONS = new Set(["Bleed", "Burn", "Poison", "Fracture", "Weakness", "Enervated", "Stun", "PassiveHealing", "IronSkin", "Superskin", "Overcharge", "Invigorated", "Energized", "Motivated", "Bandaid", "Splint", "FocusVitamin", "Violas", "Fragile", "AmethystAmulet", "LapisAmulet", "EmeraldAmulet"]);
   function effEntry(name) { const k = String(name || "").toLowerCase().replace(/\s*\(.*$/, "").replace(/[^a-z0-9]/g, ""); const m = e => !e.unknown && e.name.toLowerCase().replace(/[^a-z0-9]/g, "") === k; return k ? entries.find(m) || people.find(m) || null : null; }
   const effLink = n => { const ent = effEntry(n); return ent ? `<button class="linkish" data-effopen="${esc(ent.id)}">${esc(n)}</button>` : esc(n); };
+  const EFF_ADD = { Burn: [{ name: "Havoc Hotsauce", kind: "item", amount: 15, tick: 0.4, length: 60 }], IronSkin: [{ name: "Havoc Hotsauce", kind: "item", amount: 100, length: 60 }, { name: "PTA-Recovery Ampule", kind: "item", amount: 50, length: 30 }], Energized: [{ name: "Havoc Hotsauce", kind: "item", length: 30 }] };
+  function causesHTML(e) {
+    const k = effNorm(e.name), out = [];
+    effList().filter(x => !x.removed).forEach(x => (x.sources || []).forEach(z => { if (effNorm(String(z.name || "").replace(/\s*\(.*$/, "")) === k) out.push([x, z]); }));
+    const n = v => String(+v);
+    return out.map(([x, z]) => {
+      const amt = z.amount != null && z.amount !== "" ? (z.tick ? `${n(z.amount)}/${n(z.tick)}s` : `+${n(z.amount)}${x.amountLabel ? " " + x.amountLabel : ""}`) : "";
+      const len = z.length ? `for ${n(z.length)}s` : z.note ? z.note : "";
+      const val = [amt, len].filter(Boolean).join(" ");
+      const does = e.gkey === "GEARS" && (x.does || []).length ? `<ul class="causes">${x.does.map(d => `<li>${esc(d)}</li>`).join("")}</ul>` : "";
+      return `<div class="stat gap"><button class="linkish causeln" data-gotoeff="${esc(x.key)}" title="Open on the EFFECTS page"><i style="color:${esc(x.color || "#ddd")}">CAUSES ${esc(String(x.title || x.key).toUpperCase())}</i></button>${val ? ": " + esc(val) : ""}</div>${does}`;
+    }).join("");
+  }
   function effOv(key) { const o = overrides[EFF_PRE + key]; if (!o || typeof o.desc !== "string" || !o.desc) return null; try { const j = JSON.parse(o.desc); return j && typeof j === "object" ? j : null; } catch { return null; } }
   function effList() {
-    const base = (typeof PDA_EFFECTS === "undefined" ? [] : PDA_EFFECTS).map(e => { const o = effOv(e.key); return o ? { ...e, ...o, key: e.key, edited: true } : e; });
+    const base = (typeof PDA_EFFECTS === "undefined" ? [] : PDA_EFFECTS).map(e => { const o = effOv(e.key); const x = o ? { ...e, ...o, key: e.key, edited: true } : e, add = (EFF_ADD[e.key] || []).filter(a => !(x.sources || []).some(z => effNorm(z.name) === effNorm(a.name))); return add.length ? { ...x, sources: (x.sources || []).concat(add) } : x; });
     const extra = Object.keys(overrides).filter(id => id.startsWith(EFF_PRE) && !base.some(e => EFF_PRE + e.key === id)).map(id => { const o = effOv(id.slice(EFF_PRE.length)); return o ? { does: [], removedBy: [], immune: [], sources: [], notes: [], ...o, key: id.slice(EFF_PRE.length), custom: true, edited: true } : null; }).filter(Boolean);
     return base.concat(extra).filter(e => !e.removed || amAdmin());
   }
@@ -4220,7 +4234,7 @@ const BEST_FIRST = 30;
       return `<tr><td>${ent ? `<button class="linkish" data-effopen="${esc(ent.id)}">${esc(s.name)}</button>` : esc(s.name)}${s.note ? ` <span class="dim">${esc(s.note)}</span>` : ""}${amAdmin() ? ` <button class="linkish effx" data-effsrm="${esc(e.key)}|${idx}" title="Remove this from the list">✕</button>` : ""}</td><td class="dim">${esc((s.kind || "").toUpperCase())}</td>${c.amt ? `<td>${amt}</td>` : ""}${c.tick ? `<td>${has(s.tick) ? effNum(s.tick) + "s" : ""}</td><td>${per != null ? effNum(per) + "/s" : ""}</td>` : ""}${c.len ? `<td>${has(s.length) ? effNum(s.length) + "s" : ""}</td>` : ""}</tr>`; };
     const card = e => { const editing = effView.edit && effView.edit.key === e.key, open = editing || !!q || !effView.closed.has(e.key), shut = k => !q && effView.shut.has(e.key + "|" + k);
       const src = e.sources || [], ticks = src.some(s => has(s.tick)), cols = { amt: !!e.amountLabel && src.some(s => has(s.amount)), tick: ticks, len: src.some(s => has(s.length)) }, bl = e.key !== "Bleed" ? [] : e.bleedExamples && e.bleedExamples.length ? e.bleedExamples.map(x => { const m = /^\s*(?:LVL|LEVEL)?\s*([^:]+?)\s*:\s*(.*)$/i.exec(x); return m ? [m[1], m[2].split(",").map(y => y.trim()).filter(Boolean)] : ["", [x]]; }) : bleedRounds();
-      return `<div class="effcard${open ? " open" : ""}${e.removed ? " effhidden" : ""}" style="--ec:${esc(e.color || "#ffffff")}">
+      return `<div class="effcard${open ? " open" : ""}${e.removed ? " effhidden" : ""}" data-effkey="${esc(e.key)}" style="--ec:${esc(e.color || "#ffffff")}">
         <button class="effhead" data-efftoggle="${esc(e.key)}">${EFF_ICONS.has(e.key) ? `<img class="efficon" src="images/effects/${e.key.toLowerCase()}.webp?v=2" alt="" loading="lazy">` : "<i></i>"}<b>${esc((e.title || "").toUpperCase())}</b><span class="effkind">${EFF_KIND[e.kind] || ""}</span>${e.removed ? '<span class="effkind">HIDDEN</span>' : ""}<span class="dim efflead">${esc(e.desc || "")}</span></button>
         ${open ? (editing ? effEditHTML(e) : `<div class="effbody">
           ${(e.does || []).length ? `<ul class="effdoes">${e.does.map(d => `<li>${esc(d)}</li>`).join("")}</ul>` : ""}
@@ -4783,6 +4797,8 @@ Built with AI (Claude).`;
     const tierBtn = t.closest("[data-tier]");
     if (tierBtn) { askTier(tierBtn.dataset.tier); keepScroll(render); return; }
 
+    const ge = t.closest("[data-gotoeff]");
+    if (ge && effectsVisible()) { const k = ge.dataset.gotoeff; play("transition"); ui.tab = "effects"; detail = null; effView.q = ""; effView.kind = "all"; effView.closed.delete(k); persistUI(); renderTabs(); render(); setTimeout(() => { const c = document.querySelector(`[data-effkey="${CSS.escape(k)}"]`); if (c) c.scrollIntoView({ block: "start" }); }, 60); return; }
     const tool = t.closest("[data-open-tool]") || t.closest("[data-tool]");
     if (tool) { openDetail("tool", tool.dataset.openTool || tool.dataset.tool); return; }
     const doc = t.closest("[data-open-doc]") || t.closest("[data-docnav]");

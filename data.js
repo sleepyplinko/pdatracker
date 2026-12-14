@@ -3343,7 +3343,21 @@ const PDA_DATA = {
           "RANGE": "3",
           "EQUIP TIME": "0s",
           "WEIGHT": "0.25"
-        }, comment: "You don't always have to resort to some sort of tool to fight against people, your fists work just fine. But, one punch won't be enough for a kill, and many won't go down after one either. So, it's best to use something that reinforces your knuckles and strengthens your attacks. It's very light, so you can be agile as much as you wish. People who properly know how to fight with these aren't a joke, but you won't see any of them, as guns are always the better play." }]
+        }, comment: "You don't always have to resort to some sort of tool to fight against people, your fists work just fine. But, one punch won't be enough for a kill, and many won't go down after one either. So, it's best to use something that reinforces your knuckles and strengthens your attacks. It's very light, so you can be agile as much as you wish. People who properly know how to fight with these aren't a joke, but you won't see any of them, as guns are always the better play." }],
+        ["Morning Star", { img: "images/tools/morning-star.webp", hidden: true, special: true, stats: {
+          "DAMAGE": "300",
+          "DEFENSE BYPASS": "90",
+          "AUTO": "No",
+          "BURST": "YES",
+          "BURST AMOUNT": "3",
+          "AIM TIME": "0.5s",
+          "SWITCH TIME": "0.5s",
+          "SWING TIME": "0.5s",
+          "ALERT RADIUS": "25",
+          "RANGE": "4",
+          "EQUIP TIME": "0.75s",
+          "WEIGHT": "1.25"
+        } }]
         ],
         4: [
         ["Knuckle Dusters", { img: "images/tools/knuckle-dusters.webp", picCredit: "wiki", stats: {
@@ -3359,6 +3373,21 @@ const PDA_DATA = {
           "EQUIP TIME": "0s",
           "WEIGHT": "0.25"
         }, comment: "A variation of brass knuckles with sawblade tips, designed to boost damage and pierce into people's skins. They're great for hand to hand combats and they ABSOLUTELY hurt. Not many of these exists in the city, however it seems that the Carter Family somehow still have possession of these things" }]
+        ],
+        5: [
+        ["Ruler", { img: "images/tools/ruler.webp", hidden: true, gold: true, stats: {
+          "DAMAGE": "10000000000000000",
+          "DEFENSE BYPASS": "999",
+          "AUTO": "No",
+          "BURST": "YES",
+          "AIM TIME": "1s",
+          "SWITCH TIME": "0.25s",
+          "SWING TIME": "0.25s",
+          "ALERT RADIUS": "25",
+          "RANGE": "8",
+          "EQUIP TIME": "0.4s",
+          "WEIGHT": "0.25"
+        } }]
         ],
         7: [
         ["Garden Gnome", { gold: true, img: "images/tools/garden-gnome.webp", stats: {
@@ -3654,6 +3683,22 @@ const PDA_DATA = {
           "WEIGHT": "1"
         }, comment: "Typically used for medieval times, this weapon still serves large use today (of course, if you find one). The combined power of a spike and an axe can do wonders, run creative with your attacks." }]
         ],
+        7: [
+        ["Greatsword", { img: "images/tools/greatsword.webp", hidden: true, gold: true, stats: {
+          "DAMAGE": "1500",
+          "DEFENSE BYPASS": "80",
+          "AUTO": "NO",
+          "BURST": "NO",
+          "AIM TIME": "3s",
+          "SWITCH TIME": "0.5s",
+          "SWING TIME": "0.5s",
+          "ALERT RADIUS": "25",
+          "RANGE": "12",
+          "EQUIP TIME": "3s",
+          "WEIGHT": "3"
+        }, comment: "Forged from underground metals, this Greatsword is made for the most chivalrous knights. Of course, you don't fit that role, but who says you can't use this awesome weapon?" }],
+        ["Vanguard Blade", { hidden: true, gold: true }]
+        ],
         8: [
         ["Excalibur?", { img: "images/tools/excalibur.webp", picCredit: "wiki", hidden: true, special: true, stats: {
           "DAMAGE": "600",
@@ -3806,12 +3851,26 @@ const PDA_DATA = {
         }, comment: "It's just a classic Jerrycan, for the purpose of storing gasoline. Unless you're dumb enough to shoot it, in which case it'll blow up in flames. Don't do that. As funny as it sounds, it's what caused thousands in damages once." }],
         ["Truck Keys", { stats: {
           "WEIGHT": "0.25"
-        }, comment: "Whos key is this?" }]
+        }, comment: "Whos key is this?" }],
+        ["PTA-Recovery Ampule", { img: "images/tools/pta-recovery-ampule.webp", hidden: true, special: true, stats: {
+          "WEIGHT": "0.25"
+        } }],
+        ["Magnetic Core", { hidden: true, special: true }]
         ],
         5: [
         ["Specialized First Aid Kit (SFAK)", { stats: {
           "WEIGHT": "1"
         }, comment: "A utility given to high class MCVE personnel, presumably, loaded with powerful tools to keep you alive. It's unclear as to why these were never given to the public, as their potential in saving lives would be greatly beneficial. Most staff doesn't even seem to utilize these a lot, so it's surprising as to why they keep them around. The only reason these are known by civilians is due to people snooping around and leaks from an unknown individual. Thank you IReallyHateTofuu23.\nOn the side of it, a note is plastered, reading: \"USE IN CASE OF BREACH\"." }]
+        ],
+        7: [
+        ["Havoc Hotsauce", { hidden: true, gold: true }],
+        ["Still Water", { hidden: true, gold: true }]
+        ],
+        8: [
+        ["Labubu", { hidden: true, gold: true }]
+        ],
+        15: [
+        ["TOT's Storage Key", { hidden: true, gold: true }]
         ]
       }
     },
@@ -4025,10 +4084,18 @@ const PDA_DATA = {
         }, comment: "Very experimental helmet, not meant to be utilized as of now but it's functional enough. Taking both enough space for a helmet and a mask, it gives some absurd advantages to the user. A lot of budget was put into its development, enhanced into perfecting its first power: ESP. Through newly discovered technology, the user can detect other people through walls. Think of it like a cheater in video games." }],
         ["Amethyst Amulet", { img: "images/tools/amethyst-amulet.webp", picCredit: "wiki", stats: {
           "GEAR TYPE": "NeckGear"
-        }, comment: "Uh oh! Seems like this lacks an entry. Want to help? Feel free to write an entry for this item at AllTheBestInfo centre!" }]
+        }, comment: "Uh oh! Seems like this lacks an entry. Want to help? Feel free to write an entry for this item at AllTheBestInfo centre!" }],
+        ["Emerald Amulet", { hidden: true, gold: true, stats: {
+          "GEAR TYPE": "NeckGear"
+        } }],
+        ["Hood of Parker", { hidden: true, gold: true }]
+        ],
+        6: [
+        ["Vanguard's Armor", { hidden: true, gold: true }],
+        ["Demonic Skull", { hidden: true, special: true }]
         ],
         8: [
-        ["OMEGA Suit", { img: "images/tools/omega-suit.webp", picCredit: "wiki", hidden: true, special: true, stats: {
+        ["OMEGA Suit", { img: "images/tools/omega-suit.webp", picCredit: "wiki", hidden: true, gold: true, stats: {
           "GEAR TYPE": "TORSO WEAR",
           "SHIELD DURABILITY": "75%",
           "DEFENSE INCREASE": "100%",
