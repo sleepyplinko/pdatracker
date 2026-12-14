@@ -5352,10 +5352,14 @@ const PDA_DATA = {
       P("Elite Military Scout"),
       P("Elite Military Support"),
       P("Elite Military Demolitionist"),
-      P("Military Soldier"),
+      Object.assign(P("Military Soldier", { Health: 225, Speed: 1.1, Defense: 80, Shield: 100, "Explosive Resistance": 40 },
+        { Suppressor: "true", Strength: "0.5x", "Aim Time Multiplier": "1.5x", "Aim Slowdown": "1.25x" },
+        [W("H&K HK416A5"), A("5.45x39mm 7N40"), M("60rnd Stanag Drum Mag")]), { desc: "Interpretation of a Military Soldier by Guardian!" }),
       P("Military Medic"),
       P("Military Operator"),
-      P("Military Cadet")
+      Object.assign(P("Military Cadet", { Health: 175, Speed: 1.1, Defense: 75, Shield: 100, "Explosive Resistance": 55 },
+        { Suppressor: "true", Strength: "0.5x", "Aim Time Multiplier": "1.5x", "Aim Slowdown": "1.25x" },
+        [W("COLT M4A1+"), A("5.56x45mm M855A1"), M("30rnd GEN M3 STANAG")]), { desc: "Interpretation of Military Cadets by Guardian!" })
     ]},
     { name: "WC", color: "#9ad7ff", bg: "#0e1820", hidden: true, entries: [
       Object.assign(P("WC Emissary", { Health: 325, Speed: 1.6, Defense: 70, Shield: 400, Supershield: 2, "Super Armour": 40, "Burn Resistance": 100, "Bleed Resistance": 100, "Explosive Resistance": 60, "Stun Resistance": 100 },
