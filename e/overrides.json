@@ -649,9 +649,9 @@
    "SPREAD DECREASE": "0.25/0.15s",
    "EQUIP TIME": "1.5s",
    "WEIGHT": "1.25",
-   "HIDDEN": "YES"
+   "_STYLE": "gold"
   },
-  "updated": 1794572615
+  "updated": 1797201962
  },
  "t|sharp|balisong": {
   "comment": "The Balisong is a well known self defense weapon, its lightness fitting into anyone's pockets whilst still delivering blows that could scare off attackers. However, as more and more people got their hands on dangerous firearms and improved tools in terms of close quarter combat, this tiny knife became out of date quick. Due to this, it can be a rare sight to see, so maybe take it for yourself if you ever spot it, because it's really cool flipping it around in your hands!",
@@ -690,6 +690,24 @@
    "https://pda-tracker.gabewantsthewant.workers.dev/img/2ddeb9165e83de7e.webp"
   ],
   "updated": 1795584271
+ },
+ "t|sharp|katana": {
+  "comment": "The Katana, very famous for looking cool and being a collector's item. Treasured by many for its history of being deemed awesome both in real life and video games. Unlike most Katanas, this one is seemingly composed out of a much tougher material. Said material is known for deflecting projectiles, most commonly: all sorts of shrapnels. However, logically it would be difficult to use it for that purpose but it wouldn't be impossible. Such idea of a weapon has never been created, being one of its kind.",
+  "stats": {
+   "DAMAGE": "200",
+   "DEFENSE BYPASS": "0",
+   "AUTO": "NO",
+   "BURST": "YES",
+   "BURST AMOUNT": "2",
+   "AIM TIME": "0.75",
+   "SWITCH TIME": "0.5s",
+   "SWING TIME": "0.5s",
+   "ALERT RADIUS": "25",
+   "RANGE": "6",
+   "EQUIP TIME": "0.65s",
+   "WEIGHT": "1"
+  },
+  "updated": 1797211303
  },
  "t|shotguns|remington 870 \"frankenstein\"": {
   "comment": "",
