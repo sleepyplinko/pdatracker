@@ -397,6 +397,7 @@
   const DESC = (typeof PDA_DESC === "object" && PDA_DESC) || {};
   const DOC_DESC = (typeof PDA_DOC_DESC === "object" && PDA_DOC_DESC) || {};
   const TEXT_WIKI = (typeof PDA_TEXT_WIKI === "object" && PDA_TEXT_WIKI) || { bio: {}, docs: {} };
+  const mhCredit = pg => `<p class="desccredit">TEXT: <a href="https://onceawiki.miraheze.org/wiki/${encodeURIComponent(pg.replace(/ /g, "_"))}" target="_blank" rel="noopener" title="Text from the OANC Miraheze Wiki">OANC MIRAHEZE WIKI</a></p>`;
   const wikiCredit = (sec, name) => { const pg = sec === "tools" ? name : (TEXT_WIKI[sec] || {})[name]; return pg ? `<p class="desccredit">TEXT: <a href="https://once-a-normal-city-roblox.fandom.com/wiki/${encodeURIComponent(pg.replace(/ /g, "_"))}" target="_blank" rel="noopener" title="Text from the Once A Normal City Wiki (Fandom)">OANC WIKI</a></p>` : ""; };
   Object.keys(STAT).forEach(k => { if (k in (TIPS.person || {})) STAT[k].tip = TIPS.person[k]; });
   const BASE_ORDER  = ["Health", "Speed", "Defense", "Shield", "Supershield", "Super Armour", "Burn Resistance", "Bleed Resistance", "Explosive Resistance", "Stun Resistance", "Fracture Immunity"];
@@ -1243,7 +1244,7 @@
           </div>
           ${mtabs}
         </div>
-        <div class="dbox pdesc">${bottomBox("Description", desc ? paras(desc) + (e.desc || card.desc ? "" : wikiCredit("bio", DESC[e.name] ? e.name : card.name)) : '<p class="none">No description on file.</p>', e.id, { tab: guideTabHTML(e), body: () => guideBoxHTML(e) })}</div>
+        <div class="dbox pdesc">${bottomBox("Description", desc ? paras(desc) + (e.desc || card.desc ? ((e.descWiki || card.descWiki) && desc === ((origInfo.get(e) || e).desc || (origInfo.get(card) || card).desc) ? mhCredit(e.descWiki || card.descWiki) : "") : wikiCredit("bio", DESC[e.name] ? e.name : card.name)) : '<p class="none">No description on file.</p>', e.id, { tab: guideTabHTML(e), body: () => guideBoxHTML(e) })}</div>
       </div>`;
   }
 
