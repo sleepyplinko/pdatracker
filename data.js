@@ -3869,7 +3869,9 @@ const PDA_DATA = {
         }, comment: "Still Water usually refers to the phenomenon that is water filled with a bunch of parasites and brain eating amoebas. NOW, personally, I wouldn't drink whatever this is. So... maybe just don't." }]
         ],
         8: [
-        ["Labubu", { img: "images/tools/labubu.webp", hidden: true, gold: true }]
+        ["Labubu", { img: "images/tools/labubu.webp", hidden: true, gold: true, stats: {
+          "WEIGHT": "0.25"
+        } }]
         ],
         15: [
         ["TOT's Storage Key", { img: "images/tools/tot-s-storage-key.webp", hidden: true, gold: true }]
