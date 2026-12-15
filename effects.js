@@ -303,7 +303,7 @@ const PDA_EFFECTS = [
   "notes": [
    "Time multipliers multiply together. Under ×1 is faster, over ×1 is slower.",
    "Amethyst Amulet: loading/unloading mags, healing and equipping ×0.6, reloading ×0.4. Lapis Amulet: aiming and equipping ×0.75.",
-   "Other speed-ups that stack: Recovery healing ×0.25, UNSC buff every hand action ×0.2, chest rig reloading ×0.5, convenience bag equipping ×0.5.",
+   "Other speed-ups that stack: Recovery healing ×0.25, UNSC buff every hand action ×0.2, Assault Chest Rig reloading ×0.5, Designer Bag equipping ×0.5.",
    "How long it lasts and how many Fracture Points a hit adds is decided by the server, so it isn't known.",
    "You can only wear one amulet at a time."
   ],
@@ -1280,6 +1280,62 @@ const PDA_EFFECTS = [
   "givers": [
    {
     "name": "Emerald Amulet",
+    "kind": "gear",
+    "note": "while worn"
+   }
+  ]
+ },
+ {
+  "key": "DesignerBag",
+  "title": "Designer Bag",
+  "kind": "buff",
+  "color": "#c9a46a",
+  "desc": "Faster equipping.",
+  "does": [
+   "Equipping: ×0.5 time"
+  ],
+  "removedBy": [],
+  "immune": [],
+  "sources": [
+   {
+    "name": "Designer Bag",
+    "kind": "gear",
+    "note": "while worn"
+   }
+  ],
+  "amountLabel": "",
+  "notes": [],
+  "givers": [
+   {
+    "name": "Designer Bag",
+    "kind": "gear",
+    "note": "while worn"
+   }
+  ]
+ },
+ {
+  "key": "AssaultChestRig",
+  "title": "Assault Chest Rig",
+  "kind": "buff",
+  "color": "#8a9a5b",
+  "desc": "Faster reloading.",
+  "does": [
+   "Reloading: ×0.5 time"
+  ],
+  "removedBy": [],
+  "immune": [],
+  "sources": [
+   {
+    "name": "Assault Chest Rig",
+    "kind": "gear",
+    "note": "while worn"
+   }
+  ],
+  "amountLabel": "",
+  "notes": [],
+  "givers": [
+   {
+    "name": "Assault Chest Rig",
     "kind": "gear",
     "note": "while worn"
    }

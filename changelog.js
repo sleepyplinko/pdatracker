@@ -1,4 +1,7 @@
 const PDA_CHANGELOG = [
+  { date: "2026-12-15", items: [
+    "Designer Bag and Assault Chest Rig on EFFECTS",
+  ] },
   { date: "2026-12-14", items: [
     "Descriptions for 9 hidden people",
     "LOCATIONS tab shows, locked for now",
