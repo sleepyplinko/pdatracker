@@ -1,5 +1,6 @@
 const PDA_CHANGELOG = [
   { date: "2026-12-14", items: [
+    "LOCATIONS tab shows, locked for now",
     "Loading screen shows help if it gets stuck",
     "Labubu weight added",
     "Sharper pictures for 12 people",

@@ -1715,3 +1715,7 @@ textarea.admnote { height: auto; min-height: 44px; padding: 6px 10px; resize: ve
 .bootscr .bt-stuck { margin-top: 14px; max-width: 520px; color: #ffd27a; font: 14px/1.4 Inconsolata, monospace; text-align: left; }
 .bootscr .bt-stuck pre { color: #ff8d8d; white-space: pre-wrap; margin: 6px 0; }
 .bootscr .bt-stuck button { margin-top: 8px; padding: 6px 12px; font: bold 14px Inconsolata, monospace; background: #8f2929; color: #fff; border: 1px solid #000; cursor: pointer; }
+
+.tab.locked { filter: brightness(.45) saturate(.4); cursor: not-allowed; position: relative; padding-right: 30px; }
+.tab.locked:hover { box-shadow: none; }
+.tab.locked::after { content: ""; position: absolute; right: 9px; top: 50%; width: 15px; height: 19px; margin-top: -10px; background: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 30%27%3E%3Cpath d=%27M6 13V9a6 6 0 0 1 12 0v4%27 fill=%27none%27 stroke=%27%23ffe562%27 stroke-width=%273%27/%3E%3Crect x=%272%27 y=%2713%27 width=%2720%27 height=%2715%27 rx=%272%27 fill=%27%23ffe562%27/%3E%3C/svg%3E"); filter: brightness(2.2); }

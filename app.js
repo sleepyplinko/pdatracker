@@ -500,9 +500,10 @@
   const entryTab = e => e.section === "docs" ? (e.kind === "location" && amAdmin() && (e.nopda || ui.tab === "locations") ? "locations" : docTabName(PDA_DATA.documents[e.groupIndex])) : { tools: "tools", bio: "biography" }[e.section];
   const docGroups = tab => PDA_DATA.documents.map((g, i) => [g, i]).filter(([g]) => tab === "@loc" ? g.kind === "location" && !g.tab : (g.tab || "") === tab);
   let BOTTOM_TABS = ["missing", "cloud", "manual", "settings", "community"];
-  const tabBtn = t => `<button class="tab" role="tab" data-tab="${esc(t)}" aria-selected="${!query && ui.tab === t}"${/^x:/.test(t) ? ` style="--tabc:${tabOf(t.slice(2)).color}"` : ""}>${I[t] || I.documents}<span>${esc(TAB_LABEL[t] || t.toUpperCase())}</span></button>`;
+  const tabLocked = t => t === "locations" && !amAdmin();
+  const tabBtn = t => `<button class="tab${tabLocked(t) ? " locked" : ""}" role="tab" data-tab="${esc(t)}"${tabLocked(t) ? ' aria-disabled="true" data-tip="LOCKED"' : ""} aria-selected="${!query && ui.tab === t}"${/^x:/.test(t) ? ` style="--tabc:${tabOf(t.slice(2)).color}"` : ""}>${I[t] || I.documents}<span>${esc(TAB_LABEL[t] || t.toUpperCase())}</span></button>`;
   function renderTabs() {
-    [["#tabs", [...TOP_TABS.filter(t => t !== "locations" || amAdmin()), ...(effectsVisible() ? ["effects"] : [])]], ["#tabs2", BOTTOM_TABS]].forEach(([sel, list]) => {
+    [["#tabs", [...TOP_TABS, ...(effectsVisible() ? ["effects"] : [])]], ["#tabs2", BOTTOM_TABS]].forEach(([sel, list]) => {
       const el = $(sel), x = el.scrollLeft;
       el.innerHTML = list.map(tabBtn).join("");
       el.scrollLeft = x;
@@ -537,6 +538,7 @@
   ["#tabs", "#tabs2"].forEach(sel => {
     $(sel).addEventListener("click", e => {
       const b = e.target.closest(".tab"); if (!b) return;
+      if (b.classList.contains("locked")) { play("warn"); return; }
       play(b.dataset.tab === ui.tab && !detail ? "click" : "transition");
       ui.tab = b.dataset.tab; detail = null; sinceView = false; cancelTier(); persistUI();
       if (query) clearSearch(false);
