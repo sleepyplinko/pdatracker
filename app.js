@@ -1381,7 +1381,7 @@
     flush();
     return { html: out.join(""), toc, blocks: out };
   }
-  const tocHTML = toc => toc.filter(x => x.lv === 2).length < 3 ? "" : `<nav class="wktoc"><div class="wktoc-h">CONTENTS</div><ol>${(() => { let n = 0, s = 0; return toc.map(x => x.lv === 2 ? `<li><a href="#${x.id}" data-wktoc="${x.id}"><span class="dim">${++n}</span> ${wkInline(x.t)}</a></li>` : `<li class="sub"><a href="#${x.id}" data-wktoc="${x.id}"><span class="dim">${n}.${++s}</span> ${wkInline(x.t)}</a></li>`).join(""); })()}</ol></nav>`;
+  const tocHTML = toc => toc.filter(x => x.lv === 2).length < 3 ? "" : `<div class="wktocfix"><nav class="wktoc fl${wk.tocOpen ? " open" : ""}"><button class="wktoc-h" data-wktocx="1" title="${wk.tocOpen ? "Hide" : "Show"} contents">CONTENTS <span class="wktoc-a">${wk.tocOpen ? "▾" : "▸"}</span></button><ol>${(() => { let n = 0, s = 0; return toc.map(x => x.lv === 2 ? `<li><a href="#${x.id}" data-wktoc="${x.id}"><span class="dim">${++n}</span> ${wkInline(x.t)}</a></li>` : `<li class="sub"><a href="#${x.id}" data-wktoc="${x.id}"><span class="dim">${n}.${++s}</span> ${wkInline(x.t)}</a></li>`).join(""); })()}</ol></nav></div>`;
   function infoRows(info) {
     const out = []; let any = false;
     String(info || "").split("\n").forEach(l => { const t = l.trim(); if (!t) return; let m;
@@ -1402,7 +1402,7 @@
     const top = screen.querySelector(".wk:not(.wkediting) .wktop"), card = top && top.querySelector(".wkpdacard"); if (!card) return;
     const box = card.querySelector(".wkpdafull"), btn = card.querySelector("[data-wkpdamore]"), toc = top.querySelector(".wktoc");
     box.style.maxHeight = ""; const full = box.scrollHeight, extra = card.offsetHeight - box.offsetHeight;
-    const auto = Math.max((toc ? toc.offsetHeight : 0) - extra, 160), lim = +wkPdaH[id] || auto, h = wk.pdaAll ? 0 : lim;
+    const auto = toc ? Math.max(toc.offsetHeight - extra, 160) : 240, lim = +wkPdaH[id] || auto, h = wk.pdaAll ? 0 : lim;
     box.classList.toggle("clip", !!h && full > h + 8); if (h && full > h + 8) box.style.maxHeight = h + "px";
     btn.hidden = full <= lim + 8; btn.textContent = wk.pdaAll ? "SHOW LESS ▴" : "SHOW ALL ▾";
   }
@@ -1463,10 +1463,10 @@
     const gl = w ? w.gallery.filter(x => okSrc(x.src) && !placed.includes(x)) : [], gal = (gl.length ? `<h2 class="wkh" id="wk-gallery">Gallery</h2><div class="wkgal">${gl.map(x => `<figure${live ? ` class="wkgalfig" data-gi="${gall.indexOf(x)}"` : ""}><img src="${esc(x.src)}" alt="" loading="lazy" class="wkzoom">${x.cap ? `<figcaption>${wkInline(x.cap)}</figcaption>` : ""}</figure>`).join("")}</div>` : "") + (live && gall.some(x => okSrc(x.src)) ? '<div class="wkdrop gal" data-gal="1">PUT IT BACK IN THE GALLERY</div>' : "");
     const toc = tocHTML(body.toc.concat(gal ? [{ lv: 2, t: "Gallery", id: "wk-gallery" }] : []));
     const cred = w && w.credit.trim() ? `<p class="wkcredit">${wkInline(w.credit.trim())}</p>` : "";
-    return `<h1 class="wktitle"${e.ecolor ? ` style="color:${e.ecolor}"` : ""}>${esc(l)}</h1>
+    return `${toc}<h1 class="wktitle"${e.ecolor ? ` style="color:${e.ecolor}"` : ""}>${esc(l)}</h1>
         <aside class="wkbox"><div class="wkbox-t">${esc(l)}</div>${wkImgsHTML(w ? w.imgs.filter(x => okSrc(x.src)) : [], l)}${infoRows(w && w.info)}</aside>
         ${wk.notes && !live ? `<div class="wknotes"><div class="wkbox-h">MY NOTES <small class="dim">only you can see these, saved in this browser</small></div><textarea class="notes" data-note="${esc(e.id)}" placeholder="Where you found it, what it needs...">${esc(notes[e.id] || "")}</textarea></div>` : ""}
-        <div class="wkart">${lead}${toc || !e.nopda ? `<div class="wktop">${toc}${e.nopda ? "" : pdaCard(e)}</div>` : ""}${body.html}${gal}${cred}</div>
+        <div class="wkart">${lead}${e.nopda ? "" : `<div class="wktop">${pdaCard(e)}</div>`}${body.html}${gal}${cred}</div>
         <div class="wkclear"></div>${nav}
         ${live ? "" : `<div class="wkcats">Categories: <span>Locations</span></div>`}`;
   }
@@ -1474,7 +1474,7 @@
   const wkViewBtns = () => `<span class="wkview"><button class="hbtn" data-wkz="-1" title="Smaller text">A−</button><button class="hbtn" data-wkz="1" title="Bigger text">A+</button><button class="hbtn${wk.fs ? " on" : ""}" data-wkfs="1" title="Full screen (Esc to leave)">${wk.fs ? "EXIT FULL SCREEN" : "FULL SCREEN"}</button></span>`;
   document.addEventListener("keydown", ev => { if (ev.key === "Escape" && wk.fs) { wk.fs = false; ev.stopPropagation(); keepScroll(render); } }, true);
   function renderWiki(e) {
-    if (wk.for !== e.id) { wk.for = e.id; wk.fs = false; wk.pdaAll = false; wk.pda = false; wk.edit = null; wk.prev = false; wk.notes = false; wk.img = 0; }
+    if (wk.for !== e.id) { wk.for = e.id; wk.fs = false; wk.pdaAll = false; wk.pda = false; wk.edit = null; wk.prev = false; wk.notes = false; wk.img = 0; wk.tocOpen = false; }
     if (wk.edit && !wk.prev) return renderWikiEdit(e);
     const w = wk.edit ? wk.edit.draft : wikiOf(e);
     const got = isFound(e.id), l = label(e), g = PDA_DATA.documents[e.groupIndex];
@@ -1625,7 +1625,7 @@
     const body = wkBody(g.text);
     screen.innerHTML = `<div class="wk${ed ? " preview" : ""}"><div class="wkbar"><span class="wkcrumb"><button class="linkish" data-gdback="1">${esc(l.toUpperCase())}</button> › ${esc(g.title || "Guide")}</span>
       <span class="hright">${ed ? '<span class="chip" style="color:#ffcf4a">PREVIEW</span><button class="hbtn on" data-wkprev="0">BACK TO EDITING</button>' : `${amAdmin() && !viewOnly ? '<button class="hbtn" data-gdedit="1">EDIT</button>' : ""}<button class="return" data-gdback="1">RETURN</button>`}</span></div>
-      <div class="wkscroll"><article class="wkpage"><h1 class="wktitle">${esc(l)}: ${esc(g.title || "Guide")}</h1><div class="wkart">${tocHTML(body.toc)}${body.html || '<p class="none">Nothing written yet.</p>'}</div><div class="wkclear"></div></article></div></div>`;
+      <div class="wkscroll"><article class="wkpage">${tocHTML(body.toc)}<h1 class="wktitle">${esc(l)}: ${esc(g.title || "Guide")}</h1><div class="wkart">${body.html || '<p class="none">Nothing written yet.</p>'}</div><div class="wkclear"></div></article></div></div>`;
   }
   function startGuideEdit(e) {
     const gd = guideOf(e), cardId = e.card && e.card.entry && e.card.entry.id;
@@ -1640,6 +1640,7 @@
     const cur = () => detail && byId.get(detail.id) && (byId.get(detail.id).isCard ? byId.get(detail.id).card.members[0] : byId.get(detail.id));
     let b;
     if ((b = t.closest("[data-wlink]"))) { play("click"); wk.full = ""; openEntry({ id: b.dataset.wlink }); return; }
+    if ((b = t.closest("[data-wktocx]"))) { ev.preventDefault(); wk.tocOpen = !wk.tocOpen; play("click"); const n = b.closest(".wktoc"); n.classList.toggle("open", wk.tocOpen); b.querySelector(".wktoc-a").textContent = wk.tocOpen ? "▾" : "▸"; b.title = (wk.tocOpen ? "Hide" : "Show") + " contents"; return; }
     if ((b = t.closest("[data-wktoc]"))) { ev.preventDefault(); const h = document.getElementById(b.dataset.wktoc); if (h) h.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     if ((b = t.closest(".wkzoom")) && !b.closest("#wklive")) { curImgs = [...screen.querySelectorAll(".wkzoom")].map(x => ({ src: x.getAttribute("src"), caption: x.alt || "" })); imgIndex = curImgs.findIndex(x => x.src === b.getAttribute("src")); openLightbox(); return; }
     if ((b = t.closest("[data-wkimg]"))) { wk.img = +b.dataset.wkimg; play("click"); keepScroll(render); return; }
@@ -1776,7 +1777,7 @@
     const hit = allLocs().find(x => locKey(label(x)) === locKey(n));
     if (hit) { play("open"); detail = { type: "doc", id: hit.id }; render(); return; }
     const id = LOC_PRE + slug(n); locTemp.set(id, n); syncLocs();
-    detail = { type: "doc", id }; wk.for = id; wk.pda = false; wk.prev = false; wk.notes = false; wk.img = 0;
+    detail = { type: "doc", id }; wk.for = id; wk.pda = false; wk.prev = false; wk.notes = false; wk.img = 0; wk.tocOpen = false;
     wk.edit = { draft: { name: n, info: "", imgs: [{ src: "", cap: "", frame: "" }], gallery: [], text: "", credit: "" } };
     play("open"); render();
   });
