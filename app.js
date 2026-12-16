@@ -27,9 +27,10 @@
   let found    = load(KEY_FOUND, {});
   let settings = Object.assign({ bootAnim: true, pageAnim: true, lockedNames: false, missingPics: true, hideFound: false, confirmUnmark: false, crt: false, sound: true, hoverSound: true, volume: 70 }, load(KEY_SET, {}));
   delete settings.light;
-  const savedUI = load(KEY_UI, {});
-  let ui       = Object.assign({ tab: "tools", cat: 0, bio: 0, docs: 0, view: "grid", filter: "all", stype: "all", btab: "desc",
-                                sort: "found", compact: false, hideDone: false, tmin: "", tmax: "", tierMin: "", tsort: "", cal: "", cmp: [], scroll: {}, detail: null }, savedUI);
+  const savedUI = (u => u && typeof u === "object" && !Array.isArray(u) ? Object.fromEntries(Object.entries(u).filter(([, v]) => v != null)) : {})(load(KEY_UI, {}));
+  const UI_DEF = () => ({ tab: "tools", cat: 0, bio: 0, docs: 0, view: "grid", filter: "all", stype: "all", btab: "desc",
+                                sort: "found", compact: false, hideDone: false, tmin: "", tmax: "", tierMin: "", tsort: "", cal: "", cmp: [], scroll: {}, detail: null });
+  let ui       = Object.assign(UI_DEF(), savedUI);
   if (!Array.isArray(ui.cmp)) ui.cmp = [];
   if (!ui.scroll || typeof ui.scroll !== "object") ui.scroll = {};
   if (!("filter" in savedUI) && settings.hideFound) ui.filter = "missing";
@@ -3186,7 +3187,7 @@ const BEST_FIRST = 30;
     return `<div class="frlist">${adm.blocks.map(x => `<div class="frrow"><b>${x.account ? esc(x.account) : "sender"}</b><span class="dim">${x.byip ? "blocked by connection" : ""}${x.byip && x.account ? " + " : ""}${x.account ? "account" : ""}${x.note ? " · " + esc(x.note) : ""}</span><span class="dim">by ${esc(x.by)} · ${esc(ago(x.created * 1000))}</span><span class="frbtns"><button class="mini-btn" data-admunblock="${x.id}">UNBLOCK</button></span></div>`).join("")}</div>`;
   }
   function setupHTML(full) {
-    if (adm.setup === undefined) { adm.setup = null; api("GET", "/api/admin/setup").then(([st, r]) => { adm.setup = st === 200 ? r : { old: true }; if (ui.tab === "admin") keepScroll(render); }).catch(() => {}); }
+    if (adm.setup === undefined) { adm.setup = null; api("GET", "/api/admin/setup").then(([st, r]) => { adm.setup = st === 200 && r && r.tables && Array.isArray(r.tables.missing) ? r : { old: true }; if (ui.tab === "admin") keepScroll(render); }).catch(() => {}); }
     const s = adm.setup; if (!s) return "";
     if (s.old) return `<div class="setupbox bad"><b>SERVER SETUP:</b> the Worker is running older code than the site. Paste the newest <code>worker.js</code> into the Worker and Deploy.</div>`;
     const rows = [["Database tables", s.tables.missing.length ? `missing ${s.tables.missing.join(", ")}: run ${s.tables.fix} in the D1 console` : "", true],
@@ -5113,9 +5114,8 @@ Built with AI (Claude).`;
     try { history.replaceState(null, "", ROOT_PATH + location.search); } catch {}
   });
   if (API) applyOverrides(overrides);
-  renderTabs();
-  updateCount();
-  render();
+  try { renderTabs(); updateCount(); render(); }
+  catch (err) { console.error(err); for (const k of Object.keys(ui)) delete ui[k]; Object.assign(ui, UI_DEF()); detail = null; persistUI(); renderTabs(); updateCount(); render(); }
   const bootDone = runBoot();
   backupNag();
   if (!API) checkSince();

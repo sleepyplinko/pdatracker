@@ -1,5 +1,6 @@
 const PDA_CHANGELOG = [
   { date: "2026-12-15", items: [
+    "Site recovers from broken saved settings",
     "Fixed calculator freezing the site",
     "Designer Bag and Assault Chest Rig on EFFECTS",
   ] },
