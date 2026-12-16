@@ -2121,7 +2121,7 @@
       while (h > 1e-9 && n < max) {
         if (!(f > 0)) break;
         if (s2 <= 1e-9 && (ig || sh <= 1e-9)) {
-          let k = Math.min(max - n, Math.ceil(h / f - 1e-9));
+          let k = Math.min(max - n, Math.max(1, Math.ceil(h / f - 1e-9)));
           if (!two && sht0.p2 && h > P2) k = Math.min(k, Math.max(1, Math.ceil((h - P2) / f - 1e-9)));
           n += k; h -= k * f; flip(); continue;
         }
@@ -2458,7 +2458,7 @@ const BEST_FIRST = 30;
     if (!(f > 0)) return null;
     let h = st.h, sh = st.sh, s2 = st.ss, n = 0, nb = 0;
     while (h > 1e-9 && n < 1e6) {
-      if (s2 <= 1e-9 && (ig || sh <= 1e-9)) { n += Math.ceil(h / f - 1e-9); h = 0; break; }
+      if (s2 <= 1e-9 && (ig || sh <= 1e-9)) { n += Math.max(1, Math.ceil(h / f - 1e-9)); h = 0; break; }
       n++;
       let k = p; while (k > 0 && s2 > 1e-9) { s2 -= 1 + b; if (s2 < -1e-9) { s2 = 0; break; } k--; }
       if (!k) { nb++; continue; }
