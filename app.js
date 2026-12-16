@@ -1073,6 +1073,7 @@
           <div class="stats"><h2 style="color:${titleCol(e, "#fff")}">// ${esc(l.toUpperCase())}</h2>
             ${statHTML}
             ${causesHTML(e)}
+            ${(e.facts || []).map(f => `<div class="stat gap"><i class="fact">${esc(f)}</i></div>`).join("")}
             ${countHTML(e)}
             ${rarityHTML(e)}
             ${communityHTML(e)}
@@ -2374,6 +2375,7 @@
     loadItems().forEach(([e, n]) => {
       out.WEIGHT += num(e.stats && e.stats.WEIGHT) * n;
       LOAD_SUMS.forEach(k => { const v = e.stats && e.stats[k]; if (v != null) out[k] = (out[k] || 0) + num(v) * n; });
+      if (e.carry) out["CARRY WEIGHT INCREASE"] = (out["CARRY WEIGHT INCREASE"] || 0) + e.carry * n;
     });
     return out;
   }

@@ -1728,3 +1728,4 @@ textarea.admnote { height: auto; min-height: 44px; padding: 6px 10px; resize: ve
 .wktoc.fl.open { min-width: 220px; }
 .wktoc.fl.open ol { display: block; }
 .wkart .wkh { scroll-margin-top: 36px; }
+.stats .stat i.fact { color: #ff9b6a; font-style: italic; }

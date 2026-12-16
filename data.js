@@ -3390,7 +3390,7 @@ const PDA_DATA = {
         } }]
         ],
         7: [
-        ["Garden Gnome", { gold: true, img: "images/tools/garden-gnome.webp", stats: {
+        ["Garden Gnome", { gold: true, facts: ["UNDROPPABLE"], img: "images/tools/garden-gnome.webp", stats: {
           "DAMAGE": "70",
           "DEFENSE BYPASS": "100",
           "AUTO": "NO",
@@ -3956,7 +3956,10 @@ const PDA_DATA = {
         ["Horned Skull", { img: "images/tools/horned-skull.webp", picCredit: "wiki", special: true, stats: {
           "GEAR TYPE": "HELMET",
           "DEFENSE INCREASE": "10%"
-        }, comment: "Pristine and durable skull with horns. It's noticeably human in appearance, but we obviously do not have these.." }]
+        }, comment: "Pristine and durable skull with horns. It's noticeably human in appearance, but we obviously do not have these.." }],
+        ["Kevin", { img: "images/tools/kevin.webp", facts: ["UNDROPPABLE", "TAKES AWAY 1.5 CARRY WEIGHT"], carry: -1.5, stats: {
+          "GEAR TYPE": "BACKPACK"
+        }, comment: "WHO IS THIS ?" }]
         ],
         3: [
         ["Night Vision Goggles", { img: "images/tools/night-vision-goggles.webp", picCredit: "wiki", stats: {
