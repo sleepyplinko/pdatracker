@@ -1381,7 +1381,7 @@
     flush();
     return { html: out.join(""), toc, blocks: out };
   }
-  const tocHTML = toc => toc.filter(x => x.lv === 2).length < 3 ? "" : `<div class="wktocfix"><nav class="wktoc fl${wk.tocOpen ? " open" : ""}"><button class="wktoc-h" data-wktocx="1" title="${wk.tocOpen ? "Hide" : "Show"} contents">CONTENTS <span class="wktoc-a">${wk.tocOpen ? "▾" : "▸"}</span></button><ol>${(() => { let n = 0, s = 0; return toc.map(x => x.lv === 2 ? `<li><a href="#${x.id}" data-wktoc="${x.id}"><span class="dim">${++n}</span> ${wkInline(x.t)}</a></li>` : `<li class="sub"><a href="#${x.id}" data-wktoc="${x.id}"><span class="dim">${n}.${++s}</span> ${wkInline(x.t)}</a></li>`).join(""); })()}</ol></nav></div>`;
+  const tocHTML = toc => toc.filter(x => x.lv === 2).length < 3 ? "" : `<div class="wktocfix"><nav class="wktoc fl${wk.tocOpen ? " open" : ""}"><button class="wktoc-h" data-wktocx="1" title="${wk.tocOpen ? "Hide" : "Show"} contents">CONTENTS <span class="wktoc-a">${wk.tocOpen ? "▾" : "▸"}</span></button><ol>${(() => { let n = 0, s = 0; return toc.map(x => x.lv === 2 ? `<li><a href="#${x.id}" data-wktoc="${x.id}"><span class="dim">${(s = 0, ++n)}</span> ${wkInline(x.t)}</a></li>` : `<li class="sub"><a href="#${x.id}" data-wktoc="${x.id}"><span class="dim">${n}.${++s}</span> ${wkInline(x.t)}</a></li>`).join(""); })()}</ol></nav></div>`;
   function infoRows(info) {
     const out = []; let any = false;
     String(info || "").split("\n").forEach(l => { const t = l.trim(); if (!t) return; let m;
