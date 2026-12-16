@@ -6,7 +6,7 @@ const TYPES = { ".js": "application/javascript", ".css": "text/css", ".html": "t
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const clip = (s, n) => { s = String(s).split("\n").map(l => l.replace(/\s+/g, " ").trim()).filter(Boolean).join("\n"); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : s; };
 const OUT = path.join(ROOT, "e"), MAN = path.join(OUT, "manifest.json");
-const VERSION = 5;
+const VERSION = 6;
 
 async function overrides() {
   if (!API || process.env.NO_OVERRIDES) return {};
@@ -73,48 +73,9 @@ const srv = http.createServer((q, r) => {
   for (const x of list) {
     const sig = crypto.createHash("sha1").update(JSON.stringify([VERSION, x, imgHash(x.img)])).digest("hex");
     man[x.h] = sig;
-    const dir = path.join(OUT, x.h), jpg = path.join(dir, "card.jpg");
+    const dir = path.join(OUT, x.h);
     fs.mkdirSync(dir, { recursive: true });
-    if (old[x.h] !== sig || !fs.existsSync(jpg)) {
-      await pg.evaluate(x => {
-        let c = document.getElementById("ogcard");
-        if (!c) { c = document.createElement("div"); c.id = "ogcard"; document.body.appendChild(c); }
-        const lift = c => { const m = /^#([0-9a-f]{6})$/i.exec(c); if (!m) return c; const n = parseInt(m[1], 16), r = n >> 16, g = n >> 8 & 255, b = n & 255; return (r * .3 + g * .59 + b * .11) < 110 ? "#a8a8a8" : c; };
-        const e = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
-        const txt = x.text.replace(/\s+/g, " ").trim();
-        c.innerHTML = `<div class="ogc-top"><b>ONCE A NORMAL TRACKER</b><span>${e(x.sec)}</span></div>
-          <div class="ogc-body">
-            ${x.img ? `<div class="ogc-pic${x.sec === "TOOLS" ? " gun" : ""}"><img src="${e(x.img)}"></div>` : `<div class="ogc-pic ogc-ico"><img src="images/icons/${x.sec === "TOOLS" ? "tools" : x.sec === "BIOGRAPHY" ? "biography" : "manual"}.png"></div>`}
-            <div class="ogc-info"><div class="ogc-name">// ${e(x.name.toUpperCase())}</div><div class="ogc-sub">${e(x.sub)}</div>
-              ${x.stats.length ? `<div class="ogc-stats">${x.stats.map(([k, v, col]) => `<div><i style="color:${lift(col)}">${e(k)}</i>: ${e(v)}</div>`).join("")}</div>` : ""}
-              ${txt ? `<div class="ogc-text${x.stats.length ? "" : " big"}">${e(txt)}</div>` : ""}</div></div>
-          <div class="ogc-foot">ONCE A NORMAL CITY · PDA TRACKER</div>`;
-        let s = document.getElementById("ogstyle");
-        if (!s) { s = document.createElement("style"); s.id = "ogstyle"; document.head.appendChild(s); s.textContent = `
-          #ogcard { position: fixed; inset: 0; width: 1200px; height: 630px; z-index: 99999; background: #0b0b0b; color: #e8e8e8; font-family: Inconsolata, monospace; display: flex; flex-direction: column; border: 3px solid #d8d8d8; box-sizing: border-box; }
-          .ogc-top { height: 54px; background: linear-gradient(#f4f4f4, #cfcfcf); color: #111; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; font-size: 30px; }
-          .ogc-top b { font-weight: 800; } .ogc-top span { font-size: 24px; font-weight: 700; letter-spacing: 2px; color: #333; }
-          .ogc-body { flex: 1; display: flex; gap: 26px; padding: 24px 26px 10px; min-height: 0; }
-          .ogc-pic { width: 380px; flex: none; background: #1a1a1a; border: 2px solid #555; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-          .ogc-pic img { width: 100%; height: 100%; object-fit: cover; }
-          .ogc-pic.gun { width: 440px; background: #2a2a2a; }
-          .ogc-pic.gun img { object-fit: contain; }
-          .ogc-ico { width: 260px; background: #141414; border-color: #333; }
-          .ogc-ico img { width: 55%; height: auto; object-fit: contain; filter: invert(1); opacity: .22; }
-          .ogc-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-          .ogc-name { font-size: 50px; font-weight: 800; line-height: 1.05; color: #fff; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-          .ogc-sub { font-size: 24px; color: #f3ee30; font-weight: 700; letter-spacing: 1px; margin: 6px 0 14px; }
-          .ogc-stats { font-size: 25px; line-height: 1.3; font-style: italic; }
-          .ogc-stats i { font-style: italic; }
-          .ogc-text { margin-top: 12px; font-size: 22px; line-height: 1.35; color: #c8c8c8; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
-          .ogc-text.big { font-size: 26px; -webkit-line-clamp: 9; }
-          .ogc-foot { height: 40px; display: flex; align-items: center; padding: 0 26px; font-size: 18px; letter-spacing: 3px; color: #777; border-top: 1px solid #333; }`; }
-      }, x);
-      await pg.waitForFunction(() => [...document.querySelectorAll("#ogcard img")].every(i => i.complete), null, { timeout: 15000 }).catch(() => {});
-      await pg.waitForTimeout(60);
-      await pg.screenshot({ path: jpg, type: "jpeg", quality: 74, clip: { x: 0, y: 0, width: 1200, height: 630 } });
-      drawn++;
-    }
+    fs.rmSync(path.join(dir, "card.jpg"), { force: true });
     const kind = { TOOLS: "weapon", BIOGRAPHY: "person", DOCUMENTS: "document" }[x.sec];
     const title = `${x.name} (OANC ${kind}) · Once A Normal Tracker`;
     const desc = clip([`${x.name} (${x.sub}) in Once A Normal City (OANC).`, x.stats.map(([k, v]) => `${k}: ${v}`).join(", "), x.text].filter(Boolean).join(" "), 300);
@@ -127,11 +88,7 @@ const srv = http.createServer((q, r) => {
   <meta property="og:title" content="${esc(x.name)}">
   <meta property="og:description" content="${esc(clip([x.sub, x.meta.join(" · "), x.text].filter(Boolean).join("\n"), 280))}">
   <meta property="og:url" content="${url}">
-  <meta property="og:image" content="${url}card.jpg?v=${sig.slice(0, 8)}">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="${esc(x.name)} in Once A Normal Tracker">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#0a0a0a">
   <script>if (!/^#e=/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search + "#e=${x.h}")</script>`;
     fs.writeFileSync(path.join(dir, "index.html"), SHELL.replace("<!--HEAD-->", () => head));
