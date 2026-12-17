@@ -1,5 +1,6 @@
 const PDA_CHANGELOG = [
   { date: "2026-12-15", items: [
+    "Removed old rounds from EFFECTS",
     "Added Kevin; Garden Gnome undroppable",
     "Site recovers from broken saved settings",
     "Fixed calculator freezing the site",

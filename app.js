@@ -4205,7 +4205,7 @@ const BEST_FIRST = 30;
       </div>
       <label>NOTES <span class="dim">(one per line)</span><textarea data-effd="notes" rows="2" maxlength="1500">${n((d.notes || []).join("\n"))}</textarea></label>
       ${d.bleedLevels ? `<label>BLEED LEVEL ON BULLETS: EXPLANATION <span class="dim">(one per line)</span><textarea data-effd="bleedLevels" rows="5" maxlength="2000">${n(d.bleedLevels.join("\n"))}</textarea></label>
-      <label>BLEED LEVEL ON BULLETS: EXAMPLES <span class="dim">(one per line, LEVEL then a colon then the rounds, e.g. "LVL 2: .40 S&amp;W JHP, 7.62x39mm HP"; empty = fill in from the ammo chart by itself)</span><textarea data-effd="bleedExamples" rows="6" maxlength="3000">${n((d.bleedExamples && d.bleedExamples.length ? d.bleedExamples : bleedRounds().map(([lv, l]) => `LVL ${lv}: ${l.join(", ")}`)).join("\n"))}</textarea></label>` : ""}
+      <label>BLEED LEVEL ON BULLETS: EXAMPLES <span class="dim">(one per line, LEVEL then a colon then the rounds, e.g. "LVL 2: .40 S&amp;W JHP"; empty = fill in from the ammo chart by itself)</span><textarea data-effd="bleedExamples" rows="6" maxlength="3000">${n((d.bleedExamples && d.bleedExamples.length ? d.bleedExamples : bleedRounds().map(([lv, l]) => `LVL ${lv}: ${l.join(", ")}`)).join("\n"))}</textarea></label>` : ""}
       <label>NUMBER COLUMN NAME <span class="dim">(e.g. DAMAGE, HEAL; blank hides it)</span><input data-effd="amountLabel" value="${n(d.amountLabel)}" maxlength="20"></label>
       <div class="dim effsrchead">WHAT CAUSES IT</div>
       <div class="dtable"><table class="efftab effsrcedit"><thead><tr><th>NAME</th><th>TYPE</th><th>${n(d.amountLabel || "NUMBER")}</th><th>EVERY (s)</th><th>LASTS (s)</th><th></th></tr></thead><tbody>

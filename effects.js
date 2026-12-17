@@ -18,17 +18,9 @@ const PDA_EFFECTS = [
    "Bleed immunity"
   ],
   "immune": [
-   "Emerald Amulet (also cuts an active Bleed to 25%)",
-   "MCVE SENTINEL RIG"
+   "Emerald Amulet (also cuts an active Bleed to 25%)"
   ],
   "sources": [
-   {
-    "name": "10x3 WHALING HARPOON",
-    "kind": "ammo",
-    "amount": 3,
-    "tick": 0.5,
-    "length": 30
-   },
    {
     "name": "5 KG-SOMAFLUID SLUG",
     "kind": "ammo",
@@ -48,13 +40,6 @@ const PDA_EFFECTS = [
    "Drops: unless a round has a set rarity, a bleed level above 1 makes it rarer. Its drop weight starts at 1000 and loses 40 × its bleed level."
   ],
   "givers": [
-   {
-    "name": "10x3 WHALING HARPOON",
-    "kind": "ammo",
-    "amount": 3,
-    "tick": 0.5,
-    "length": 30
-   },
    {
     "name": "5 KG-SOMAFLUID SLUG",
     "kind": "ammo",
@@ -90,27 +75,6 @@ const PDA_EFFECTS = [
     "length": 60
    },
    {
-    "name": "PTA-AMP BOLTED",
-    "kind": "ammo",
-    "amount": 2,
-    "tick": 0.1,
-    "length": 10
-   },
-   {
-    "name": "10x3 GUNGNIR SPEAR",
-    "kind": "ammo",
-    "amount": 6,
-    "tick": 0.5,
-    "length": 10
-   },
-   {
-    "name": "Gasoline",
-    "kind": "ammo",
-    "amount": 3,
-    "tick": 0.5,
-    "length": 30
-   },
-   {
     "name": "5.56x45mm INC+",
     "kind": "ammo",
     "amount": 0.5,
@@ -134,27 +98,6 @@ const PDA_EFFECTS = [
     "amount": 15,
     "tick": 0.4,
     "length": 60
-   },
-   {
-    "name": "PTA-AMP BOLTED",
-    "kind": "ammo",
-    "amount": 2,
-    "tick": 0.1,
-    "length": 10
-   },
-   {
-    "name": "10x3 GUNGNIR SPEAR",
-    "kind": "ammo",
-    "amount": 6,
-    "tick": 0.5,
-    "length": 10
-   },
-   {
-    "name": "Gasoline",
-    "kind": "ammo",
-    "amount": 3,
-    "tick": 0.5,
-    "length": 30
    },
    {
     "name": "5.56x45mm INC+",
@@ -195,39 +138,11 @@ const PDA_EFFECTS = [
     "length": 20
    },
    {
-    "name": ".308 POIS",
-    "kind": "ammo",
-    "amount": 0.8,
-    "tick": 1,
-    "length": 120
-   },
-   {
-    "name": "8x30mm BC POIS",
-    "kind": "ammo",
-    "amount": 0.8,
-    "tick": 1,
-    "length": 30
-   },
-   {
-    "name": "INCARNARE IV",
-    "kind": "ammo",
-    "amount": 0.1,
-    "tick": 1,
-    "length": 120
-   },
-   {
     "name": "Proto-Capsule POIS",
     "kind": "ammo",
     "amount": 0.1,
     "tick": 1,
     "length": 10
-   },
-   {
-    "name": "INCARNARE III",
-    "kind": "ammo",
-    "amount": 0.1,
-    "tick": 1.25,
-    "length": 60
    }
   ],
   "amountLabel": "DAMAGE",
@@ -241,39 +156,11 @@ const PDA_EFFECTS = [
     "length": 20
    },
    {
-    "name": ".308 POIS",
-    "kind": "ammo",
-    "amount": 0.8,
-    "tick": 1,
-    "length": 120
-   },
-   {
-    "name": "8x30mm BC POIS",
-    "kind": "ammo",
-    "amount": 0.8,
-    "tick": 1,
-    "length": 30
-   },
-   {
-    "name": "INCARNARE IV",
-    "kind": "ammo",
-    "amount": 0.1,
-    "tick": 1,
-    "length": 120
-   },
-   {
     "name": "Proto-Capsule POIS",
     "kind": "ammo",
     "amount": 0.1,
     "tick": 1,
     "length": 10
-   },
-   {
-    "name": "INCARNARE III",
-    "kind": "ammo",
-    "amount": 0.1,
-    "tick": 1.25,
-    "length": 60
    }
   ]
  },
@@ -403,45 +290,6 @@ const PDA_EFFECTS = [
   "immune": [],
   "sources": [
    {
-    "name": "10x3 GUNGNIR SPEAR",
-    "kind": "ammo",
-    "amount": 2,
-    "tick": 0.5,
-    "length": 60
-   },
-   {
-    "name": "10x3 WHALING HARPOON",
-    "kind": "ammo",
-    "amount": 1,
-    "tick": 0.5,
-    "length": 10
-   },
-   {
-    "name": "Proto-Capsule ELECTRIFIED",
-    "kind": "ammo",
-    "amount": 1.2,
-    "length": 1.25
-   },
-   {
-    "name": "INCARNARE I",
-    "kind": "ammo",
-    "amount": 0.1,
-    "tick": 1,
-    "length": 30
-   },
-   {
-    "name": "INCARNARE II",
-    "kind": "ammo",
-    "amount": 0.1,
-    "tick": 1,
-    "length": 30
-   },
-   {
-    "name": ".308 SLW",
-    "kind": "ammo",
-    "length": 30
-   },
-   {
     "name": ".50 BMG BALL M2",
     "kind": "ammo",
     "length": 30
@@ -453,11 +301,6 @@ const PDA_EFFECTS = [
    },
    {
     "name": ".50 BMG M33",
-    "kind": "ammo",
-    "length": 30
-   },
-   {
-    "name": ".50 BMG SABOTED LIGHT ARMOR PENETRATOR SLAP",
     "kind": "ammo",
     "length": 30
    },
@@ -506,45 +349,6 @@ const PDA_EFFECTS = [
   "notes": [],
   "givers": [
    {
-    "name": "10x3 GUNGNIR SPEAR",
-    "kind": "ammo",
-    "amount": 2,
-    "tick": 0.5,
-    "length": 60
-   },
-   {
-    "name": "10x3 WHALING HARPOON",
-    "kind": "ammo",
-    "amount": 1,
-    "tick": 0.5,
-    "length": 10
-   },
-   {
-    "name": "Proto-Capsule ELECTRIFIED",
-    "kind": "ammo",
-    "amount": 1.2,
-    "length": 1.25
-   },
-   {
-    "name": "INCARNARE I",
-    "kind": "ammo",
-    "amount": 0.1,
-    "tick": 1,
-    "length": 30
-   },
-   {
-    "name": "INCARNARE II",
-    "kind": "ammo",
-    "amount": 0.1,
-    "tick": 1,
-    "length": 30
-   },
-   {
-    "name": ".308 SLW",
-    "kind": "ammo",
-    "length": 30
-   },
-   {
     "name": ".50 BMG BALL M2",
     "kind": "ammo",
     "length": 30
@@ -556,11 +360,6 @@ const PDA_EFFECTS = [
    },
    {
     "name": ".50 BMG M33",
-    "kind": "ammo",
-    "length": 30
-   },
-   {
-    "name": ".50 BMG SABOTED LIGHT ARMOR PENETRATOR SLAP",
     "kind": "ammo",
     "length": 30
    },
@@ -626,11 +425,6 @@ const PDA_EFFECTS = [
     "length": 30
    },
    {
-    "name": "12/70 GLDN XM8*",
-    "kind": "ammo",
-    "length": 120
-   },
-   {
     "name": "9x19mm FXX2",
     "kind": "ammo",
     "length": 60
@@ -647,11 +441,6 @@ const PDA_EFFECTS = [
    },
    {
     "name": ".50 BMG M33",
-    "kind": "ammo",
-    "length": 10
-   },
-   {
-    "name": ".50 BMG SABOTED LIGHT ARMOR PENETRATOR SLAP",
     "kind": "ammo",
     "length": 10
    },
@@ -677,11 +466,6 @@ const PDA_EFFECTS = [
     "length": 30
    },
    {
-    "name": "12/70 GLDN XM8*",
-    "kind": "ammo",
-    "length": 120
-   },
-   {
     "name": "9x19mm FXX2",
     "kind": "ammo",
     "length": 60
@@ -698,11 +482,6 @@ const PDA_EFFECTS = [
    },
    {
     "name": ".50 BMG M33",
-    "kind": "ammo",
-    "length": 10
-   },
-   {
-    "name": ".50 BMG SABOTED LIGHT ARMOR PENETRATOR SLAP",
     "kind": "ammo",
     "length": 10
    },
@@ -739,13 +518,6 @@ const PDA_EFFECTS = [
     "length": 4
    },
    {
-    "name": "8x30mm BC STUN-C+",
-    "kind": "ammo",
-    "amount": 1.25,
-    "tick": 1,
-    "length": 1
-   },
-   {
     "name": ".50 BMG BALL M2",
     "kind": "ammo",
     "length": 10
@@ -757,11 +529,6 @@ const PDA_EFFECTS = [
    },
    {
     "name": ".50 BMG M33",
-    "kind": "ammo",
-    "length": 10
-   },
-   {
-    "name": ".50 BMG SABOTED LIGHT ARMOR PENETRATOR SLAP",
     "kind": "ammo",
     "length": 10
    },
@@ -779,11 +546,6 @@ const PDA_EFFECTS = [
     "name": "PTA-AMP STUN",
     "kind": "ammo",
     "length": 5
-   },
-   {
-    "name": "Proto-Capsule ELECTRIFIED",
-    "kind": "ammo",
-    "length": 4
    }
   ],
   "amountLabel": "DAMAGE",
@@ -797,13 +559,6 @@ const PDA_EFFECTS = [
     "length": 4
    },
    {
-    "name": "8x30mm BC STUN-C+",
-    "kind": "ammo",
-    "amount": 1.25,
-    "tick": 1,
-    "length": 1
-   },
-   {
     "name": ".50 BMG BALL M2",
     "kind": "ammo",
     "length": 10
@@ -815,11 +570,6 @@ const PDA_EFFECTS = [
    },
    {
     "name": ".50 BMG M33",
-    "kind": "ammo",
-    "length": 10
-   },
-   {
-    "name": ".50 BMG SABOTED LIGHT ARMOR PENETRATOR SLAP",
     "kind": "ammo",
     "length": 10
    },
@@ -837,11 +587,6 @@ const PDA_EFFECTS = [
     "name": "PTA-AMP STUN",
     "kind": "ammo",
     "length": 5
-   },
-   {
-    "name": "Proto-Capsule ELECTRIFIED",
-    "kind": "ammo",
-    "length": 4
    }
   ]
  },
@@ -864,13 +609,6 @@ const PDA_EFFECTS = [
     "amount": 3,
     "tick": 0.2,
     "length": 120
-   },
-   {
-    "name": "MCVE SENTINEL RIG",
-    "kind": "gear",
-    "amount": 1,
-    "tick": 0.2,
-    "length": 10
    },
    {
     "name": "E3K Cola",
@@ -924,13 +662,6 @@ const PDA_EFFECTS = [
     "amount": 3,
     "tick": 0.2,
     "length": 120
-   },
-   {
-    "name": "MCVE SENTINEL RIG",
-    "kind": "gear",
-    "amount": 1,
-    "tick": 0.2,
-    "length": 10
    },
    {
     "name": "E3K Cola",
