@@ -64,4 +64,4 @@ The site is plain HTML, CSS and JavaScript. There's no build step and nothing to
 - Document texts, location pages and some people descriptions: the [Once A Normal City Wiki](https://once-a-normal-city-roblox.fandom.com/) (CC BY-SA)
 - Some people pictures and descriptions: the [OANC Miraheze Wiki](https://onceawiki.miraheze.org/wiki/Main_Page)
 - Font: Inconsolata (SIL Open Font License)
-- Original site: sleepyplinko (Gabewant), admins sleepyplinko and ForsakenFireFly
+- Original site: sleepyplinko
