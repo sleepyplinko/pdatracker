@@ -713,6 +713,12 @@
   }
   function noticeBar() {
     const el = $("#noticebar"); if (!el) return;
+    if (ARCHIVED) {
+      let shut = false; try { shut = sessionStorage.getItem("pda-archived-closed") === "1"; } catch {}
+      el.hidden = shut;
+      if (!shut) { el.className = "noticebar warn"; el.innerHTML = `<span>&#9888;&#xFE0E; This site is no longer updated (since ${esc(ARCHIVED)}). Some info may be out of date.</span><button class="mini-btn" data-archclose>CLOSE</button>`; }
+      return;
+    }
     const o = overrides && overrides["site|notice"], n = o && o.notice;
     const gone = load("pda-notice-closed", "");
     el.hidden = !n || gone === n.id;
@@ -720,6 +726,7 @@
     el.className = "noticebar " + (n.level || "info");
     el.innerHTML = `<span>${{ info: "&#9432;", update: "&#10022;", warn: "&#9888;&#xFE0E;" }[n.level] || "&#9432;"} ${esc(n.text)}</span><button class="mini-btn" data-noticeclose>CLOSE</button>`;
   }
+  document.addEventListener("click", e => { if (e.target.closest("[data-archclose]")) { try { sessionStorage.setItem("pda-archived-closed", "1"); } catch {} play("back"); noticeBar(); } });
   document.addEventListener("click", e => { if (e.target.closest("[data-noticeclose]")) { const o = overrides["site|notice"]; if (o && o.notice) save("pda-notice-closed", o.notice.id); play("back"); noticeBar(); } });
   function sinceBar() {
     const el = $("#sincebar"); if (!el) return;
@@ -1008,7 +1015,8 @@
   const moreMenu = inner => `<details class="more"><summary title="More: link, fix, compare...">⋯</summary><div class="morebox">${inner}</div></details>`;
   document.addEventListener("click", e => { document.querySelectorAll("details.more[open]").forEach(d => { if (!d.contains(e.target)) d.open = false; }); });
   const linkBtn = id => `<button class="hbtn" data-link="${esc(id)}" title="Copy a link straight to this page">LINK</button>`;
-  const suggestBtn = id => `<button class="hbtn" data-suggest="${esc(id)}" title="Send a fix or missing info for this entry (no account needed)">FIX?</button>`;
+  const ARCHIVED = typeof PDA_CLOUD === "object" && PDA_CLOUD && PDA_CLOUD.archived ? String(PDA_CLOUD.archived) : "";
+  const suggestBtn = id => ARCHIVED && !amAdmin() ? "" : `<button class="hbtn" data-suggest="${esc(id)}" title="Send a fix or missing info for this entry (no account needed)">FIX?</button>`;
 
   function bottomBox(first, textHTML, noteId, extra) {
     const nt = ui.btab === "notes", gt = !!(extra && extra.tab) && ui.btab === "guide";
@@ -4088,9 +4096,9 @@ const BEST_FIRST = 30;
   function renderCommunity() {
     screen.innerHTML = `<div class="manual community">
       <h3>-=-=- SEND IN INFO -=-=-</h3>
-      ${contribHTML()}
+      ${ARCHIVED && !amAdmin() ? `<p class="cat-note">This site is no longer updated (since ${esc(ARCHIVED)}), so sending in info is closed.</p>` : contribHTML()}
       ${mySubsHTML()}
-      ${helpHTML()}
+      ${ARCHIVED && !amAdmin() ? "" : helpHTML()}
       ${changelogHTML()}
     </div>`;
   }
@@ -5118,6 +5126,7 @@ Built with AI (Claude).`;
   if (API) applyOverrides(overrides);
   try { renderTabs(); updateCount(); render(); }
   catch (err) { console.error(err); for (const k of Object.keys(ui)) delete ui[k]; Object.assign(ui, UI_DEF()); detail = null; persistUI(); renderTabs(); updateCount(); render(); }
+  noticeBar();
   const bootDone = runBoot();
   backupNag();
   if (!API) checkSince();

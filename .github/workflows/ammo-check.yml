@@ -1,7 +1,5 @@
 name: Ammo chart check
 on:
-  schedule:
-    - cron: "41 * * * *"
   workflow_dispatch:
 permissions:
   contents: write

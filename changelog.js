@@ -1,5 +1,6 @@
 const PDA_CHANGELOG = [
   { date: "2026-12-17", items: [
+    "Site no longer updated; sending info closed",
     "Removed old rounds from EFFECTS",
   ] },
   { date: "2026-12-16", items: [
